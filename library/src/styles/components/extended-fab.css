@@ -5,10 +5,9 @@
     --m3e-ext-fab-height: 56px;
     --m3e-ext-fab-icon: 24px;
     --m3e-ext-fab-radius: var(--m3e-shape-lg);
-    --m3e-ext-fab-radius-pressed: var(--m3e-shape-md);
     --m3e-ext-fab-leading: 16px;
-    --m3e-ext-fab-trailing: 20px;
-    --m3e-ext-fab-gap: 12px;
+    --m3e-ext-fab-trailing: 16px;
+    --m3e-ext-fab-gap: 8px;
     --m3e-ext-fab-container: var(--m3e-color-primary-container);
     --m3e-ext-fab-content: var(--m3e-color-on-primary-container);
 
@@ -24,11 +23,11 @@
     background: var(--m3e-ext-fab-container);
     color: var(--m3e-ext-fab-content);
     box-shadow: var(--m3e-elevation-shadow-3);
-    font-family: var(--m3e-type-title-medium-family);
-    font-size: var(--m3e-type-title-medium-size);
-    line-height: var(--m3e-type-title-medium-line-height);
-    font-weight: var(--m3e-type-title-medium-weight);
-    letter-spacing: var(--m3e-type-title-medium-tracking);
+    font-family: var(--m3e-type-label-large-family);
+    font-size: var(--m3e-type-label-large-size);
+    line-height: var(--m3e-type-label-large-line-height);
+    font-weight: var(--m3e-type-label-large-weight);
+    letter-spacing: var(--m3e-type-label-large-tracking);
     white-space: nowrap;
     isolation: isolate;
     -webkit-tap-highlight-color: transparent;
@@ -70,25 +69,22 @@
   .m3e-ext-fab:hover { box-shadow: var(--m3e-elevation-shadow-4); }
   .m3e-ext-fab:active,
   .m3e-ext-fab[data-m3e-pressed='true'] {
-    border-radius: var(--m3e-ext-fab-radius-pressed);
     box-shadow: var(--m3e-elevation-shadow-3);
   }
 
-  /* 尺寸档 */
+  /* 尺寸档（文字统一 LabelLarge，与官方 ExtendedFab*Tokens 一致） */
   .m3e-ext-fab--sm {
     --m3e-ext-fab-height: 56px;
     --m3e-ext-fab-icon: 24px;
     --m3e-ext-fab-radius: var(--m3e-shape-lg);
-    --m3e-ext-fab-radius-pressed: var(--m3e-shape-md);
   }
 
   .m3e-ext-fab--md {
     --m3e-ext-fab-height: 80px;
     --m3e-ext-fab-icon: 28px;
     --m3e-ext-fab-radius: var(--m3e-shape-lg-increased);
-    --m3e-ext-fab-radius-pressed: var(--m3e-shape-lg);
-    --m3e-ext-fab-leading: 24px;
-    --m3e-ext-fab-trailing: 32px;
+    --m3e-ext-fab-leading: 26px;
+    --m3e-ext-fab-trailing: 26px;
     --m3e-ext-fab-gap: 16px;
   }
 
@@ -96,14 +92,9 @@
     --m3e-ext-fab-height: 96px;
     --m3e-ext-fab-icon: 32px;
     --m3e-ext-fab-radius: var(--m3e-shape-xl);
-    --m3e-ext-fab-radius-pressed: var(--m3e-shape-lg);
     --m3e-ext-fab-leading: 28px;
-    --m3e-ext-fab-trailing: 36px;
+    --m3e-ext-fab-trailing: 28px;
     --m3e-ext-fab-gap: 20px;
-    font-size: var(--m3e-type-title-large-size);
-    line-height: var(--m3e-type-title-large-line-height);
-    font-weight: var(--m3e-type-title-large-weight);
-    letter-spacing: var(--m3e-type-title-large-tracking);
   }
 
   /* 颜色 */
@@ -117,7 +108,7 @@
   .m3e-ext-fab[aria-disabled='true'] {
     cursor: default;
     pointer-events: none;
-    background: color-mix(in srgb, var(--m3e-color-on-surface) 12%, transparent);
+    background: color-mix(in srgb, var(--m3e-color-on-surface) 10%, transparent);
     color: color-mix(in srgb, var(--m3e-color-on-surface) 38%, transparent);
     box-shadow: var(--m3e-elevation-shadow-0);
   }

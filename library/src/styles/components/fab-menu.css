@@ -1,12 +1,15 @@
-/* M3E FAB Menu — 触发 FAB（56，展开后形变为 primary 圆形）+ 竖向排列的动作项 + 遮罩
-   令牌来源：FabMenuBaselineTokens.kt、FloatingActionButtonMenu.kt */
+/* M3E FAB Menu — 触发 FAB（56，展开后形变为 primary 全圆 56）+ 竖向菜单项（56 高全圆 primaryContainer 胶囊）+ 遮罩
+   令牌来源：FabMenuBaselineTokens.kt、FloatingActionButtonMenu.kt
+   - ListItemBetweenSpace 4，Leading/TrailingSpace 24，IconLabelSpace 8，IconSize 24，Label 字阶 titleMedium
+   - CloseButton 56×56 全圆、图标 20；菜单容器水平/底部留白 16，按钮底部间距 16 */
 @layer m3e.components {
   .m3e-fab-menu {
     position: relative;
     display: inline-flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 16px;
+    padding-inline: 16px;
+    padding-bottom: 16px;
   }
 
   .m3e-fab-menu__scrim {
@@ -30,23 +33,56 @@
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 16px;
+    gap: 4px;
+    margin-bottom: 16px;
   }
 
+  /* 官方 FloatingActionButtonMenuItem：单一 primaryContainer 表面，高 56、全圆、左右 24、图标与文字间距 8 */
   .m3e-fab-menu__item {
+    position: relative;
     display: inline-flex;
+    flex-direction: row-reverse;
     align-items: center;
+    justify-content: center;
     gap: 8px;
     height: 56px;
-    padding: 0;
+    min-width: 56px;
+    padding-inline: 24px;
+    border-radius: var(--m3e-shape-full);
+    background: var(--m3e-color-primary-container);
+    color: var(--m3e-color-on-primary-container);
+    font-family: var(--m3e-type-title-medium-family);
+    font-size: var(--m3e-type-title-medium-size);
+    line-height: var(--m3e-type-title-medium-line-height);
+    font-weight: var(--m3e-type-title-medium-weight);
+    letter-spacing: var(--m3e-type-title-medium-tracking);
+    white-space: nowrap;
+    overflow: hidden;
+    isolation: isolate;
     opacity: 0;
-    transform: translateY(16px) scale(0.7);
+    transform: scale(0.85);
     transform-origin: bottom right;
     pointer-events: none;
     transition:
       opacity var(--m3e-motion-fast-effects),
-      transform var(--m3e-motion-default-spatial);
+      transform var(--m3e-motion-default-spatial),
+      background-color var(--m3e-motion-fast-effects);
   }
+
+  .m3e-fab-menu__item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: currentColor;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--m3e-motion-fast-effects);
+  }
+
+  .m3e-fab-menu__item:hover::after { opacity: var(--m3e-state-hover-opacity); }
+  .m3e-fab-menu__item:focus-visible::after { opacity: var(--m3e-state-focus-opacity); }
+  .m3e-fab-menu__item:active::after { opacity: var(--m3e-state-pressed-opacity); }
 
   [dir='rtl'] .m3e-fab-menu__item {
     transform-origin: bottom left;
@@ -59,48 +95,38 @@
     transition-delay: calc(var(--m3e-index, 0) * 45ms);
   }
 
+  /* 兼容旧标记：标签与图标 FAB 都归并进同一个表面 */
   .m3e-fab-menu__label {
-    background: var(--m3e-color-surface-container);
-    color: var(--m3e-color-on-surface);
-    border-radius: var(--m3e-shape-sm);
-    padding: 8px 12px;
-    box-shadow: var(--m3e-elevation-shadow-1);
-    font-family: var(--m3e-type-label-large-family);
-    font-size: var(--m3e-type-label-large-size);
-    line-height: var(--m3e-type-label-large-line-height);
-    font-weight: var(--m3e-type-label-large-weight);
-    letter-spacing: var(--m3e-type-label-large-tracking);
-    white-space: nowrap;
+    background: none;
+    color: inherit;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+    font: inherit;
+    letter-spacing: inherit;
   }
 
   .m3e-fab-menu__item-fab {
     position: relative;
-    display: grid;
-    place-items: center;
-    width: 56px;
-    height: 56px;
-    border-radius: var(--m3e-shape-lg);
-    background: var(--m3e-color-secondary-container);
-    color: var(--m3e-color-on-secondary-container);
-    box-shadow: var(--m3e-elevation-shadow-3);
-    transition:
-      border-radius var(--m3e-motion-fast-spatial),
-      background-color var(--m3e-motion-fast-effects);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    box-shadow: none;
   }
 
-  .m3e-fab-menu__item:hover .m3e-fab-menu__item-fab {
-    border-radius: var(--m3e-shape-md);
-    box-shadow: var(--m3e-elevation-shadow-4);
+  .m3e-fab-menu__item-fab .m3e-icon {
+    font-size: 24px;
+    --m3e-icon-opsz: 24px;
   }
 
   .m3e-fab-menu__item:focus-visible {
     outline: var(--m3e-state-focus-ring-width) solid var(--m3e-color-primary);
     outline-offset: var(--m3e-state-focus-ring-offset);
-    border-radius: var(--m3e-shape-lg);
-  }
-
-  .m3e-fab-menu__item-fab .m3e-icon {
-    font-size: 24px;
   }
 
   .m3e-fab-menu__trigger {
@@ -109,7 +135,8 @@
     transition:
       border-radius var(--m3e-motion-default-spatial),
       background-color var(--m3e-motion-fast-effects),
-      color var(--m3e-motion-fast-effects);
+      color var(--m3e-motion-fast-effects),
+      font-size var(--m3e-motion-default-spatial);
   }
 
   .m3e-fab-menu__trigger[aria-expanded='true'] {

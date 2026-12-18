@@ -1,26 +1,52 @@
-/* M3E Loading Indicator — 隐藏式变形加载指示器（48px 容器 / 38px 活动形状）
-   M3E 用形状形变 + 旋转表达“进行中”，而非静态圆弧。
-   令牌来源：LoadingIndicatorTokens.kt（ContainerWidth/Height 48, ActiveSize 38, CornerFull） */
+/* M3E Loading Indicator — 形状形变加载指示器（容器 48×48 / 活动形状 38 / 容器全圆角）
+   官方实现：LoadingIndicator.kt（material3 1.5.0）
+   - 不定进度：7 个 MaterialShapes 循环 Morph（SoftBurst → Cookie9Sided → Pentagon → Pill → Sunny → Cookie4Sided → Oval）
+     每 650ms 一段，spring(dampingRatio=0.6, stiffness=200, visibilityThreshold=0.1)，每段 90° 旋转；
+     全局 4666ms 线性旋转 360°。形变由 data-m3e="loading-indicator" 行为以 SVG 精确渲染。
+   - 确定进度：Circle 旋转 18° → SoftBurst，随进度反向旋转 180°。
+   令牌来源：LoadingIndicatorTokens.kt（ContainerWidth/Height 48, ActiveSize 38,
+   ActiveIndicatorColor primary, ContainedContainerColor primaryContainer, ContainedActiveColor onPrimaryContainer,
+   ContainerShape CornerFull） */
 @layer m3e.components {
   .m3e-loading-indicator {
     --m3e-loading-size: 48px;
     --m3e-loading-active: 38px;
     --m3e-loading-color: var(--m3e-color-primary);
     position: relative;
-    display: inline-grid;
-    place-items: center;
+    display: inline-block;
     width: var(--m3e-loading-size);
     height: var(--m3e-loading-size);
     border-radius: var(--m3e-shape-full);
+    overflow: hidden;
+    color: var(--m3e-loading-color);
     flex: none;
+    vertical-align: middle;
   }
 
+  /* 无 JS 时的静态回退形态（JS 行为接管后由官方形状 SVG 替换） */
   .m3e-loading-indicator__shape {
+    position: absolute;
+    inset: 0;
+    margin: auto;
     width: var(--m3e-loading-active);
     height: var(--m3e-loading-active);
-    background: var(--m3e-loading-color);
-    animation: m3e-loading-morph 1.6s linear infinite;
-    will-change: transform, border-radius;
+    background: currentColor;
+    border-radius: 50%;
+  }
+
+  .m3e-loading-indicator--enhanced > .m3e-loading-indicator__shape {
+    display: none;
+  }
+
+  .m3e-loading-indicator__svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .m3e-loading-indicator__path {
+    fill: currentColor;
   }
 
   .m3e-loading-indicator--contained {
@@ -28,62 +54,14 @@
     --m3e-loading-color: var(--m3e-color-on-primary-container);
   }
 
+  /* 自定义缩放尺寸（官方基线固定 48 / 38，此处按比例缩放整个 SVG） */
   .m3e-loading-indicator--sm {
     --m3e-loading-size: 24px;
     --m3e-loading-active: 19px;
   }
 
-  /* 确定性进度（可选）：形状随进度展开 */
-  .m3e-loading-indicator--determinate .m3e-loading-indicator__shape {
-    animation: none;
-    border-radius: var(--m3e-shape-full);
-    transform: rotate(calc(var(--m3e-loading-progress, 0) * 3.6deg))
-      scale(calc(0.45 + var(--m3e-loading-progress, 0) * 0.0055));
-  }
-
-  @keyframes m3e-loading-morph {
-    0% {
-      transform: rotate(0deg) scale(1);
-      border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%;
-      animation-timing-function: cubic-bezier(0.42, 1.67, 0.21, 0.9);
-    }
-    20% {
-      transform: rotate(120deg) scale(0.94);
-      border-radius: 42% 58% 34% 66% / 46% 40% 60% 54%;
-      animation-timing-function: cubic-bezier(0.38, 1.21, 0.22, 1);
-    }
-    40% {
-      transform: rotate(240deg) scale(1.04);
-      border-radius: 28% 72% 30% 70% / 62% 34% 66% 38%;
-      animation-timing-function: cubic-bezier(0.34, 0.8, 0.34, 1);
-    }
-    60% {
-      transform: rotate(360deg) scale(0.96);
-      border-radius: 58% 42% 64% 36% / 36% 62% 38% 64%;
-      animation-timing-function: cubic-bezier(0.39, 1.29, 0.35, 0.98);
-    }
-    80% {
-      transform: rotate(480deg) scale(1.02);
-      border-radius: 34% 66% 44% 56% / 58% 42% 58% 42%;
-      animation-timing-function: cubic-bezier(0.34, 0.88, 0.34, 1);
-    }
-    100% {
-      transform: rotate(600deg) scale(1);
-      border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .m3e-loading-indicator__shape {
-      animation: none;
-      border-radius: var(--m3e-shape-full);
-      transform: none;
-    }
-  }
-
-  [data-m3e-reduced-motion='true'] .m3e-loading-indicator__shape {
-    animation: none;
-    border-radius: var(--m3e-shape-full);
-    transform: none;
+  .m3e-loading-indicator--lg {
+    --m3e-loading-size: 96px;
+    --m3e-loading-active: 76px;
   }
 }

@@ -239,7 +239,7 @@ export const docsOther2: Record<string, ComponentDocData> = {
   <div class="m3e-slider__track"></div>
   <div class="m3e-slider__stop" aria-hidden="true"></div>
   <div class="m3e-slider__value-indicator" aria-hidden="true"></div>
-  <input class="m3e-slider__input" type="range" min="0" max="100" value="65" aria-label="亮度" style="writing-mode: vertical-lr; direction: rtl" />
+  <input class="m3e-slider__input" type="range" min="0" max="100" value="65" aria-label="亮度" />
 </div>
 <div style="width: 100%; max-width: 260px">
   <div class="m3e-slider" data-m3e="slider">

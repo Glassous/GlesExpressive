@@ -56,10 +56,13 @@
     opacity: 1;
   }
 
+  /* 官方 SwitchImpl.measure：
+     - 未选中：手柄 16，距左 8（(32-16)/2）；按压：28，距左 2（中心保持 16）
+     - 选中：手柄 24，距左 24（52-24-4）；按压：28，距左 22（中心保持 36） */
   .m3e-switch__handle {
     position: absolute;
     top: 50%;
-    inset-inline-start: 4px;
+    inset-inline-start: 8px;
     width: 16px;
     height: 16px;
     border-radius: var(--m3e-shape-full);
@@ -90,6 +93,12 @@
   .m3e-switch:hover .m3e-switch__handle::before { opacity: var(--m3e-state-hover-opacity); }
   .m3e-switch:active .m3e-switch__handle::before { opacity: var(--m3e-state-pressed-opacity); }
 
+  /* 未选中悬停 / 聚焦 / 按压：手柄变为 onSurfaceVariant */
+  .m3e-switch:hover .m3e-switch__input:not(:checked) + .m3e-switch__track .m3e-switch__handle,
+  .m3e-switch:has(.m3e-switch__input:focus-visible:not(:checked)) .m3e-switch__handle {
+    background: var(--m3e-color-on-surface-variant);
+  }
+
   .m3e-switch__icon {
     position: absolute;
     font-size: 16px;
@@ -108,7 +117,7 @@
   }
 
   .m3e-switch__input:checked + .m3e-switch__track .m3e-switch__handle {
-    inset-inline-start: 20px;
+    inset-inline-start: 24px;
     width: 24px;
     height: 24px;
     background: var(--m3e-color-on-primary);
@@ -116,26 +125,33 @@
     --m3e-icon-fill: 1;
   }
 
+  /* 选中悬停 / 聚焦：手柄变为 primaryContainer（官方 SelectedHover/FocusHandleColor） */
+  .m3e-switch:hover .m3e-switch__input:checked + .m3e-switch__track .m3e-switch__handle,
+  .m3e-switch:has(.m3e-switch__input:focus-visible:checked) .m3e-switch__handle {
+    background: var(--m3e-color-primary-container);
+  }
+
   .m3e-switch__input:checked + .m3e-switch__track .m3e-switch__handle::before {
-    background: var(--m3e-color-primary);
+    background: var(--m3e-color-primary-container);
   }
 
   .m3e-switch__input:checked + .m3e-switch__track .m3e-switch__icon--on { opacity: 1; }
   .m3e-switch__input:checked + .m3e-switch__track .m3e-switch__icon--off { opacity: 0; }
 
-  /* 按压：手柄放大到 28px */
+  /* 按压：手柄放大到 28px（以原中心为轴：未选中中心 16 → 左 2；选中中心 36 → 左 22） */
   .m3e-switch:active .m3e-switch__handle {
     width: 28px;
     height: 28px;
   }
 
   .m3e-switch:active .m3e-switch__input:not(:checked) + .m3e-switch__track .m3e-switch__handle {
-    inset-inline-start: 4px;
+    inset-inline-start: 2px;
     background: var(--m3e-color-on-surface-variant);
   }
 
   .m3e-switch:active .m3e-switch__input:checked + .m3e-switch__track .m3e-switch__handle {
-    inset-inline-start: 16px;
+    inset-inline-start: 22px;
+    background: var(--m3e-color-primary-container);
   }
 
   /* 禁用态 */
@@ -144,21 +160,23 @@
   }
 
   .m3e-switch__input:disabled + .m3e-switch__track {
-    border-color: color-mix(in srgb, var(--m3e-color-on-surface) 12%, transparent);
-    background: color-mix(in srgb, var(--m3e-color-on-surface) 12%, transparent);
+    border-color: color-mix(in srgb, var(--m3e-color-on-surface) 12%, var(--m3e-color-surface));
+    background: color-mix(in srgb, var(--m3e-color-surface-container-highest) 12%, var(--m3e-color-surface));
   }
 
   .m3e-switch__input:disabled + .m3e-switch__track .m3e-switch__handle {
-    background: color-mix(in srgb, var(--m3e-color-on-surface) 38%, transparent);
+    background: color-mix(in srgb, var(--m3e-color-on-surface) 38%, var(--m3e-color-surface));
+    color: color-mix(in srgb, var(--m3e-color-surface-container-highest) 38%, var(--m3e-color-surface));
   }
 
   .m3e-switch__input:disabled:checked + .m3e-switch__track {
-    background: color-mix(in srgb, var(--m3e-color-on-surface) 12%, transparent);
+    background: color-mix(in srgb, var(--m3e-color-on-surface) 12%, var(--m3e-color-surface));
     border-color: transparent;
   }
 
   .m3e-switch__input:disabled:checked + .m3e-switch__track .m3e-switch__handle {
     background: var(--m3e-color-surface);
+    color: color-mix(in srgb, var(--m3e-color-on-surface) 38%, var(--m3e-color-surface));
   }
 
   .m3e-switch:has(.m3e-switch__input:disabled) .m3e-switch__label {

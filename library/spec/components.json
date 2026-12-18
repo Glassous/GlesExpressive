@@ -154,9 +154,9 @@
       "composeApis": ["LoadingIndicator", "ContainedLoadingIndicator", "LoadingIndicatorDefaults"],
       "tokenSources": ["LoadingIndicatorTokens.kt"],
       "css": ["components/loading-indicator.css"],
-      "js": [],
+      "js": ["loading-indicator"],
       "demoRoute": "/components/loading-indicator",
-      "webNotes": "M3E 用形状形变 + 旋转表达进行中（CSS keyframes 内 48 / 活动 38 / 全圆）；prefers-reduced-motion 下退化为静态圆形。"
+      "webNotes": "1:1 复刻官方 LoadingIndicator：48 容器 / 38 活动形状；不定进度在 7 个 MaterialShapes 间按官方 Morph 逐帧形变（每 650ms 一段，spring 0.6/200 阈值 0.1，每段旋转 90°，全局 4666ms 旋转 360°）；确定进度在 18° 圆形与 SoftBurst 间形变并反向旋转 180°；形变数据离线生成于 spec/loading-morphs.json；prefers-reduced-motion 下停留在静态初始形状。"
     },
     {
       "id": "progress-indicators",
@@ -170,7 +170,7 @@
       "css": ["components/progress-indicator.css"],
       "js": ["progress"],
       "demoRoute": "/components/progress-indicators",
-      "webNotes": "SVG 由 JS 生成：线性 4px 轨道 + 停靠点 4px，波浪振幅 3 / 波长 40（不定 20）；圆形 48 内含 40 轨迹，波浪振幅 1.6 / 波长 15；通过 data-m3e-value 属性驱动更新。"
+      "webNotes": "SVG 由 JS 按官方逐帧几何渲染：线性平直高 4 / 线性波浪高 10（波长 40、不定 20，最大振幅 3，轨道为平直线段，停靠点随进度收缩）；圆形平直 40×40、圆形波浪 48×48（9 顶点圆 ↔ 9 顶点圆角波浪星，innerRadius 0.75，波长 15）；确定与不确定动效关键帧、缓动与间隙裁剪均复刻 ProgressIndicator.kt / WavyProgressIndicator.kt；通过 data-m3e-value 属性驱动更新。"
     },
     {
       "id": "navigation-bar",

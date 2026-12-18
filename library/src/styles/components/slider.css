@@ -1,13 +1,21 @@
-/* M3E Slider — 细手柄 4×44 / 粗轨道 16 / 激活段 primary / 停靠点 4px / 值气泡
+/* M3E Slider — 轨道高 16 / 手柄 4×44 / 停靠点 4（距尾端 6）/ 手柄与轨道间隙 6（总间隙 8）
    支持单值、区间（.m3e-slider--range，双滑块）、垂直（.m3e-slider--vertical）
-   令牌来源：SliderTokens.kt */
+   令牌来源：SliderTokens.kt、Slider.kt（material3 1.5.0）
+   - HandleWidth 4 / HandleHeight 44；按压/聚焦时手柄宽度收窄到 2
+   - ActiveTrackColor primary / InactiveTrackColor secondaryContainer / 手柄 primary
+   - 停靠点颜色取 activeTrackColor；禁用：手柄与激活轨道 onSurface 38%，非激活轨道 onSurface 12% */
 @layer m3e.components {
   .m3e-slider {
     --m3e-slider-start: 0%;
     --m3e-slider-end: 0%;
+    --m3e-slider-start-gap: 0px;
     --m3e-slider-pos: var(--m3e-slider-end);
     --m3e-slider-thumb-w: 4px;
     --m3e-slider-gradient-dir: to right;
+    --m3e-slider-track: var(--m3e-color-secondary-container);
+    --m3e-slider-active: var(--m3e-color-primary);
+    --m3e-slider-handle: var(--m3e-color-primary);
+    --m3e-slider-stop: var(--m3e-color-primary);
 
     position: relative;
     display: flex;
@@ -24,33 +32,34 @@
     --m3e-slider-gradient-dir: to left;
   }
 
-  /* 轨道 */
+  /* 轨道（左右各留 6px：ActiveHandleLeadingSpace / TrailingSpace） */
   .m3e-slider__track {
     position: absolute;
-    inset-inline: 0;
+    inset-inline: 6px;
     top: 50%;
     height: 16px;
     transform: translateY(-50%);
     border-radius: var(--m3e-shape-full);
     background: linear-gradient(
       var(--m3e-slider-gradient-dir),
-      var(--m3e-color-secondary-container) 0 var(--m3e-slider-start),
-      var(--m3e-color-primary) var(--m3e-slider-start) var(--m3e-slider-end),
-      var(--m3e-color-secondary-container) var(--m3e-slider-end) 100%
+      var(--m3e-slider-track) 0 calc(var(--m3e-slider-start) - 8px),
+      transparent calc(var(--m3e-slider-start) - 8px) calc(var(--m3e-slider-start) + var(--m3e-slider-start-gap)),
+      var(--m3e-slider-active) calc(var(--m3e-slider-start) + var(--m3e-slider-start-gap)) calc(var(--m3e-slider-end) - 8px),
+      transparent calc(var(--m3e-slider-end) - 8px) calc(var(--m3e-slider-end) + 8px),
+      var(--m3e-slider-track) calc(var(--m3e-slider-end) + 8px) 100%
     );
     pointer-events: none;
-    overflow: hidden;
   }
 
-  /* 停靠点（4px，轨道末端内 6px） */
+  /* 停靠点（4px，距轨道尾端 6px） */
   .m3e-slider__stop {
     position: absolute;
     top: 50%;
-    inset-inline-end: 8px;
+    inset-inline-end: 6px;
     width: 4px;
     height: 4px;
     border-radius: var(--m3e-shape-full);
-    background: var(--m3e-color-secondary-container);
+    background: var(--m3e-slider-stop);
     transform: translateY(-50%);
     pointer-events: none;
   }
@@ -59,11 +68,12 @@
     display: none;
   }
 
-  /* 原生 range 语义层：透明轨道，仅显示 M3E 手柄 */
+  /* 原生 range 语义层：透明轨道 + M3E 手柄（左右内缩 4px，让手柄中心行程为 6px..w-6px） */
   .m3e-slider__input {
     position: absolute;
-    inset: 0;
-    width: 100%;
+    inset-inline: 4px;
+    top: 0;
+    width: calc(100% - 8px);
     height: 48px;
     margin: 0;
     appearance: none;
@@ -84,18 +94,33 @@
   .m3e-slider__input::-webkit-slider-thumb {
     appearance: none;
     -webkit-appearance: none;
+    box-sizing: border-box;
     width: var(--m3e-slider-thumb-w);
     height: 44px;
     margin-top: -14px;
     border-radius: var(--m3e-shape-full);
-    background: var(--m3e-color-primary);
+    background: var(--m3e-slider-handle);
     border: 0;
     box-shadow: none;
-    transition: width var(--m3e-motion-fast-spatial), height var(--m3e-motion-fast-spatial);
+    transition:
+      width var(--m3e-motion-fast-spatial),
+      background-color var(--m3e-motion-fast-effects);
   }
 
-  .m3e-slider__input:hover::-webkit-slider-thumb {
-    width: 4px;
+  .m3e-slider__input::-moz-range-track {
+    height: 16px;
+    background: transparent;
+    border: 0;
+  }
+
+  .m3e-slider__input::-moz-range-thumb {
+    box-sizing: border-box;
+    width: var(--m3e-slider-thumb-w);
+    height: 44px;
+    border-radius: var(--m3e-shape-full);
+    background: var(--m3e-slider-handle);
+    border: 0;
+    box-shadow: none;
   }
 
   .m3e-slider__input:active::-webkit-slider-thumb {
@@ -121,16 +146,16 @@
     z-index: 2;
   }
 
-  /* 值气泡 */
+  /* 值气泡（底部间距 12，位于手柄上方） */
   .m3e-slider__value-indicator {
     position: absolute;
-    bottom: calc(50% + 28px);
+    bottom: calc(50% + 34px);
     inset-inline-start: var(--m3e-slider-pos);
     transform: translateX(-50%) translateY(6px) scale(0.8);
     transform-origin: bottom center;
     min-width: 28px;
     padding: 4px 8px;
-    border-radius: var(--m3e-shape-sm);
+    border-radius: var(--m3e-shape-xs);
     background: var(--m3e-color-inverse-surface);
     color: var(--m3e-color-inverse-on-surface);
     font-family: var(--m3e-type-label-large-family);
@@ -148,6 +173,17 @@
     z-index: 3;
   }
 
+  .m3e-slider__value-indicator::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -5px;
+    transform: translateX(-50%);
+    border-inline: 5px solid transparent;
+    border-block-start: 5px solid var(--m3e-color-inverse-surface);
+    border-block-end: 0;
+  }
+
   .m3e-slider:hover .m3e-slider__value-indicator,
   .m3e-slider:focus-within .m3e-slider__value-indicator,
   .m3e-slider[data-m3e-dragging] .m3e-slider__value-indicator {
@@ -155,33 +191,25 @@
     transform: translateX(-50%) translateY(0) scale(1);
   }
 
-  .m3e-slider--no-indicator .m3e-slider__value-indicator {
+  .m3e-slider--no-indicator .m3e-slider__value-indicator,
+  .m3e-slider--range .m3e-slider__value-indicator {
     display: none;
   }
 
   /* 禁用 */
   .m3e-slider:has(.m3e-slider__input:disabled) {
     cursor: default;
-  }
-
-  .m3e-slider:has(.m3e-slider__input:disabled) .m3e-slider__track {
-    background: linear-gradient(
-      var(--m3e-slider-gradient-dir),
-      color-mix(in srgb, var(--m3e-color-on-surface) 12%, transparent) 0 var(--m3e-slider-start),
-      color-mix(in srgb, var(--m3e-color-on-surface) 38%, transparent) var(--m3e-slider-start) var(--m3e-slider-end),
-      color-mix(in srgb, var(--m3e-color-on-surface) 12%, transparent) var(--m3e-slider-end) 100%
-    );
-  }
-
-  .m3e-slider:has(.m3e-slider__input:disabled) .m3e-slider__input::-webkit-slider-thumb {
-    background: color-mix(in srgb, var(--m3e-color-on-surface) 38%, transparent);
+    --m3e-slider-track: color-mix(in srgb, var(--m3e-color-on-surface) 12%, var(--m3e-color-surface));
+    --m3e-slider-active: color-mix(in srgb, var(--m3e-color-on-surface) 38%, var(--m3e-color-surface));
+    --m3e-slider-handle: color-mix(in srgb, var(--m3e-color-on-surface) 38%, var(--m3e-color-surface));
+    --m3e-slider-stop: color-mix(in srgb, var(--m3e-color-on-surface) 38%, var(--m3e-color-surface));
   }
 
   .m3e-slider:has(.m3e-slider__input:disabled) .m3e-slider__value-indicator {
     display: none;
   }
 
-  /* 垂直滑块 */
+  /* 垂直滑块（旋转原生输入；--m3e-slider-length 由行为按容器高度同步） */
   .m3e-slider--vertical {
     width: 48px;
     min-width: 48px;
@@ -193,37 +221,70 @@
     inset-inline: auto;
     inset-block: 0;
     top: 0;
+    left: 50%;
     width: 16px;
     height: auto;
-    left: 50%;
     transform: translateX(-50%);
     background: linear-gradient(
       to top,
-      var(--m3e-color-secondary-container) 0 var(--m3e-slider-start),
-      var(--m3e-color-primary) var(--m3e-slider-start) var(--m3e-slider-end),
-      var(--m3e-color-secondary-container) var(--m3e-slider-end) 100%
+      var(--m3e-slider-track) 0 calc(var(--m3e-slider-start) - 8px),
+      transparent calc(var(--m3e-slider-start) - 8px) calc(var(--m3e-slider-start) + var(--m3e-slider-start-gap)),
+      var(--m3e-slider-active) calc(var(--m3e-slider-start) + var(--m3e-slider-start-gap)) calc(var(--m3e-slider-end) - 8px),
+      transparent calc(var(--m3e-slider-end) - 8px) calc(var(--m3e-slider-end) + 8px),
+      var(--m3e-slider-track) calc(var(--m3e-slider-end) + 8px) 100%
     );
   }
 
   .m3e-slider--vertical .m3e-slider__input {
-    width: 200px;
-    height: 48px;
     inset: auto;
     top: 50%;
     left: 50%;
+    width: var(--m3e-slider-length, 200px);
+    height: 48px;
     transform: translate(-50%, -50%) rotate(-90deg);
   }
 
+  /* 旋转后：手柄 44 宽 × 4 高 → 视觉上 4 宽 × 44 高；按压/聚焦时收窄为 2 */
+  .m3e-slider--vertical .m3e-slider__input::-webkit-slider-thumb {
+    width: 44px;
+    height: 4px;
+    margin-top: 6px;
+  }
+
+  .m3e-slider--vertical .m3e-slider__input:active::-webkit-slider-thumb {
+    width: 44px;
+    height: 2px;
+  }
+
+  .m3e-slider--vertical .m3e-slider__input:focus-visible::-webkit-slider-thumb {
+    width: 44px;
+    height: 2px;
+  }
+
+  .m3e-slider--vertical .m3e-slider__input::-moz-range-thumb {
+    width: 44px;
+    height: 4px;
+  }
+
   .m3e-slider--vertical .m3e-slider__stop {
-    display: none;
+    top: 6px;
+    left: 50%;
+    inset-inline-end: auto;
+    transform: translateX(-50%);
   }
 
   .m3e-slider--vertical .m3e-slider__value-indicator {
     bottom: auto;
-    inset-block-start: auto;
-    top: 50%;
+    top: calc(100% - var(--m3e-slider-pos));
     inset-inline-start: calc(100% + 4px);
     transform: translateY(-50%) scale(0.8);
+  }
+
+  .m3e-slider--vertical .m3e-slider__value-indicator::after {
+    left: -5px;
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%) rotate(-90deg);
   }
 
   .m3e-slider--vertical:hover .m3e-slider__value-indicator,

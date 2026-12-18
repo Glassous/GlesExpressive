@@ -20,6 +20,12 @@
 
   .m3e-btn-group--standard > .m3e-btn {
     flex: none;
+    transition:
+      width var(--m3e-motion-fast-spatial),
+      min-width var(--m3e-motion-fast-spatial),
+      border-radius var(--m3e-motion-fast-spatial),
+      background-color var(--m3e-motion-fast-effects),
+      color var(--m3e-motion-fast-effects);
   }
 
   .m3e-btn-group--standard > .m3e-btn-group__overflow {
@@ -40,7 +46,8 @@
   .m3e-btn-group--connected > .m3e-btn {
     flex: 1 1 0;
     min-width: 0;
-    padding-inline: 12px;
+    /* 官方 ConnectedButtonGroup 子项使用 ToggleButton 的 ContentPadding（ButtonWithIcon: 16/24，无图标: 24/24） */
+    padding-inline: 24px;
     border-radius: var(--m3e-shape-sm);
     transition:
       border-radius var(--m3e-motion-fast-spatial),
@@ -69,17 +76,26 @@
     z-index: 2;
   }
 
-  /* 按压内角收缩（4px），高于选中规则顺序 */
+  .m3e-btn-group--connected > .m3e-btn:has(.m3e-icon) {
+    padding-inline: 16px 24px;
+  }
+
+  /* 按压内角收缩（4px）：保留首尾外侧全圆角，仅压缩相邻内角 */
   .m3e-btn-group--connected > .m3e-btn:active:not(:disabled):not([aria-disabled='true']),
   .m3e-btn-group--connected > .m3e-btn[data-m3e-pressed='true'] {
     border-radius: var(--m3e-shape-xs);
   }
 
-  /* 图标尺寸随按钮尺寸 */
-  .m3e-btn-group--connected > .m3e-btn.m3e-btn--md,
-  .m3e-btn-group--connected > .m3e-btn.m3e-btn--lg,
-  .m3e-btn-group--connected > .m3e-btn.m3e-btn--xl {
-    padding-inline: 16px;
+  .m3e-btn-group--connected > .m3e-btn:first-child:active:not(:disabled):not([aria-disabled='true']),
+  .m3e-btn-group--connected > .m3e-btn:first-child[data-m3e-pressed='true'] {
+    border-start-start-radius: var(--m3e-shape-full);
+    border-end-start-radius: var(--m3e-shape-full);
+  }
+
+  .m3e-btn-group--connected > .m3e-btn:last-child:active:not(:disabled):not([aria-disabled='true']),
+  .m3e-btn-group--connected > .m3e-btn:last-child[data-m3e-pressed='true'] {
+    border-start-end-radius: var(--m3e-shape-full);
+    border-end-end-radius: var(--m3e-shape-full);
   }
 
   /* 溢出菜单按钮（复用 m3e-icon-btn 外观） */

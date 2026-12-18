@@ -62,11 +62,25 @@
     min-height: 64px;
     flex-direction: column;
     gap: 4px;
-    font-family: var(--m3e-type-label-medium-family);
-    font-size: var(--m3e-type-label-medium-size);
-    line-height: var(--m3e-type-label-medium-line-height);
-    font-weight: var(--m3e-type-label-medium-weight);
-    letter-spacing: var(--m3e-type-label-medium-tracking);
+  }
+
+  /* 未选中态悬停 / 聚焦 / 按压文字与图标变为 onSurface（官方 InactiveHover/Focus/PressedLabelTextColor） */
+  .m3e-tabs__tab:hover,
+  .m3e-tabs__tab:focus-visible,
+  .m3e-tabs__tab:active {
+    color: var(--m3e-color-on-surface);
+  }
+
+  .m3e-tabs__tab[aria-selected='true']:hover,
+  .m3e-tabs__tab[aria-selected='true']:focus-visible,
+  .m3e-tabs__tab[aria-selected='true']:active {
+    color: var(--m3e-color-primary);
+  }
+
+  .m3e-tabs--secondary .m3e-tabs__tab[aria-selected='true']:hover,
+  .m3e-tabs--secondary .m3e-tabs__tab[aria-selected='true']:focus-visible,
+  .m3e-tabs--secondary .m3e-tabs__tab[aria-selected='true']:active {
+    color: var(--m3e-color-on-surface);
   }
 
   .m3e-tabs__tab .m3e-icon {

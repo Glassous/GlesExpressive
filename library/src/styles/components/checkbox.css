@@ -61,7 +61,7 @@
   .m3e-checkbox__box::after {
     content: '';
     position: absolute;
-    inset: -14px;
+    inset: -13px;
     border-radius: var(--m3e-shape-full);
     border: 3px solid var(--m3e-color-secondary);
     opacity: 0;
@@ -72,6 +72,14 @@
   .m3e-checkbox:hover .m3e-checkbox__box::before { opacity: var(--m3e-state-hover-opacity); }
   .m3e-checkbox:active .m3e-checkbox__box::before { opacity: var(--m3e-state-pressed-opacity); }
   .m3e-checkbox__input:focus-visible + .m3e-checkbox__box::after { opacity: 1; }
+
+  /* 未选中态：悬停 / 按压 / 聚焦时描边变为 onSurface（官方 UnselectedHover/Pressed/FocusOutlineColor） */
+  .m3e-checkbox:hover .m3e-checkbox__input:not(:checked):not(:indeterminate) + .m3e-checkbox__box,
+  .m3e-checkbox:active .m3e-checkbox__input:not(:checked):not(:indeterminate) + .m3e-checkbox__box,
+  .m3e-checkbox__input:focus-visible:not(:checked):not(:indeterminate) + .m3e-checkbox__box {
+    border-color: var(--m3e-color-on-surface);
+    --m3e-checkbox-state: var(--m3e-color-on-surface);
+  }
 
   .m3e-checkbox__icon {
     position: relative;

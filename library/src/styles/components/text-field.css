@@ -176,6 +176,15 @@
     border-color: var(--m3e-color-on-surface);
   }
 
+  /* Outlined 悬停时标签变为 onSurface（HoverLabelColor） */
+  .m3e-text-field--outlined .m3e-text-field__container:hover:not(:focus-within) .m3e-text-field__label {
+    color: var(--m3e-color-on-surface);
+  }
+
+  .m3e-text-field--outlined.m3e-text-field--error .m3e-text-field__container:hover:not(:focus-within) .m3e-text-field__label {
+    color: var(--m3e-color-on-error-container);
+  }
+
   .m3e-text-field--outlined .m3e-text-field__label {
     inset-inline-start: 12px;
     padding-inline: 4px;
@@ -249,6 +258,11 @@
 
   .m3e-text-field--error .m3e-text-field__input {
     caret-color: var(--m3e-color-error);
+  }
+
+  /* 错误态前导图标保持 onSurfaceVariant（仅尾部图标变 error） */
+  .m3e-text-field--error .m3e-text-field__leading {
+    color: var(--m3e-color-on-surface-variant);
   }
 
   .m3e-text-field--error .m3e-text-field__container:hover:not(:focus-within) {

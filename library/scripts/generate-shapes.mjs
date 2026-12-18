@@ -613,6 +613,394 @@ for (const [id, build] of Object.entries(MATERIAL_SHAPES)) {
   };
 }
 
+// ============================================================================
+// 官方 Morph 匹配算法移植（androidx.graphics:graphics-shapes 1.0.1）
+// 用于 Loading Indicator：Morph.kt / PolygonMeasure.kt / FeatureMapping.kt / FloatMapping.kt
+// ============================================================================
+const DIST_EPS = 1e-4;
+const ANGLE_EPS = 1e-6;
+const TWO_PI = 2 * PI;
+const positiveModulo = (num, mod) => ((num % mod) + mod) % mod;
+const angleOf = (x, y) => (Math.atan2(y, x) + TWO_PI) % TWO_PI;
+
+function polyBounds(poly) {
+  const b = [Infinity, Infinity, -Infinity, -Infinity];
+  for (const c of poly.cubics) cubicBoundsApprox(c, b);
+  return b;
+}
+
+// RoundedPolygon.calculateMaxBounds
+function polyMaxBounds(poly) {
+  let maxDistSquared = 0;
+  for (const c of poly.cubics) {
+    const ax = c[0] - poly.centerX;
+    const ay = c[1] - poly.centerY;
+    const mid = cubicPoint(c, 0.5);
+    const mx = mid.x - poly.centerX;
+    const my = mid.y - poly.centerY;
+    maxDistSquared = Math.max(maxDistSquared, ax * ax + ay * ay, mx * mx + my * my);
+  }
+  const d = Math.sqrt(maxDistSquared);
+  return [poly.centerX - d, poly.centerY - d, poly.centerX + d, poly.centerY + d];
+}
+
+function calculateScaleFactor(polygons) {
+  let scaleFactor = 1;
+  for (const p of polygons) {
+    const b = polyBounds(p);
+    const mb = polyMaxBounds(p);
+    const scaleX = (b[2] - b[0]) / (mb[2] - mb[0]);
+    const scaleY = (b[3] - b[1]) / (mb[3] - mb[1]);
+    scaleFactor = Math.min(scaleFactor, Math.max(scaleX, scaleY));
+  }
+  return scaleFactor;
+}
+
+class AngleMeasurer {
+  constructor(cx, cy) {
+    this.cx = cx;
+    this.cy = cy;
+  }
+  measureCubic(c) {
+    const a0 = angleOf(c[0] - this.cx, c[1] - this.cy);
+    const a1 = angleOf(c[6] - this.cx, c[7] - this.cy);
+    const m = positiveModulo(a1 - a0, TWO_PI);
+    return m > TWO_PI - DIST_EPS ? 0 : m;
+  }
+  findCubicCutPoint(c, m) {
+    const angle0 = angleOf(c[0] - this.cx, c[1] - this.cy);
+    const f = (t) => {
+      const p = cubicPoint(c, t);
+      const a = angleOf(p.x - this.cx, p.y - this.cy);
+      return Math.abs(positiveModulo(a - angle0, TWO_PI) - m);
+    };
+    let a = 0;
+    let b = 1;
+    while (b - a > 1e-5) {
+      const c1 = (2 * a + b) / 3;
+      const c2 = (2 * b + a) / 3;
+      if (f(c1) < f(c2)) b = c2;
+      else a = c1;
+    }
+    return (a + b) / 2;
+  }
+}
+
+class MeasuredPolygon {
+  constructor(measurer, features, cubics, outlineProgress) {
+    this.measurer = measurer;
+    this.features = features;
+    const measured = [];
+    let start = 0;
+    for (let i = 0; i < cubics.length; i++) {
+      if (outlineProgress[i + 1] - outlineProgress[i] > DIST_EPS) {
+        measured.push(new MeasuredCubic(measurer, cubics[i], start, outlineProgress[i + 1]));
+        start = outlineProgress[i + 1];
+      }
+    }
+    measured[measured.length - 1].endOutlineProgress = 1;
+    this.cubics = measured;
+  }
+  get length() {
+    return this.cubics.length;
+  }
+  at(i) {
+    return i < this.cubics.length ? this.cubics[i] : null;
+  }
+  cutAndShift(cuttingPoint) {
+    if (cuttingPoint < DIST_EPS) return this;
+    const cubics = this.cubics;
+    const targetIndex = cubics.findIndex((c) => cuttingPoint >= c.startOutlineProgress && cuttingPoint <= c.endOutlineProgress);
+    const target = cubics[targetIndex];
+    const [b1, b2] = target.cutAtProgress(cuttingPoint);
+    const retCubics = [b2.cubic];
+    for (let i = 1; i < cubics.length; i++) retCubics.push(cubics[(i + targetIndex) % cubics.length].cubic);
+    retCubics.push(b1.cubic);
+    const retOutlineProgress = [];
+    for (let index = 0; index < cubics.length + 2; index++) {
+      if (index === 0) retOutlineProgress.push(0);
+      else if (index === cubics.length + 1) retOutlineProgress.push(1);
+      else {
+        const cubicIndex = (targetIndex + index - 1) % cubics.length;
+        retOutlineProgress.push(positiveModulo(cubics[cubicIndex].endOutlineProgress - cuttingPoint, 1));
+      }
+    }
+    const newFeatures = this.features.map((f) => ({
+      progress: positiveModulo(f.progress - cuttingPoint, 1),
+      feature: f.feature,
+    }));
+    return new MeasuredPolygon(this.measurer, newFeatures, retCubics, retOutlineProgress);
+  }
+  static measurePolygon(measurer, polygon) {
+    const cubics = [];
+    const featureToCubic = [];
+    for (const feature of polygon.features) {
+      for (let ci = 0; ci < feature.cubics.length; ci++) {
+        if (feature.type === 'corner' && ci === Math.floor(feature.cubics.length / 2)) {
+          featureToCubic.push([feature, cubics.length]);
+        }
+        cubics.push(feature.cubics[ci]);
+      }
+    }
+    const measures = [0];
+    for (const c of cubics) measures.push(measures[measures.length - 1] + measurer.measureCubic(c));
+    const total = measures[measures.length - 1];
+    const outlineProgress = measures.map((m) => m / total);
+    const features = featureToCubic.map(([feature, ix]) => ({
+      progress: (outlineProgress[ix] + outlineProgress[ix + 1]) / 2,
+      feature,
+    }));
+    return new MeasuredPolygon(measurer, features, cubics, outlineProgress);
+  }
+}
+
+class MeasuredCubic {
+  constructor(measurer, cubic, startOutlineProgress, endOutlineProgress) {
+    this.measurer = measurer;
+    this.cubic = cubic;
+    this.startOutlineProgress = startOutlineProgress;
+    this.endOutlineProgress = endOutlineProgress;
+    this.measuredSize = measurer.measureCubic(cubic);
+  }
+  cutAtProgress(cutOutlineProgress) {
+    const bounded = Math.min(Math.max(cutOutlineProgress, this.startOutlineProgress), this.endOutlineProgress);
+    const size = this.endOutlineProgress - this.startOutlineProgress;
+    const relative = (bounded - this.startOutlineProgress) / size;
+    const t = this.measurer.findCubicCutPoint(this.cubic, relative * this.measuredSize);
+    const [c1, c2] = cubicSplit(this.cubic, t);
+    return [
+      new MeasuredCubic(this.measurer, c1, this.startOutlineProgress, bounded),
+      new MeasuredCubic(this.measurer, c2, bounded, this.endOutlineProgress),
+    ];
+  }
+}
+
+// DoubleMapper / linearMap
+function progressInRange(p, from, to) {
+  return to >= from ? p >= from && p <= to : p >= from || p <= to;
+}
+function linearMap(xv, yv, x) {
+  const n = xv.length;
+  let segStart = 0;
+  for (let i = 0; i < n; i++) {
+    if (progressInRange(x, xv[i], xv[(i + 1) % n])) {
+      segStart = i;
+      break;
+    }
+  }
+  const segEnd = (segStart + 1) % n;
+  const sizeX = positiveModulo(xv[segEnd] - xv[segStart], 1);
+  const sizeY = positiveModulo(yv[segEnd] - yv[segStart], 1);
+  const pos = sizeX < 0.001 ? 0.5 : positiveModulo(x - xv[segStart], 1) / sizeX;
+  return positiveModulo(yv[segStart] + sizeY * pos, 1);
+}
+class DoubleMapper {
+  constructor(pairs) {
+    this.xv = pairs.map((p) => p[0]);
+    this.yv = pairs.map((p) => p[1]);
+  }
+  map(x) {
+    return linearMap(this.xv, this.yv, x);
+  }
+  mapBack(x) {
+    return linearMap(this.yv, this.xv, x);
+  }
+}
+
+function featureDistSquared(f1, f2) {
+  if (f1.type === 'corner' && f2.type === 'corner' && f1.convex !== f2.convex) return Number.MAX_VALUE;
+  const c1x = (f1.cubics[0][0] + f1.cubics[f1.cubics.length - 1][6]) / 2;
+  const c1y = (f1.cubics[0][1] + f1.cubics[f1.cubics.length - 1][7]) / 2;
+  const c2x = (f2.cubics[0][0] + f2.cubics[f2.cubics.length - 1][6]) / 2;
+  const c2y = (f2.cubics[0][1] + f2.cubics[f2.cubics.length - 1][7]) / 2;
+  const dx = c1x - c2x;
+  const dy = c1y - c2y;
+  return dx * dx + dy * dy;
+}
+const argMin = (count, f) => {
+  let best = 0;
+  let bestVal = f(0);
+  for (let i = 1; i < count; i++) {
+    const v = f(i);
+    if (v < bestVal) {
+      best = i;
+      bestVal = v;
+    }
+  }
+  return best;
+};
+function doMapping(f1, f2) {
+  const m = f1.length;
+  const n = f2.length;
+  const ix = argMin(n, (i) => featureDistSquared(f1[0].feature, f2[i].feature));
+  const ret = [f2[ix]];
+  let lastPicked = ix;
+  for (let i = 1; i < m; i++) {
+    const rawLast = ix - (m - i);
+    const last = rawLast > lastPicked ? rawLast : rawLast + n;
+    const best = lastPicked + 1 + argMin(last - lastPicked, (k) => {
+      const idx = (lastPicked + 1 + k) % n;
+      return featureDistSquared(f1[i].feature, f2[idx].feature);
+    });
+    ret.push(f2[best % n]);
+    lastPicked = best;
+  }
+  return ret;
+}
+function featureMapper(features1, features2) {
+  const f1 = features1.filter((f) => f.feature.type === 'corner');
+  const f2 = features2.filter((f) => f.feature.type === 'corner');
+  let m1;
+  let m2;
+  if (f1.length > f2.length) {
+    m1 = doMapping(f2, f1);
+    m2 = f2;
+  } else {
+    m1 = f1;
+    m2 = doMapping(f1, f2);
+  }
+  const pairs = [];
+  for (let i = 0; i < m1.length && i < m2.length; i++) pairs.push([m1[i].progress, m2[i].progress]);
+  return new DoubleMapper(pairs);
+}
+
+// Morph.match
+function morphPairs(p1, p2) {
+  const mp1 = MeasuredPolygon.measurePolygon(new AngleMeasurer(p1.centerX, p1.centerY), p1);
+  const mp2 = MeasuredPolygon.measurePolygon(new AngleMeasurer(p2.centerX, p2.centerY), p2);
+  const dm = featureMapper(mp1.features, mp2.features);
+  const cut = dm.map(0);
+  const bs1 = mp1;
+  const bs2 = mp2.cutAndShift(cut);
+  const ret = [];
+  let i1 = 0;
+  let i2 = 0;
+  let b1 = bs1.at(i1++);
+  let b2 = bs2.at(i2++);
+  let guard = 0;
+  while (b1 && b2) {
+    if (++guard > 5000) throw new Error('Morph 匹配未收敛');
+    const b1a = i1 === bs1.length ? 1 : b1.endOutlineProgress;
+    const b2a = i2 === bs2.length ? 1 : dm.mapBack(positiveModulo(b2.endOutlineProgress + cut, 1));
+    const minb = Math.min(b1a, b2a);
+    let seg1;
+    let newb1;
+    if (b1a > minb + ANGLE_EPS) {
+      const r = b1.cutAtProgress(minb);
+      seg1 = r[0];
+      newb1 = r[1];
+    } else {
+      seg1 = b1;
+      newb1 = bs1.at(i1++);
+    }
+    let seg2;
+    let newb2;
+    if (b2a > minb + ANGLE_EPS) {
+      const r = b2.cutAtProgress(positiveModulo(dm.map(minb) - cut, 1));
+      seg2 = r[0];
+      newb2 = r[1];
+    } else {
+      seg2 = b2;
+      newb2 = bs2.at(i2++);
+    }
+    ret.push([seg1.cubic, seg2.cubic]);
+    b1 = newb1;
+    b2 = newb2;
+  }
+  if (b1 || b2) throw new Error('Morph 匹配未能完全配对');
+  return ret.map(([a, b]) => [a.map((v) => Number(v.toFixed(6))), b.map((v) => Number(v.toFixed(6)))]);
+}
+
+const morphRound = (v) => Number(v.toFixed(6));
+const INDETERMINATE_SHAPE_IDS = ['soft-burst', 'cookie-9-sided', 'pentagon', 'pill', 'sunny', 'cookie-4-sided', 'oval'];
+const ACTIVE_SCALE = 38 / 48;
+{
+  const polyCache = {};
+  const getPoly = (id) => (polyCache[id] ??= MATERIAL_SHAPES[id]());
+  const rawPolys = INDETERMINATE_SHAPE_IDS.map(getPoly);
+  const normalizedPolys = rawPolys.map((p) => p.normalized());
+  const indMorphs = [];
+  for (let i = 0; i < normalizedPolys.length; i++) {
+    const from = INDETERMINATE_SHAPE_IDS[i];
+    const to = INDETERMINATE_SHAPE_IDS[(i + 1) % normalizedPolys.length];
+    indMorphs.push({
+      from,
+      to,
+      pairs: morphPairs(normalizedPolys[i], normalizedPolys[(i + 1) % normalizedPolys.length]),
+    });
+  }
+  // 确定进度：MaterialShapes.Circle.transformed(rotateZ(360 / 20)) → SoftBurst
+  const circleRotated = MATERIAL_SHAPES.circle().transformed(rotateZ(360 / 20));
+  const detPolys = [circleRotated, MATERIAL_SHAPES['soft-burst']()];
+  const detNorm = detPolys.map((p) => p.normalized());
+  const loadingMorphs = {
+    meta: {
+      generatedAt: new Date().toISOString().slice(0, 10),
+      source: 'androidx.compose.material3.LoadingIndicator.kt (material3 1.5.0) + androidx.graphics:graphics-shapes:1.0.1 Morph 算法移植',
+      activeScale: ACTIVE_SCALE,
+      indeterminateShapes: INDETERMINATE_SHAPE_IDS,
+      indeterminate: {
+        containerSize: 48,
+        activeSize: 38,
+        scaleFactor: morphRound(calculateScaleFactor(rawPolys) * ACTIVE_SCALE),
+        morphIntervalMs: 650,
+        globalRotationDurationMs: 4666,
+        spring: { dampingRatio: 0.6, stiffness: 200, visibilityThreshold: 0.1 },
+      },
+      determinate: {
+        scaleFactor: morphRound(calculateScaleFactor(detPolys) * ACTIVE_SCALE),
+        rotationDegrees: 180,
+      },
+    },
+    indeterminate: {
+      scaleFactor: morphRound(calculateScaleFactor(rawPolys) * ACTIVE_SCALE),
+      morphs: indMorphs,
+    },
+    determinate: {
+      scaleFactor: morphRound(calculateScaleFactor(detPolys) * ACTIVE_SCALE),
+      morphs: [
+        {
+          from: 'circle@18deg',
+          to: 'soft-burst',
+          pairs: morphPairs(detNorm[0], detNorm[1]),
+        },
+      ],
+    },
+  };
+  fs.writeFileSync(path.join(specDir, 'loading-morphs.json'), JSON.stringify(loadingMorphs, null, 1) + '\n');
+  console.log(`[generate-shapes] ✓ LoadingIndicator Morphs → spec/loading-morphs.json（不定 ${indMorphs.length} 段 / 确定 1 段）`);
+}
+
+// ============================================================================
+// 圆形波浪进度指示器（CircularWavyProgressIndicator）多边形：9 顶点圆 ↔ 9 顶点波浪星
+// 来源：CircularWavyProgressModifiers.kt CircularShapes.update（r = 48/2 - 4/2 = 22,
+// 2πr / wavelength 15 = 9.2 → 9 顶点；innerRadius 0.75；rounding 0.35/smoothing 0.4；innerRounding 0.5）
+// ============================================================================
+{
+  const circle9 = circlePolygon(9).normalized();
+  const star9 = starPolygon({
+    numVerticesPerRadius: 9,
+    radius: 1,
+    innerRadius: 0.75,
+    rounding: round(0.35, 0.4),
+    innerRounding: round(0.5, 0),
+  }).normalized();
+  const progressShapes = {
+    meta: {
+      generatedAt: new Date().toISOString().slice(0, 10),
+      source: 'androidx.compose.material3.internal.CircularWavyProgressModifiers.kt (material3 1.5.0) CircularShapes',
+      vertexCount: 9,
+      containerSize: 48,
+      strokeWidth: 4,
+      wavelength: 15,
+    },
+    circle9: { cubics: circle9.cubics.map((c) => c.map(morphRound)) },
+    star9: { cubics: star9.cubics.map((c) => c.map(morphRound)) },
+  };
+  fs.writeFileSync(path.join(specDir, 'progress-shapes.json'), JSON.stringify(progressShapes, null, 1) + '\n');
+  console.log('[generate-shapes] ✓ 圆形波浪进度多边形 → spec/progress-shapes.json（9 顶点圆/星）');
+}
+
 const spec = {
   meta: {
     generatedAt: new Date().toISOString().slice(0, 10),

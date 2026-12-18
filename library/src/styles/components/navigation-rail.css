@@ -104,7 +104,8 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: currentColor;
+    /* NavigationRailColorTokens：激活/未激活的悬停与按压状态层均为 OnSecondaryContainer */
+    background: var(--m3e-color-on-secondary-container);
     opacity: 0;
     transition: opacity var(--m3e-motion-fast-effects);
     pointer-events: none;
@@ -112,6 +113,10 @@
 
   .m3e-nav-rail__item:hover .m3e-nav-rail__indicator::after {
     opacity: var(--m3e-state-hover-opacity);
+  }
+
+  .m3e-nav-rail__item:active .m3e-nav-rail__indicator::after {
+    opacity: var(--m3e-state-pressed-opacity);
   }
 
   .m3e-nav-rail__indicator .m3e-icon {
@@ -155,8 +160,8 @@
   .m3e-nav-rail[data-m3e-expanded] .m3e-nav-rail__item {
     flex-direction: row;
     justify-content: flex-start;
-    gap: 12px;
-    min-height: 56px;
+    gap: 8px; /* NavigationRailHorizontalItemTokens.IconLabelSpace */
+    min-height: 56px; /* NavigationRailHorizontalItemTokens.ActiveIndicatorHeight */
     padding: 8px 16px;
     border-radius: var(--m3e-shape-full);
     font-family: var(--m3e-type-label-large-family);

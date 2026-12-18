@@ -21,7 +21,7 @@
     gap: 8px;
     height: var(--m3e-chip-height);
     padding-inline: var(--m3e-chip-leading-space) var(--m3e-chip-trailing-space);
-    border-radius: var(--m3e-shape-md);
+    border-radius: var(--m3e-shape-sm); /* ChipsTokens.ContainerShape = CornerSmall (8px) */
     background: var(--m3e-chip-container);
     color: var(--m3e-chip-content);
     border: var(--m3e-chip-outline-width) solid var(--m3e-chip-outline);
@@ -180,6 +180,15 @@
 
   .m3e-chip--elevated.m3e-chip--filter[aria-pressed='true'] {
     --m3e-chip-container: var(--m3e-color-secondary-container);
+  }
+
+  /* 平直 Filter Chip 选中态悬停抬升 1（FlatSelectedHoverContainerElevation） */
+  .m3e-chip--filter[aria-pressed='true']:not(.m3e-chip--elevated):hover:not(:disabled):not([aria-disabled='true']) {
+    box-shadow: var(--m3e-elevation-shadow-1);
+  }
+
+  .m3e-chip--filter[aria-pressed='true']:not(.m3e-chip--elevated):active:not(:disabled):not([aria-disabled='true']) {
+    box-shadow: var(--m3e-elevation-shadow-0);
   }
 
   /* ---- 禁用态 ---- */

@@ -209,7 +209,7 @@ export const docsActions: Record<string, ComponentDocData> = {
 
   'extended-fabs': {
     lead:
-      '扩展 FAB 在 FAB 基础上增加文字标签，用于需要更明确说明的主要操作。高度 56 / 80 / 96，圆角 16 / 20 / 28，默认 primaryContainer 容器。',
+      '扩展 FAB 在 FAB 基础上增加文字标签，用于需要更明确说明的主要操作。高度 56 / 80 / 96，圆角 16 / 20 / 28，默认 primaryContainer 容器；文字统一使用 labelLarge（不随尺寸放大），图标与文字间距 8 / 16 / 20。',
     usage: [
       '用于页面最主要且需要文字解释的动作（如“新建文档”“Compose”）。',
       'Small（56）用于 compact 窗口；Medium（80）用于常规页面；Large（96）用于大屏首屏。',
@@ -235,11 +235,12 @@ export const docsActions: Record<string, ComponentDocData> = {
       },
     ],
     tokens: [
-      { label: 'Small', token: 'ExtendedFabSmallTokens.ContainerHeight', value: '56px / 图标 24px / 圆角 16px' },
-      { label: 'Medium', token: 'ExtendedFabMediumTokens.ContainerHeight', value: '80px / 图标 28px / 圆角 20px' },
-      { label: 'Large', token: 'ExtendedFabLargeTokens.ContainerHeight', value: '96px / 图标 32px / 圆角 28px' },
+      { label: 'Small', token: 'ExtendedFabSmallTokens', value: '56px 高 / 图标 24px / 圆角 16px / 左右 16px / 间距 8px' },
+      { label: 'Medium', token: 'ExtendedFabMediumTokens', value: '80px 高 / 图标 28px / 圆角 20px / 左右 26px / 间距 16px' },
+      { label: 'Large', token: 'ExtendedFabLargeTokens', value: '96px 高 / 图标 32px / 圆角 28px / 左右 28px / 间距 20px' },
       { label: '容器色', token: 'FabPrimaryContainerTokens.ContainerColor', value: 'primaryContainer / onPrimaryContainer（默认）' },
-      { label: '高度', token: 'ExtendedFab*Tokens.ContainerElevation', value: 'Level3（悬停 Level4，按压 Level3 且圆角收缩）' },
+      { label: '文字', token: 'ExtendedFabPrimaryTokens.LabelTextFont', value: 'LabelLarge（三档尺寸统一）' },
+      { label: '高度', token: 'ExtendedFab*Tokens.ContainerElevation', value: 'Level3（悬停 Level4，按压 Level3）' },
     ],
     a11y: [
       '使用原生 <button>，文字标签即为无障碍名称；若图标与文字重复表达，图标加 aria-hidden="true"。',
@@ -303,11 +304,11 @@ export const docsActions: Record<string, ComponentDocData> = {
       '事件：m3e:fab-menu-open、m3e:fab-menu-close、m3e:fab-menu-select（detail.label / detail.item / detail.index）。',
     ],
     tokens: [
-      { label: '触发 / 动作项尺寸', token: 'FabMenuBaselineTokens.ContainerSize', value: '56px；圆角全圆' },
-      { label: '展开后触发按钮', token: 'ToggleFAB（expanded）', value: 'primary 容器 + onPrimary 图标，图标旋转 45° 成 close' },
-      { label: '动作项容器', token: 'FabMenuBaselineTokens.ItemColor', value: 'secondaryContainer / onSecondaryContainer' },
-      { label: '标签', token: 'FabMenuBaselineTokens', value: 'surfaceContainer 底、CornerSmall 8px、labelLarge + Level1' },
-      { label: '动作项间距', token: 'FabMenuBaselineTokens.BetweenSpace', value: '16px（含标签高度）' },
+      { label: '触发 / 动作项尺寸', token: 'FabMenuBaselineTokens.ContainerSize', value: '56px 高；圆角全圆' },
+      { label: '展开后触发按钮', token: 'OffFabColor / ToggleFAB', value: 'primary 容器 + onPrimary 图标，图标旋转 45° 成 close（20px）' },
+      { label: '动作项容器', token: 'OnFabContainerColor', value: 'primaryContainer / onPrimaryContainer（单个胶囊表面）' },
+      { label: '动作项内边距 / 间距', token: 'FloatingActionButtonMenuTokens', value: '左右 24px、图标与文字间距 8px、图标 24px、标签 titleMedium' },
+      { label: '动作项间距', token: 'FabMenuBaselineTokens', value: 'ListItemBetweenSpace = 4px' },
     ],
     a11y: [
       '触发按钮使用 aria-haspopup="menu"，展开/收起同步 aria-expanded。',
@@ -345,17 +346,18 @@ export const docsActions: Record<string, ComponentDocData> = {
 
   fabs: {
     lead:
-      'FAB 代表页面最高优先级的创建/操作入口。M3E 定义 56 / 80 / 96 三档尺寸与 primary / secondary / tertiary / flat 容器变体，并支持 Toggle FAB 双态形变。',
+      'FAB 代表页面最高优先级的创建/操作入口。M3E 定义 40（Small）/ 56（基线）/ 80（Medium）/ 96（Large）四档尺寸与 primary / secondary / tertiary / flat 容器变体，并支持 Toggle FAB 双态形变。',
     usage: [
       '每个页面通常只保留一个 FAB，放在角落并避开导航栏。',
-      '56（Small）用于紧凑布局；80（Medium）与 96（Large）用于表现力更强的大屏场景。',
-      'Toggle FAB 用于切换状态，按下后圆角从 16px 展开为 28px 并切换为 primary 容器。',
+      '40（Small）用于紧凑布局；56（基线）用于常规布局；80（Medium）与 96（Large）用于表现力更强的大屏场景。',
+      'Toggle FAB 用于切换状态，按下后圆角从 16px 展开为全圆 28px 并切换为 primary 容器。',
       '需要文字说明时改用 Extended FAB；需要展开多个动作时改用 FAB menu。',
     ],
     examples: [
       {
-        title: '三档尺寸：56 / 80 / 96',
-        html: `<button type="button" class="m3e-fab m3e-fab--sm" data-m3e="fab" aria-label="Edit">${ic('edit')}</button>
+        title: '四档尺寸：40 / 56 / 80 / 96',
+        html: `<button type="button" class="m3e-fab m3e-fab--xs" data-m3e="fab" aria-label="Edit">${ic('edit')}</button>
+<button type="button" class="m3e-fab m3e-fab--sm" data-m3e="fab" aria-label="Edit">${ic('edit')}</button>
 <button type="button" class="m3e-fab m3e-fab--md" data-m3e="fab" aria-label="Edit">${ic('edit')}</button>
 <button type="button" class="m3e-fab m3e-fab--lg" data-m3e="fab" aria-label="Edit">${ic('edit')}</button>`,
       },
@@ -378,9 +380,10 @@ export const docsActions: Record<string, ComponentDocData> = {
       },
     ],
     tokens: [
-      { label: 'Small / 基线', token: 'FabBaselineTokens.ContainerSize', value: '56px / 图标 24px / 圆角 16px（按压 12px）' },
-      { label: 'Medium', token: 'FabMediumTokens.ContainerSize', value: '80px / 图标 28px / 圆角 20px（按压 16px）' },
-      { label: 'Large', token: 'FabLargeTokens.ContainerSize', value: '96px / 图标 32px / 圆角 28px（按压 16px）' },
+      { label: 'Small（官方 SmallFloatingActionButton）', token: 'FabSmallTokens', value: '40px / 图标 24px / 圆角 12px' },
+      { label: '基线', token: 'FabBaselineTokens', value: '56px / 图标 24px / 圆角 16px' },
+      { label: 'Medium', token: 'FabMediumTokens', value: '80px / 图标 28px / 圆角 20px' },
+      { label: 'Large', token: 'FabLargeTokens', value: '96px / 图标 36px（官方源码覆盖 token 的 32）/ 圆角 28px' },
       { label: '默认容器', token: 'FabPrimaryContainerTokens', value: 'primaryContainer / onPrimaryContainer' },
       { label: 'Secondary / Tertiary', token: 'FabSecondaryContainerTokens', value: 'secondaryContainer / tertiaryContainer 对应 on* 内容色' },
       { label: '高度', token: 'Fab*Tokens.ContainerElevation', value: 'Level3；悬停 Level4；按压 Level3' },

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T15:11:05.839Z",
+  "generatedAt": "2026-12-18T15:57:11.215Z",
   "source": "androidx.compose.material3:material3:1.5.0 (ColorLightTokens/ColorDarkTokens/expressive schemes) + SchemeExpressive(Hct.fromInt(0xFF6750A4))",
   "wcag": {
     "normalText": 4.5,

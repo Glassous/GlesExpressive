@@ -1,39 +1,68 @@
 /* M3E Progress Indicators — 线性 / 圆形 × 平直 / 波浪 × 确定 / 不确定
-   线性：轨道 4 / 波浪振幅 3 / 波长 40（不定 20）/ 停靠点 4
-   圆形：默认 48（轨迹 40 + 波浪 48）/ 厚度 4 / 振幅 1.6 / 波长 15
-   令牌来源：{Linear,Circular}ProgressIndicatorTokens.kt、ProgressIndicatorTokens.kt */
+   官方基线（ProgressIndicator.kt / WavyProgressIndicator.kt，material3 1.5.0）：
+   - 线性平直：容器高 4，笔画 4（圆帽），与轨道间隙 4，停靠点 4
+   - 线性波浪：容器高 10，波长 40（不定 20），最大振幅 3，轨道为平直线段，停靠点 4 且随进度收缩
+   - 圆形平直：40×40，笔画 4，间隙 4，轨道 secondaryContainer，不确定轨道透明
+   - 圆形波浪：48×48，9 顶点圆 ↔ 9 顶点圆角波浪星（innerRadius 0.75），笔画 4，波长 15
+   几何与动画由 progress.ts 按帧渲染（与官方逐帧一致） */
 @layer m3e.components {
   .m3e-linear-progress {
     position: relative;
     display: flex;
     align-items: center;
     width: 100%;
-    height: 10px;
+    height: 4px;
     color: var(--m3e-color-primary);
     --m3e-progress-track: var(--m3e-color-secondary-container);
   }
 
+  .m3e-linear-progress--wavy {
+    height: 10px;
+  }
+
   .m3e-linear-progress__svg {
     width: 100%;
-    height: 10px;
+    height: 100%;
     overflow: visible;
     display: block;
+  }
+
+  [dir='rtl'] .m3e-linear-progress__svg {
+    transform: scaleX(-1);
+  }
+
+  .m3e-linear-progress__track,
+  .m3e-circular-progress__track,
+  .m3e-linear-progress__active,
+  .m3e-circular-progress__active {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   .m3e-linear-progress__track,
   .m3e-circular-progress__track {
     stroke: var(--m3e-progress-track);
-    fill: none;
-    stroke-linecap: round;
   }
 
   .m3e-linear-progress__active,
   .m3e-circular-progress__active {
     stroke: currentColor;
-    fill: none;
-    stroke-linecap: round;
   }
 
+  .m3e-linear-progress__svg .m3e-linear-progress__track,
+  .m3e-linear-progress__svg .m3e-linear-progress__active,
+  .m3e-circular-progress__svg .m3e-circular-progress__track,
+  .m3e-circular-progress__svg .m3e-circular-progress__active {
+    stroke-width: 4;
+  }
+
+  .m3e-linear-progress__stop-svg {
+    fill: currentColor;
+    stroke: none;
+  }
+
+  /* 无 JS 回退的 DOM 停靠点（行为接管后由 SVG 按官方收缩规则绘制） */
   .m3e-linear-progress__stop {
     position: absolute;
     top: 50%;
@@ -46,27 +75,14 @@
     pointer-events: none;
   }
 
-  .m3e-linear-progress--no-stop .m3e-linear-progress__stop {
+  .m3e-linear-progress--wavy .m3e-linear-progress__stop {
+    inset-inline-end: 3px;
+  }
+
+  .m3e-linear-progress--no-stop .m3e-linear-progress__stop,
+  .m3e-linear-progress--indeterminate .m3e-linear-progress__stop,
+  .m3e-linear-progress--enhanced .m3e-linear-progress__stop {
     display: none;
-  }
-
-  .m3e-linear-progress--wavy {
-    height: 10px;
-  }
-
-  /* 不确定线性：活动段循环滑动 */
-  .m3e-linear-progress--indeterminate .m3e-linear-progress__active {
-    animation: m3e-linear-indeterminate 1.6s cubic-bezier(0.42, 1.67, 0.21, 0.9) infinite;
-    transform-origin: left center;
-  }
-
-  [dir='rtl'] .m3e-linear-progress--indeterminate .m3e-linear-progress__active {
-    animation-direction: reverse;
-  }
-
-  @keyframes m3e-linear-indeterminate {
-    0% { stroke-dashoffset: 100; }
-    100% { stroke-dashoffset: -160; }
   }
 
   /* 圆形进度 */
@@ -74,56 +90,34 @@
     position: relative;
     display: inline-grid;
     place-items: center;
-    width: var(--m3e-progress-size, 48px);
-    height: var(--m3e-progress-size, 48px);
+    width: var(--m3e-progress-size, 40px);
+    height: var(--m3e-progress-size, 40px);
     color: var(--m3e-color-primary);
     --m3e-progress-track: var(--m3e-color-secondary-container);
     flex: none;
+  }
+
+  .m3e-circular-progress--wavy {
+    --m3e-progress-size: 48px;
+  }
+
+  /* 官方不确定圆形平直轨道为透明 */
+  .m3e-circular-progress--indeterminate:not(.m3e-circular-progress--wavy) {
+    --m3e-progress-track: transparent;
   }
 
   .m3e-circular-progress__svg {
     width: 100%;
     height: 100%;
     display: block;
-  }
-
-  .m3e-circular-progress__active {
-    transition: stroke-dasharray var(--m3e-motion-fast-effects);
-  }
-
-  .m3e-circular-progress--indeterminate .m3e-circular-progress__svg {
-    animation: m3e-circular-rotate 1.6s linear infinite;
-  }
-
-  .m3e-circular-progress--indeterminate .m3e-circular-progress__active {
-    animation: m3e-circular-dash 1.6s cubic-bezier(0.42, 1.67, 0.21, 0.9) infinite;
-  }
-
-  @keyframes m3e-circular-rotate {
-    to { transform: rotate(360deg); }
-  }
-
-  @keyframes m3e-circular-dash {
-    0% { stroke-dasharray: 8 92; stroke-dashoffset: 0; }
-    50% { stroke-dasharray: 55 45; stroke-dashoffset: -20; }
-    100% { stroke-dasharray: 8 92; stroke-dashoffset: -100; }
-  }
-
-  .m3e-circular-progress--wavy .m3e-circular-progress__svg {
     overflow: visible;
   }
 
-  /* 线性确定：宽度过渡 */
-  .m3e-linear-progress--determinate .m3e-linear-progress__active {
-    transition: stroke-dasharray var(--m3e-motion-fast-effects);
-  }
-
-  /* 禁用/无动画偏好 */
+  /* 禁用/无动画偏好：由行为停止逐帧动画，静态保持初始帧 */
   @media (prefers-reduced-motion: reduce) {
-    .m3e-linear-progress--indeterminate .m3e-linear-progress__active,
-    .m3e-circular-progress--indeterminate .m3e-circular-progress__svg,
-    .m3e-circular-progress--indeterminate .m3e-circular-progress__active {
-      animation: none;
+    .m3e-linear-progress__svg,
+    .m3e-circular-progress__svg {
+      animation: none !important;
     }
   }
 }

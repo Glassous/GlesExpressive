@@ -26,6 +26,7 @@ import './behaviors/navigation';
 import './behaviors/app-bar';
 import './behaviors/toolbar';
 import './behaviors/progress';
+import './behaviors/loading-indicator';
 
 export { initM3E, destroyM3E, refreshM3E, registerBehavior, hasBehavior } from './behaviors/core/init';
 export type { BehaviorContext, BehaviorFactory } from './behaviors/core/init';
@@ -35,3 +36,5 @@ export type { ShapePoint } from './behaviors/core/shape-morph';
 export { animateSpring, readSpringConfig } from './behaviors/core/spring';
 export { trapFocus } from './behaviors/core/focus';
 export { openLayer } from './behaviors/core/layer';
+export { showSnackbar } from './behaviors/snackbar';
+export type { SnackbarOptions, SnackbarHandle } from './behaviors/snackbar';

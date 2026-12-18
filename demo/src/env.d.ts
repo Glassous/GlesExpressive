@@ -33,4 +33,18 @@ declare module '@gles/m3e' {
   export function readSpringConfig(el: Element): unknown;
   export function trapFocus(container: HTMLElement, options?: unknown): () => void;
   export function openLayer(el: HTMLElement, options?: unknown): { id: string; el: HTMLElement; close: () => void };
+  export interface SnackbarOptions {
+    message: string;
+    icon?: string;
+    actionLabel?: string;
+    onAction?: () => void;
+    closeButton?: boolean;
+    duration?: number;
+    host?: Element | null;
+  }
+  export interface SnackbarHandle {
+    close: () => void;
+    update: (options: Partial<SnackbarOptions>) => void;
+  }
+  export function showSnackbar(options: SnackbarOptions): SnackbarHandle;
 }

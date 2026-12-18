@@ -53,8 +53,8 @@
     position: relative;
     display: grid;
     place-items: center;
-    width: 64px;
-    height: 32px;
+    width: 56px; /* NavigationBarVerticalItemTokens.ActiveIndicatorWidth */
+    height: 32px; /* NavigationBarVerticalItemTokens.ActiveIndicatorHeight */
     border-radius: var(--m3e-shape-full);
     overflow: hidden;
     transition:

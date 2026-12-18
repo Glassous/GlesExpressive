@@ -3,7 +3,7 @@
    令牌来源：AppBarTokens.kt、AppBarSmallTokens.kt、AppBarMediumFlexibleTokens.kt、AppBarLargeFlexibleTokens.kt */
 @layer m3e.components {
   .m3e-app-bar {
-    --m3e-app-bar-bg: transparent;
+    --m3e-app-bar-bg: var(--m3e-color-surface); /* AppBarTokens.ContainerColor = Surface */
     --m3e-app-bar-height: 64px;
     position: relative;
     display: flex;

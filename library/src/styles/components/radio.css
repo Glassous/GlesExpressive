@@ -55,7 +55,7 @@
   .m3e-radio__box::after {
     content: '';
     position: absolute;
-    inset: -15px;
+    inset: -14px;
     border-radius: var(--m3e-shape-full);
     border: 3px solid var(--m3e-color-secondary);
     opacity: 0;
@@ -66,6 +66,14 @@
   .m3e-radio:hover .m3e-radio__box::before { opacity: var(--m3e-state-hover-opacity); }
   .m3e-radio:active .m3e-radio__box::before { opacity: var(--m3e-state-pressed-opacity); }
   .m3e-radio__input:focus-visible + .m3e-radio__box::after { opacity: 1; }
+
+  /* 未选中态：悬停 / 按压 / 聚焦时圆环变为 onSurface（官方 UnselectedHover/Pressed/FocusIconColor） */
+  .m3e-radio:hover .m3e-radio__input:not(:checked) + .m3e-radio__box,
+  .m3e-radio:active .m3e-radio__input:not(:checked) + .m3e-radio__box,
+  .m3e-radio__input:focus-visible:not(:checked) + .m3e-radio__box {
+    border-color: var(--m3e-color-on-surface);
+    --m3e-radio-state: var(--m3e-color-on-surface);
+  }
 
   .m3e-radio__input:checked + .m3e-radio__box {
     border-color: var(--m3e-color-primary);

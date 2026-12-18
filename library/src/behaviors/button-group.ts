@@ -4,6 +4,79 @@ import { createOverflow } from './core/measure';
 import { openPopover, type PopoverHandle } from './core/popover';
 
 registerBehavior('button-group', ({ el, signal }) => {
+  const isStandard = el.classList.contains('m3e-btn-group--standard');
+
+  // Standard 按钮组：官方 ExpandedRatio = 0.15，按压时交互项向外扩展并等量压缩相邻项（受相邻按钮内边距限制）
+  if (isStandard) {
+    let pressedBtn: HTMLElement | null = null;
+    let lastWidths: number[] = [];
+    const clearWidths = (items: HTMLElement[]) => {
+      for (const it of items) {
+        it.style.width = '';
+        it.style.minWidth = '';
+      }
+      lastWidths = [];
+    };
+    const expand = (btn: HTMLElement) => {
+      const items = Array.from(el.children).filter(
+        (c): c is HTMLElement => c instanceof HTMLElement && c.matches('.m3e-btn'),
+      );
+      if (items.length < 2) return;
+      const idx = items.indexOf(btn);
+      if (idx < 0) return;
+      const widths = items.map((i) => i.getBoundingClientRect().width);
+      const next = widths.slice();
+      const endPad = (i: number) => parseFloat(getComputedStyle(items[i]).paddingInlineEnd) || 0;
+      const ratio = 0.15;
+      if (idx > 0 && idx < items.length - 1) {
+        const grow = Math.min((ratio * widths[idx]) / 2, endPad(idx - 1), endPad(idx + 1));
+        const gl = Math.min(grow, widths[idx - 1]);
+        const gr = Math.min(grow, widths[idx + 1]);
+        next[idx - 1] -= gl;
+        next[idx + 1] -= gr;
+        next[idx] += gl + gr;
+      } else if (idx === 0) {
+        const grow = Math.min(ratio * widths[0], endPad(1), widths[1]);
+        next[0] += grow;
+        next[1] -= grow;
+      } else {
+        const grow = Math.min(ratio * widths[idx], endPad(idx - 1), widths[idx - 1]);
+        next[idx] += grow;
+        next[idx - 1] -= grow;
+      }
+      pressedBtn = btn;
+      lastWidths = next;
+      items.forEach((it, i) => {
+        it.style.minWidth = `${Math.max(0, next[i])}px`;
+        it.style.width = `${Math.max(0, next[i])}px`;
+      });
+    };
+    const collapse = () => {
+      if (!pressedBtn) return;
+      const items = Array.from(el.children).filter(
+        (c): c is HTMLElement => c instanceof HTMLElement && c.matches('.m3e-btn'),
+      );
+      clearWidths(items);
+      pressedBtn = null;
+      lastWidths = [];
+    };
+    el.addEventListener(
+      'pointerdown',
+      (ev) => {
+        const btn = (ev.target as HTMLElement).closest<HTMLElement>('.m3e-btn');
+        if (!btn || !el.contains(btn) || (btn as HTMLButtonElement).disabled) return;
+        expand(btn);
+      },
+      { signal },
+    );
+    const release = () => collapse();
+    el.addEventListener('pointerup', release, { signal });
+    el.addEventListener('pointercancel', release, { signal });
+    el.addEventListener('pointerleave', release, { signal });
+    window.addEventListener('pointerup', release, { signal });
+    window.addEventListener('pointercancel', release, { signal });
+  }
+
   const overflowBtn = el.querySelector<HTMLElement>('.m3e-btn-group__overflow');
   if (!overflowBtn) return;
 

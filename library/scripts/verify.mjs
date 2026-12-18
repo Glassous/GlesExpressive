@@ -268,7 +268,7 @@ const dimensionChecks = [
   ['components/divider.css', ['1px']],
   ['components/loading-indicator.css', ['--m3e-loading-size: 48px', '--m3e-loading-active: 38px']],
   ['components/dialog.css', ['--m3e-shape-xl', '--m3e-elevation-shadow-3']],
-  ['components/navigation-bar.css', ['height: 64px', 'height: 80px', 'width: 64px', 'height: 32px']],
+  ['components/navigation-bar.css', ['height: 64px', 'height: 80px', 'width: 56px', 'height: 32px']],
   ['components/navigation-rail.css', ['--m3e-rail-width: 96px', '--m3e-rail-width: 80px', '--m3e-rail-width: 280px']],
   ['components/app-bar.css', ['min-height: 136px', 'min-height: 112px', 'min-height: 152px', 'min-height: 120px']],
   ['components/toolbar.css', ['height: 64px']],

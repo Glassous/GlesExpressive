@@ -5,14 +5,15 @@
   .m3e-list {
     display: flex;
     flex-direction: column;
+    gap: 12px; /* ListTokens.ItemBetweenSpace */
     width: 100%;
-    padding-block: 8px;
+    padding-block: 10px; /* ItemTopSpace / ItemBottomSpace */
     background: var(--m3e-color-surface);
     color: var(--m3e-color-on-surface);
   }
 
   .m3e-list--segmented {
-    gap: 2px;
+    gap: 2px; /* ListTokens.SegmentedGap */
     padding-inline: 4px;
   }
 
@@ -67,6 +68,7 @@
   .m3e-list-item:focus-visible {
     outline: var(--m3e-state-focus-ring-width) solid var(--m3e-color-secondary);
     outline-offset: -3px;
+    border-radius: var(--m3e-shape-lg); /* ItemFocusedContainerExpressiveShape = CornerLarge */
   }
 
   .m3e-list-item:hover {
@@ -109,8 +111,29 @@
     font-size: 24px;
   }
 
-  .m3e-list-item--expressive .m3e-list-item__leading .m3e-icon {
+  /* Expressive 列表项：静止 CornerExtraSmall(4) → 悬停 12 → 按压/选中/聚焦 16；图标 20；图片圆角 8 */
+  .m3e-list-item--expressive {
+    --m3e-li-shape: var(--m3e-shape-xs);
+  }
+
+  .m3e-list-item--expressive:hover {
+    border-radius: var(--m3e-shape-md);
+  }
+
+  .m3e-list-item--expressive:active,
+  .m3e-list-item--expressive:focus-visible,
+  .m3e-list-item--expressive[aria-selected='true'],
+  .m3e-list-item--expressive.m3e-list-item--selected {
+    border-radius: var(--m3e-shape-lg);
+  }
+
+  .m3e-list-item--expressive .m3e-list-item__leading .m3e-icon,
+  .m3e-list-item--expressive .m3e-list-item__trailing .m3e-icon {
     font-size: 20px;
+  }
+
+  .m3e-list-item--expressive .m3e-list-item__image {
+    border-radius: var(--m3e-shape-sm);
   }
 
   .m3e-list-item__avatar {

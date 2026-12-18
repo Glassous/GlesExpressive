@@ -26,7 +26,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="example-card">
+  <section class="m3e-card m3e-card--outlined example-card">
     <div v-if="example.title || example.note" class="example-head">
       <h4 v-if="example.title" class="example-title">{{ example.title }}</h4>
       <p v-if="example.note" class="example-note">{{ example.note }}</p>
@@ -34,5 +34,5 @@ onBeforeUnmount(() => {
     <div class="example-surface">
       <div ref="root" class="example-mount" :class="{ 'example-mount--column': example.column }" v-html="example.html"></div>
     </div>
-  </div>
+  </section>
 </template>

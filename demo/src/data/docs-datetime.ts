@@ -232,38 +232,48 @@ export const docsDatetime: Record<string, ComponentDocData> = {
 
   'loading-indicator': {
     lead:
-      'M3E 加载指示器由形状形变 + 旋转表达“进行中”，而不是静态进度环：48px 容器内 38px 的活动形状在全圆与有机多边形之间连续过渡。提供常规与 contained（主色容器）两种形式。',
+      'M3E 加载指示器由 7 个 MaterialShapes 之间的连续形状形变 + 旋转表达“进行中”，而不是静态进度环：48px 全圆容器内，活动形状在 SoftBurst、Cookie9Sided、Pentagon、Pill、Sunny、Cookie4Sided、Oval 之间循环形变。提供不定进度（默认）与确定进度（--determinate）两种形式，以及常规 / contained（主色容器）变体。',
     usage: [
       '用于不确定等待时间、但需要占据独立空间表明“内容加载中”的场景（卡片、面板、全页加载态）。',
-      '需要表达确切完成比例时使用 Progress indicators（线性/圆形，波浪/平直）。',
+      '已知确切完成比例时使用 --determinate 变体（0–100，data-m3e-value 或 aria-valuenow），或在完整进度场景改用 Progress indicators。',
       'contained 变体用于需要更强容器对比的背景（如列表加载占位）。',
-      '减少动效偏好下退化为静态圆形，避免持续运动。',
+      '减少动效偏好下停留在静态形状（初始 SoftBurst 旋转 90°），避免持续运动。',
     ],
     examples: [
       {
         title: '基础与 Contained',
-        html: `<div class="m3e-loading-indicator" role="progressbar" aria-label="Loading"> <div class="m3e-loading-indicator__shape"></div> </div>
-<div class="m3e-loading-indicator m3e-loading-indicator--contained" role="progressbar" aria-label="Loading contained"> <div class="m3e-loading-indicator__shape"></div> </div>
-<div class="m3e-loading-indicator m3e-loading-indicator--sm" role="progressbar" aria-label="Loading small"> <div class="m3e-loading-indicator__shape"></div> </div>`,
+        html: `<div class="m3e-loading-indicator" data-m3e="loading-indicator" role="progressbar" aria-label="Loading"><div class="m3e-loading-indicator__shape"></div></div>
+<div class="m3e-loading-indicator m3e-loading-indicator--contained" data-m3e="loading-indicator" role="progressbar" aria-label="Loading contained"><div class="m3e-loading-indicator__shape"></div></div>
+<div class="m3e-loading-indicator m3e-loading-indicator--sm" data-m3e="loading-indicator" role="progressbar" aria-label="Loading small"><div class="m3e-loading-indicator__shape"></div></div>`,
+      },
+      {
+        title: '确定进度（0 → 100）',
+        note: '与官方 Determinate LoadingIndicator 一致：在 18° 旋转的圆形与 SoftBurst 之间形变，并随进度反向旋转 180°。',
+        html: `<div class="m3e-loading-indicator m3e-loading-indicator--determinate" data-m3e="loading-indicator" data-m3e-value="0" role="progressbar" aria-label="Loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="m3e-loading-indicator__shape"></div></div>
+<div class="m3e-loading-indicator m3e-loading-indicator--determinate" data-m3e="loading-indicator" data-m3e-value="35" role="progressbar" aria-label="Loading progress 35%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35"><div class="m3e-loading-indicator__shape"></div></div>
+<div class="m3e-loading-indicator m3e-loading-indicator--determinate" data-m3e="loading-indicator" data-m3e-value="70" role="progressbar" aria-label="Loading progress 70%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><div class="m3e-loading-indicator__shape"></div></div>
+<div class="m3e-loading-indicator m3e-loading-indicator--determinate" data-m3e="loading-indicator" data-m3e-value="100" role="progressbar" aria-label="Loading complete" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="m3e-loading-indicator__shape"></div></div>`,
       },
       {
         title: '尺寸对照与文字组合',
         html: `<div style="display:inline-flex; align-items:center; gap:12px;">
-  <div class="m3e-loading-indicator m3e-loading-indicator--sm" role="progressbar" aria-label="Loading"> <div class="m3e-loading-indicator__shape"></div> </div>
+  <div class="m3e-loading-indicator m3e-loading-indicator--sm" data-m3e="loading-indicator" role="progressbar" aria-label="Loading"><div class="m3e-loading-indicator__shape"></div></div>
   <span style="color: var(--m3e-color-on-surface-variant); font-size: 0.875rem;">正在加载组件数据…</span>
 </div>`,
       },
     ],
     tokens: [
-      { label: '容器', token: 'LoadingIndicatorTokens.ContainerWidth/Height', value: '48×48px / 圆角全圆' },
-      { label: '活动形状', token: 'LoadingIndicatorTokens.ActiveIndicatorSize', value: '38×38px' },
-      { label: '颜色', token: 'LoadingIndicatorTokens.ActiveIndicatorColor', value: 'primary；contained 容器 primaryContainer，形状 onPrimaryContainer' },
-      { label: '动效', token: 'MotionTokens（expressive spatial/effects）', value: '1.6s 无限循环：旋转 120° 步进 + border-radius 有机形变' },
+      { label: '容器', token: 'LoadingIndicatorTokens.ContainerWidth/Height', value: '48×48px / ContainerShape = CornerFull' },
+      { label: '活动形状', token: 'LoadingIndicatorTokens.ActiveSize', value: '38px（ActiveIndicatorScale = 38 / 48）' },
+      { label: '颜色', token: 'LoadingIndicatorTokens.ActiveIndicatorColor / Contained*', value: 'primary；contained 容器 primaryContainer、形状 onPrimaryContainer' },
+      { label: '形变序', token: 'LoadingIndicatorDefaults.IndeterminateIndicatorPolygons', value: 'SoftBurst → Cookie9Sided → Pentagon → Pill → Sunny → Cookie4Sided → Oval → SoftBurst（共 7 段）' },
+      { label: '动效', token: 'LoadingIndicator.kt 常量', value: '每 650ms 启动一段；spring(dampingRatio 0.6, stiffness 200, visibilityThreshold 0.1)；每段旋转 90°；全局 4666ms 线性旋转 360°' },
+      { label: '确定进度', token: 'LoadingIndicatorDefaults.DeterminateIndicatorPolygons', value: 'Circle(旋转 360°/20) → SoftBurst；旋转 -progress×180°' },
     ],
     a11y: [
-      '容器设置 role="progressbar" 与 aria-label（或 aria-labelledby）；确定进度的同类组件使用 aria-valuenow。',
-      '纯装饰性的加载形状对屏幕阅读器保持最小语义，不朗读内部空元素。',
-      'prefers-reduced-motion 或 data-m3e-reduced-motion 下动画停止为静态圆。',
+      '容器设置 role="progressbar" 与 aria-label（或 aria-labelledby）；确定进度额外提供 aria-valuenow（0–100）。',
+      '内部 SVG 标记 aria-hidden="true"，不向屏幕阅读器暴露绘制细节。',
+      'prefers-reduced-motion 或 data-m3e-reduced-motion 下停止无限动画，显示静态初始形状。',
     ],
     dos: [
       '与占位内容或说明文字配合，告知用户正在加载的对象。',
@@ -271,16 +281,16 @@ export const docsDatetime: Record<string, ComponentDocData> = {
       '加载完成后立即替换为真实内容，避免闪烁。',
     ],
     donts: [
-      '不要用加载指示器表达可确定的百分比进度（改用 progress indicator）。',
+      '不要在需要精确进度反馈的短流程中滥用不定加载指示器，应使用确定进度或 Progress indicators。',
       '不要把多个加载指示器并排放在同一列表行中。',
       '不要在减弱动效模式下仍强制循环动画。',
     ],
-    code: `<div class="m3e-loading-indicator" role="progressbar" aria-label="Loading">
+    code: `<div class="m3e-loading-indicator" data-m3e="loading-indicator" role="progressbar" aria-label="Loading">
   <div class="m3e-loading-indicator__shape"></div>
 </div>
 
 <div class="m3e-loading-indicator m3e-loading-indicator--contained"
-     role="progressbar" aria-label="Loading">
+     data-m3e="loading-indicator" role="progressbar" aria-label="Loading">
   <div class="m3e-loading-indicator__shape"></div>
 </div>`,
   },

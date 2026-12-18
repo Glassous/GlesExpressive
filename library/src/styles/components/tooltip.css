@@ -3,8 +3,9 @@
   .m3e-tooltip {
     position: fixed;
     z-index: 80;
-    max-width: 320px;
-    padding: 8px 12px;
+    max-width: 200px;
+    min-height: 24px;
+    padding: 4px 8px;
     border-radius: var(--m3e-shape-xs);
     background: var(--m3e-color-inverse-surface);
     color: var(--m3e-color-inverse-on-surface);
@@ -30,7 +31,7 @@
   .m3e-tooltip--rich {
     width: 320px;
     max-width: calc(100vw - 16px);
-    padding: 12px 16px;
+    padding: 16px;
     border-radius: var(--m3e-shape-md);
     background: var(--m3e-color-surface-container);
     color: var(--m3e-color-on-surface);
@@ -44,7 +45,7 @@
 
   .m3e-tooltip__title {
     margin-bottom: 4px;
-    color: var(--m3e-color-on-surface);
+    color: var(--m3e-color-on-surface-variant); /* RichTooltipTokens.SubheadColor */
     font-family: var(--m3e-type-title-small-family);
     font-size: var(--m3e-type-title-small-size);
     line-height: var(--m3e-type-title-small-line-height);

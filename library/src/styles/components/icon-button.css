@@ -92,10 +92,10 @@
     --m3e-icon-fill: 1;
   }
 
-  /* 样式：Standard（默认透明；Toggle 选中为 primary × onPrimary） */
+  /* 样式：Standard（默认透明；Toggle 选中/未选中容器均为透明，仅内容色在 primary / onSurfaceVariant 切换） */
   .m3e-icon-btn[aria-pressed='true'] {
-    --m3e-ib-container: var(--m3e-color-primary);
-    --m3e-ib-content: var(--m3e-color-on-primary);
+    --m3e-ib-container: transparent;
+    --m3e-ib-content: var(--m3e-color-primary);
   }
 
   /* 样式：Filled */
@@ -153,7 +153,7 @@
 
   .m3e-icon-btn--outlined:disabled,
   .m3e-icon-btn--outlined[aria-disabled='true'] {
-    border-color: color-mix(in srgb, var(--m3e-color-on-surface) 12%, transparent);
+    border-color: color-mix(in srgb, var(--m3e-color-outline-variant) 38%, transparent);
   }
 
   .m3e-icon-btn:disabled::after,

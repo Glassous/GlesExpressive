@@ -70,8 +70,14 @@
 
   .m3e-split-btn > .m3e-btn {
     height: var(--m3e-split-height);
-    min-width: var(--m3e-split-height);
+    min-width: 48px;
     flex: none;
+    /* 官方 SplitButton 内部按钮固定 LabelLarge（不随尺寸放大字号） */
+    font-family: var(--m3e-type-label-large-family);
+    font-size: var(--m3e-type-label-large-size);
+    line-height: var(--m3e-type-label-large-line-height);
+    font-weight: var(--m3e-type-label-large-weight);
+    letter-spacing: var(--m3e-type-label-large-tracking);
   }
 
   /* 外角始终为全圆角（覆盖基类按压收缩） */
@@ -122,25 +128,12 @@
     transform: rotate(180deg);
   }
 
-  /* 尺寸字号 */
-  .m3e-split-btn--lg > .m3e-btn {
-    font-size: var(--m3e-type-title-medium-size);
-    line-height: var(--m3e-type-title-medium-line-height);
-    font-weight: var(--m3e-type-title-medium-weight);
-    letter-spacing: var(--m3e-type-title-medium-tracking);
-  }
-
-  .m3e-split-btn--xl > .m3e-btn {
-    font-size: var(--m3e-type-headline-small-size);
-    line-height: var(--m3e-type-headline-small-line-height);
-    font-weight: var(--m3e-type-headline-small-weight);
-    letter-spacing: var(--m3e-type-headline-small-tracking);
-  }
-
-  /* 颜色样式（默认 filled：primaryContainer） */
+  /* 颜色样式（默认 filled：官方 ButtonDefaults.buttonColors() 即 primary × onPrimary） */
   .m3e-split-btn--filled > .m3e-btn {
-    --m3e-btn-container: var(--m3e-color-primary-container);
-    --m3e-btn-content: var(--m3e-color-on-primary-container);
+    --m3e-btn-container: var(--m3e-color-primary);
+    --m3e-btn-content: var(--m3e-color-on-primary);
+    --m3e-btn-hover-elevation: 1;
+    --m3e-btn-pressed-elevation: 0;
     box-shadow: var(--m3e-elevation-shadow-0);
   }
 

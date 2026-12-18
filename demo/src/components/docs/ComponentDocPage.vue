@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { docsMap } from '../../data';
-import { specOf, categoryOrder } from '../../data/catalog';
+import { specOf } from '../../data/catalog';
 import ExampleBlock from './ExampleBlock.vue';
+import { showSnackbar } from '@gles/m3e';
 
 const props = defineProps<{ id: string }>();
 const doc = computed(() => docsMap[props.id]);
@@ -11,9 +12,9 @@ const copied = ref(false);
 
 const statusClass = computed(() => {
   const s = spec.value?.status ?? '';
-  if (s === 'Legacy') return 'doc-badge doc-badge--legacy';
-  if (s.includes('设计规范')) return 'doc-badge doc-badge--spec';
-  return 'doc-badge';
+  if (s === 'Legacy') return 'm3e-chip m3e-chip--assist doc-status-chip doc-status-chip--legacy';
+  if (s.includes('设计规范')) return 'm3e-chip m3e-chip--assist doc-status-chip doc-status-chip--spec';
+  return 'm3e-chip m3e-chip--assist doc-status-chip';
 });
 
 async function copyCode() {
@@ -21,9 +22,11 @@ async function copyCode() {
   try {
     await navigator.clipboard.writeText(doc.value.code);
     copied.value = true;
+    showSnackbar({ message: '代码已复制到剪贴板', icon: 'check_circle', duration: 2200 });
     window.setTimeout(() => (copied.value = false), 1600);
   } catch {
     copied.value = false;
+    showSnackbar({ message: '复制失败，请手动选择代码复制', icon: 'error', duration: 2600 });
   }
 }
 </script>
@@ -45,16 +48,16 @@ async function copyCode() {
       </div>
       <p class="doc-lead">{{ doc.lead }}</p>
       <div class="doc-links">
-        <a class="doc-link" :href="spec.specUrl" target="_blank" rel="noopener noreferrer">
-          <span class="m3e-icon">open_in_new</span>
+        <a class="m3e-btn m3e-btn--outlined m3e-btn--xs" :href="spec.specUrl" target="_blank" rel="noopener noreferrer">
+          <span class="m3e-icon" aria-hidden="true">open_in_new</span>
           <span>m3.material.io 官方规范</span>
         </a>
-        <a class="doc-link" href="#tokens">
-          <span class="m3e-icon">tune</span>
+        <a class="m3e-btn m3e-btn--outlined m3e-btn--xs" href="#tokens">
+          <span class="m3e-icon" aria-hidden="true">tune</span>
           <span>令牌与尺寸</span>
         </a>
-        <a class="doc-link" href="#trace">
-          <span class="m3e-icon">fact_check</span>
+        <a class="m3e-btn m3e-btn--outlined m3e-btn--xs" href="#trace">
+          <span class="m3e-icon" aria-hidden="true">fact_check</span>
           <span>实现溯源</span>
         </a>
       </div>
@@ -108,11 +111,11 @@ async function copyCode() {
     <section class="doc-section">
       <h2 class="doc-section__title"><span class="m3e-icon">rule</span><span>Do &amp; Don't</span></h2>
       <div class="do-dont-grid">
-        <div class="do-dont do-dont--do">
+        <div class="m3e-card m3e-card--filled do-dont do-dont--do">
           <div class="do-dont__head"><span class="m3e-icon">check_circle</span><span>推荐做法</span></div>
           <ul><li v-for="(item, i) in doc.dos" :key="i">{{ item }}</li></ul>
         </div>
-        <div class="do-dont do-dont--dont">
+        <div class="m3e-card m3e-card--filled do-dont do-dont--dont">
           <div class="do-dont__head"><span class="m3e-icon">cancel</span><span>避免做法</span></div>
           <ul><li v-for="(item, i) in doc.donts" :key="i">{{ item }}</li></ul>
         </div>
@@ -124,7 +127,10 @@ async function copyCode() {
       <div class="code-block">
         <div class="code-block__bar">
           <span>HTML + 初始化</span>
-          <button type="button" class="code-copy" @click="copyCode">{{ copied ? '已复制' : '复制' }}</button>
+          <button type="button" class="m3e-btn m3e-btn--text m3e-btn--xs code-copy" @click="copyCode">
+            <span class="m3e-icon" aria-hidden="true">{{ copied ? 'check' : 'content_copy' }}</span>
+            <span>{{ copied ? '已复制' : '复制代码' }}</span>
+          </button>
         </div>
         <pre>{{ doc.code }}</pre>
       </div>
