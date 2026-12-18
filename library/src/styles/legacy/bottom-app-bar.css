@@ -1,0 +1,23 @@
+/* Legacy（淘汰）：M3 基线 BottomAppBar（80px、surfaceContainer、Level2）
+   M3E 替代：.m3e-toolbar--docked（Docked Toolbar，64px） */
+@layer m3e.legacy {
+  .m3e-legacy-bottom-app-bar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    height: 80px;
+    padding-inline: 16px;
+    background: var(--m3e-color-surface-container);
+    color: var(--m3e-color-on-surface);
+    box-shadow: var(--m3e-elevation-shadow-2);
+  }
+
+  .m3e-legacy-bottom-app-bar .m3e-icon-btn {
+    --m3e-ib-content: var(--m3e-color-on-surface-variant);
+  }
+
+  .m3e-legacy-bottom-app-bar__fab {
+    margin-inline-start: auto;
+  }
+}

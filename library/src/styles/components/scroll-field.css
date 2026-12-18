@@ -1,0 +1,82 @@
+/* M3E Scroll Field — 滚轮式选择输入（ScrollField + ScrollFieldState）
+   滚动吸附列表 + 中央高亮带 + 键盘/滚轮/拖拽选择 */
+@layer m3e.components {
+  .m3e-scroll-field {
+    --m3e-sf-visible: 3;
+    --m3e-sf-item-height: 40px;
+    --m3e-sf-highlight-color: var(--m3e-color-secondary-container);
+    --m3e-sf-highlight-content: var(--m3e-color-on-secondary-container);
+
+    position: relative;
+    display: inline-block;
+    width: 88px;
+    height: calc(var(--m3e-sf-visible) * var(--m3e-sf-item-height));
+    border-radius: var(--m3e-shape-lg);
+    background: transparent;
+    color: var(--m3e-color-on-surface);
+    overflow: hidden;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+  }
+
+  .m3e-scroll-field:focus-visible {
+    outline: var(--m3e-state-focus-ring-width) solid var(--m3e-color-primary);
+    outline-offset: var(--m3e-state-focus-ring-offset);
+  }
+
+  .m3e-scroll-field__highlight {
+    position: absolute;
+    inset-inline: 4px;
+    top: 50%;
+    height: var(--m3e-sf-item-height);
+    transform: translateY(-50%);
+    border-radius: var(--m3e-shape-md);
+    background: var(--m3e-sf-highlight-color);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .m3e-scroll-field__list {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    scrollbar-width: none;
+    padding-block: calc((var(--m3e-sf-visible) - 1) / 2 * var(--m3e-sf-item-height));
+    mask-image: linear-gradient(to bottom, transparent 0, black 18%, black 82%, transparent 100%);
+  }
+
+  .m3e-scroll-field__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .m3e-scroll-field__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--m3e-sf-item-height);
+    scroll-snap-align: center;
+    font-family: var(--m3e-type-body-large-family);
+    font-size: var(--m3e-type-body-large-size);
+    line-height: var(--m3e-type-body-large-line-height);
+    font-weight: var(--m3e-type-body-large-weight);
+    letter-spacing: var(--m3e-type-body-large-tracking);
+    color: var(--m3e-color-on-surface-variant);
+    cursor: pointer;
+    transition:
+      color var(--m3e-motion-fast-effects),
+      font-weight var(--m3e-motion-fast-effects);
+  }
+
+  .m3e-scroll-field__item[aria-selected='true'] {
+    color: var(--m3e-sf-highlight-content);
+    font-weight: 500;
+  }
+
+  .m3e-scroll-field--disabled {
+    pointer-events: none;
+    opacity: 0.38;
+  }
+}

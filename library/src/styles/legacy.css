@@ -1,0 +1,22 @@
+/* M3E Legacy — 仅包含 M3E 已淘汰但仍保留的组件（命名空间 m3e-legacy-*，不进入核心 m3e.css） */
+@layer m3e.reset, m3e.tokens, m3e.base, m3e.shapes, m3e.legacy, m3e.utilities;
+
+@import './reset.css';
+@import './tokens/color.css';
+@import './tokens/typography.css';
+@import './tokens/shape.css';
+@import './tokens/motion.css';
+@import './tokens/elevation.css';
+@import './tokens/state.css';
+@import './base.css';
+@import './shapes.css';
+@import './legacy/segmented-buttons.css';
+@import './legacy/navigation-drawer.css';
+@import './legacy/navigation-bar.css';
+@import './legacy/navigation-rail.css';
+@import './legacy/top-app-bar.css';
+@import './legacy/bottom-app-bar.css';
+@import './legacy/fab-legacy.css';
+@import './legacy/buttons-legacy.css';
+@import './legacy/tabs-legacy.css';
+@import './utilities.css';

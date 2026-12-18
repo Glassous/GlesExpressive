@@ -1,0 +1,201 @@
+/* M3E Base — 字体、排版、surface、图标、焦点环、RTL、响应式工具 */
+@layer m3e.base {
+  /* 官方字体本地化：Roboto 可变字体（wght 100–900, wdth 75–100）与 Material Symbols Outlined 可变字体 */
+  @font-face {
+    font-family: 'Roboto Variable';
+    src: url('../assets/fonts/Roboto-Variable.ttf') format('truetype');
+    font-weight: 100 900;
+    font-stretch: 75% 100%;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Material Symbols Outlined';
+    src: url('../assets/fonts/MaterialSymbolsOutlined.ttf') format('truetype');
+    font-weight: 100 700;
+    font-style: normal;
+    font-display: block;
+  }
+
+  body {
+    background: var(--m3e-color-surface);
+    color: var(--m3e-color-on-surface);
+    font-family: var(--m3e-font-plain);
+    font-size: var(--m3e-type-body-large-size);
+    line-height: var(--m3e-type-body-large-line-height);
+    font-weight: var(--m3e-type-body-large-weight);
+    letter-spacing: var(--m3e-type-body-large-tracking);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ---- Surface 类 ---- */
+  .m3e-surface { background: var(--m3e-color-surface); color: var(--m3e-color-on-surface); }
+  .m3e-surface-dim { background: var(--m3e-color-surface-dim); color: var(--m3e-color-on-surface); }
+  .m3e-surface-bright { background: var(--m3e-color-surface-bright); color: var(--m3e-color-on-surface); }
+  .m3e-surface-container-lowest { background: var(--m3e-color-surface-container-lowest); color: var(--m3e-color-on-surface); }
+  .m3e-surface-container-low { background: var(--m3e-color-surface-container-low); color: var(--m3e-color-on-surface); }
+  .m3e-surface-container { background: var(--m3e-color-surface-container); color: var(--m3e-color-on-surface); }
+  .m3e-surface-container-high { background: var(--m3e-color-surface-container-high); color: var(--m3e-color-on-surface); }
+  .m3e-surface-container-highest { background: var(--m3e-color-surface-container-highest); color: var(--m3e-color-on-surface); }
+  .m3e-inverse-surface { background: var(--m3e-color-inverse-surface); color: var(--m3e-color-inverse-on-surface); }
+
+  /* ---- 图标（Material Symbols Outlined 可变字体） ---- */
+  .m3e-icon {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    font-feature-settings: 'liga';
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-variation-settings:
+      'FILL' var(--m3e-icon-fill, 0),
+      'wght' var(--m3e-icon-wght, 400),
+      'GRAD' var(--m3e-icon-grad, 0),
+      'opsz' var(--m3e-icon-opsz, 24);
+    user-select: none;
+    flex: none;
+    overflow: hidden;
+  }
+
+  .m3e-icon--sm { font-size: 18px; }
+  .m3e-icon--md { font-size: 20px; }
+  .m3e-icon--lg { font-size: 40px; }
+  .m3e-icon--xl { font-size: 48px; }
+  .m3e-icon--filled { --m3e-icon-fill: 1; }
+
+  [dir='rtl'] .m3e-icon--mirror-rtl {
+    transform: scaleX(-1);
+  }
+
+  /* ---- 焦点可见环 ---- */
+  .m3e-focus-ring:focus-visible,
+  .m3e-focusable:focus-visible {
+    outline: var(--m3e-state-focus-ring-width) solid var(--m3e-focus-ring-color, var(--m3e-color-primary));
+    outline-offset: var(--m3e-state-focus-ring-offset);
+  }
+
+  /* ---- 通用状态层（::after 叠加） ---- */
+  .m3e-state-layer {
+    position: relative;
+    isolation: isolate;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .m3e-state-layer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--m3e-state-layer-color, currentColor);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--m3e-motion-fast-effects);
+    z-index: 1;
+  }
+
+  .m3e-state-layer:hover::after {
+    opacity: var(--m3e-state-hover-opacity);
+  }
+
+  .m3e-state-layer:focus-visible::after {
+    opacity: var(--m3e-state-focus-opacity);
+  }
+
+  .m3e-state-layer:active::after,
+  .m3e-state-layer[aria-pressed='true']:active::after,
+  .m3e-state-layer[data-m3e-pressed='true']::after {
+    opacity: var(--m3e-state-pressed-opacity);
+  }
+
+  .m3e-state-layer[data-m3e-dragged='true']::after {
+    opacity: var(--m3e-state-dragged-opacity);
+  }
+
+  .m3e-state-layer[aria-disabled='true']::after,
+  .m3e-state-layer:disabled::after {
+    opacity: 0;
+  }
+
+  /* ---- 触控目标扩展：小控件（checkbox / radio / icon-button 等）保持 48px 可点区域 ---- */
+  .m3e-touch-target {
+    position: relative;
+  }
+
+  .m3e-touch-target::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 48px);
+    height: max(100%, 48px);
+    transform: translate(-50%, -50%);
+    border-radius: inherit;
+  }
+
+  /* ---- 禁用态通用 ---- */
+  .m3e-disabled,
+  [aria-disabled='true'].m3e-disabled {
+    cursor: default;
+    pointer-events: none;
+  }
+
+  /* ---- 滚动条 ---- */
+  .m3e-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--m3e-color-outline-variant) transparent;
+  }
+
+  .m3e-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+  .m3e-scroll::-webkit-scrollbar-thumb {
+    background: var(--m3e-color-outline-variant);
+    border-radius: var(--m3e-shape-full);
+  }
+  .m3e-scroll::-webkit-scrollbar-track { background: transparent; }
+
+  /* ---- 减弱动效：全局兜底（令牌层面已在 motion.css 置 0ms） ---- */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  [data-m3e-reduced-motion='true'],
+  [data-m3e-reduced-motion='true'] *,
+  [data-m3e-reduced-motion='true'] *::before,
+  [data-m3e-reduced-motion='true'] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* 视觉隐藏但可被读屏访问 */
+  .m3e-visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+}

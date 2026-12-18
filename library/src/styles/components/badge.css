@@ -1,0 +1,75 @@
+/* M3E Badge — 小圆点 6px / 数字徽标 16px 高（labelSmall）error / onError */
+@layer m3e.components {
+  .m3e-badge-host {
+    position: relative;
+    display: inline-flex;
+    vertical-align: middle;
+  }
+
+  .m3e-badge {
+    --m3e-badge-tx: 50%;
+    position: absolute;
+    top: 4px;
+    inset-inline-end: 4px;
+    transform: translate(var(--m3e-badge-tx), -50%);
+    display: inline-grid;
+    place-items: center;
+    min-width: 16px;
+    height: 16px;
+    padding-inline: 4px;
+    border-radius: var(--m3e-shape-full);
+    background: var(--m3e-color-error);
+    color: var(--m3e-color-on-error);
+    font-family: var(--m3e-type-label-small-family);
+    font-size: var(--m3e-type-label-small-size);
+    line-height: var(--m3e-type-label-small-line-height);
+    font-weight: var(--m3e-type-label-small-weight);
+    letter-spacing: var(--m3e-type-label-small-tracking);
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  [dir='rtl'] .m3e-badge {
+    --m3e-badge-tx: -50%;
+  }
+
+  .m3e-badge--dot {
+    top: 12px;
+    min-width: 6px;
+    width: 6px;
+    height: 6px;
+    padding: 0;
+    transform: translate(var(--m3e-badge-tx), -50%);
+  }
+
+  .m3e-badge--dot.m3e-badge--static {
+    transform: none;
+  }
+
+  .m3e-badge--static {
+    position: static;
+    transform: none;
+  }
+
+  .m3e-badge--large {
+    min-width: 16px;
+    height: 16px;
+    padding-inline: 4px;
+  }
+
+  .m3e-badge--primary {
+    background: var(--m3e-color-primary);
+    color: var(--m3e-color-on-primary);
+  }
+
+  .m3e-badge--secondary {
+    background: var(--m3e-color-secondary);
+    color: var(--m3e-color-on-secondary);
+  }
+
+  .m3e-badge--tertiary {
+    background: var(--m3e-color-tertiary);
+    color: var(--m3e-color-on-tertiary);
+  }
+}

@@ -1,0 +1,104 @@
+/* M3E Side Sheets — 按 m3.material.io 设计规范实现（Compose 1.5.0 无对应 API）
+   Standard（停靠，内嵌）与 Modal（遮罩 + 顶部/底部起点圆角 16px + Level2） */
+@layer m3e.components {
+  /* 标准（停靠）侧边面板 */
+  .m3e-side-sheet {
+    display: flex;
+    flex-direction: column;
+    width: min(360px, 100%);
+    min-height: 240px;
+    background: var(--m3e-color-surface-container-low);
+    color: var(--m3e-color-on-surface);
+    border-radius: var(--m3e-shape-lg);
+    overflow: hidden;
+  }
+
+  .m3e-side-sheet__header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 56px;
+    padding: 8px 16px;
+  }
+
+  .m3e-side-sheet__title {
+    flex: 1 1 auto;
+    color: var(--m3e-color-on-surface);
+    font-family: var(--m3e-type-title-medium-family);
+    font-size: var(--m3e-type-title-medium-size);
+    line-height: var(--m3e-type-title-medium-line-height);
+    font-weight: var(--m3e-type-title-medium-weight);
+    letter-spacing: var(--m3e-type-title-medium-tracking);
+    margin: 0;
+  }
+
+  .m3e-side-sheet__content {
+    padding: 8px 16px 16px;
+    overflow-y: auto;
+    flex: 1 1 auto;
+  }
+
+  .m3e-side-sheet__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 8px 16px 16px;
+  }
+
+  /* 模态侧边面板（dialog + 遮罩） */
+  dialog.m3e-sheet--side {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-end: 0;
+    inset-inline-start: auto;
+    width: min(400px, 100vw);
+    max-width: 100vw;
+    height: 100vh;
+    max-height: 100vh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--m3e-color-surface-container-low);
+    color: var(--m3e-color-on-surface);
+    box-shadow: var(--m3e-elevation-shadow-2);
+    border-start-start-radius: var(--m3e-shape-lg);
+    border-end-start-radius: var(--m3e-shape-lg);
+    overflow: hidden;
+    transform: translateX(100%);
+    transition: transform var(--m3e-motion-default-spatial);
+  }
+
+  [dir='rtl'] dialog.m3e-sheet--side {
+    transform: translateX(-100%);
+  }
+
+  dialog.m3e-sheet--side[open] {
+    display: flex;
+    flex-direction: column;
+    transform: translateX(0);
+  }
+
+  dialog.m3e-sheet--side[data-m3e-closing] {
+    transform: translateX(100%);
+  }
+
+  [dir='rtl'] dialog.m3e-sheet--side[data-m3e-closing] {
+    transform: translateX(-100%);
+  }
+
+  @starting-style {
+    dialog.m3e-sheet--side[open] {
+      transform: translateX(100%);
+    }
+    [dir='rtl'] dialog.m3e-sheet--side[open] {
+      transform: translateX(-100%);
+    }
+  }
+
+  dialog.m3e-sheet--side .m3e-side-sheet__content {
+    overflow-y: auto;
+    flex: 1 1 auto;
+    height: 100%;
+    padding: 8px 16px 16px;
+  }
+}

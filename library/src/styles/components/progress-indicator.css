@@ -1,0 +1,129 @@
+/* M3E Progress Indicators — 线性 / 圆形 × 平直 / 波浪 × 确定 / 不确定
+   线性：轨道 4 / 波浪振幅 3 / 波长 40（不定 20）/ 停靠点 4
+   圆形：默认 48（轨迹 40 + 波浪 48）/ 厚度 4 / 振幅 1.6 / 波长 15
+   令牌来源：{Linear,Circular}ProgressIndicatorTokens.kt、ProgressIndicatorTokens.kt */
+@layer m3e.components {
+  .m3e-linear-progress {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 10px;
+    color: var(--m3e-color-primary);
+    --m3e-progress-track: var(--m3e-color-secondary-container);
+  }
+
+  .m3e-linear-progress__svg {
+    width: 100%;
+    height: 10px;
+    overflow: visible;
+    display: block;
+  }
+
+  .m3e-linear-progress__track,
+  .m3e-circular-progress__track {
+    stroke: var(--m3e-progress-track);
+    fill: none;
+    stroke-linecap: round;
+  }
+
+  .m3e-linear-progress__active,
+  .m3e-circular-progress__active {
+    stroke: currentColor;
+    fill: none;
+    stroke-linecap: round;
+  }
+
+  .m3e-linear-progress__stop {
+    position: absolute;
+    top: 50%;
+    inset-inline-end: 0;
+    width: 4px;
+    height: 4px;
+    border-radius: var(--m3e-shape-full);
+    transform: translateY(-50%);
+    background: currentColor;
+    pointer-events: none;
+  }
+
+  .m3e-linear-progress--no-stop .m3e-linear-progress__stop {
+    display: none;
+  }
+
+  .m3e-linear-progress--wavy {
+    height: 10px;
+  }
+
+  /* 不确定线性：活动段循环滑动 */
+  .m3e-linear-progress--indeterminate .m3e-linear-progress__active {
+    animation: m3e-linear-indeterminate 1.6s cubic-bezier(0.42, 1.67, 0.21, 0.9) infinite;
+    transform-origin: left center;
+  }
+
+  [dir='rtl'] .m3e-linear-progress--indeterminate .m3e-linear-progress__active {
+    animation-direction: reverse;
+  }
+
+  @keyframes m3e-linear-indeterminate {
+    0% { stroke-dashoffset: 100; }
+    100% { stroke-dashoffset: -160; }
+  }
+
+  /* 圆形进度 */
+  .m3e-circular-progress {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: var(--m3e-progress-size, 48px);
+    height: var(--m3e-progress-size, 48px);
+    color: var(--m3e-color-primary);
+    --m3e-progress-track: var(--m3e-color-secondary-container);
+    flex: none;
+  }
+
+  .m3e-circular-progress__svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .m3e-circular-progress__active {
+    transition: stroke-dasharray var(--m3e-motion-fast-effects);
+  }
+
+  .m3e-circular-progress--indeterminate .m3e-circular-progress__svg {
+    animation: m3e-circular-rotate 1.6s linear infinite;
+  }
+
+  .m3e-circular-progress--indeterminate .m3e-circular-progress__active {
+    animation: m3e-circular-dash 1.6s cubic-bezier(0.42, 1.67, 0.21, 0.9) infinite;
+  }
+
+  @keyframes m3e-circular-rotate {
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes m3e-circular-dash {
+    0% { stroke-dasharray: 8 92; stroke-dashoffset: 0; }
+    50% { stroke-dasharray: 55 45; stroke-dashoffset: -20; }
+    100% { stroke-dasharray: 8 92; stroke-dashoffset: -100; }
+  }
+
+  .m3e-circular-progress--wavy .m3e-circular-progress__svg {
+    overflow: visible;
+  }
+
+  /* 线性确定：宽度过渡 */
+  .m3e-linear-progress--determinate .m3e-linear-progress__active {
+    transition: stroke-dasharray var(--m3e-motion-fast-effects);
+  }
+
+  /* 禁用/无动画偏好 */
+  @media (prefers-reduced-motion: reduce) {
+    .m3e-linear-progress--indeterminate .m3e-linear-progress__active,
+    .m3e-circular-progress--indeterminate .m3e-circular-progress__svg,
+    .m3e-circular-progress--indeterminate .m3e-circular-progress__active {
+      animation: none;
+    }
+  }
+}

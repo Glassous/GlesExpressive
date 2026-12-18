@@ -1,0 +1,207 @@
+/* M3E Chips — Assist / Filter / Input / Suggestion，含 elevated 变体
+   高度 32 / 圆角 12→选中全圆→按压 8 / 图标 18 / 头像 24 / 标签 labelLarge
+   令牌来源：{AssistChip,FilterChip,InputChip,SuggestionChip}Tokens.kt、ChipsTokens.kt */
+@layer m3e.components {
+  .m3e-chip {
+    --m3e-chip-height: 32px;
+    --m3e-chip-container: transparent;
+    --m3e-chip-content: var(--m3e-color-on-surface-variant);
+    --m3e-chip-outline: var(--m3e-color-outline-variant);
+    --m3e-chip-outline-width: 1px;
+    --m3e-chip-leading: var(--m3e-color-primary);
+    --m3e-chip-trailing: var(--m3e-color-on-surface-variant);
+    --m3e-chip-leading-space: 16px;
+    --m3e-chip-trailing-space: 16px;
+    --m3e-chip-elevation: 0;
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: var(--m3e-chip-height);
+    padding-inline: var(--m3e-chip-leading-space) var(--m3e-chip-trailing-space);
+    border-radius: var(--m3e-shape-md);
+    background: var(--m3e-chip-container);
+    color: var(--m3e-chip-content);
+    border: var(--m3e-chip-outline-width) solid var(--m3e-chip-outline);
+    font-family: var(--m3e-type-label-large-family);
+    font-size: var(--m3e-type-label-large-size);
+    line-height: var(--m3e-type-label-large-line-height);
+    font-weight: var(--m3e-type-label-large-weight);
+    letter-spacing: var(--m3e-type-label-large-tracking);
+    white-space: nowrap;
+    vertical-align: middle;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    isolation: isolate;
+    box-shadow: var(--m3e-elevation-shadow-0);
+    transition:
+      border-radius var(--m3e-motion-fast-spatial),
+      background-color var(--m3e-motion-fast-effects),
+      color var(--m3e-motion-fast-effects),
+      border-color var(--m3e-motion-fast-effects),
+      box-shadow var(--m3e-motion-fast-spatial);
+  }
+
+  .m3e-chip::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--m3e-chip-content);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--m3e-motion-fast-effects);
+  }
+
+  .m3e-chip:hover::after { opacity: var(--m3e-state-hover-opacity); }
+  .m3e-chip:focus-visible::after { opacity: var(--m3e-state-focus-opacity); }
+  .m3e-chip:active::after { opacity: var(--m3e-state-pressed-opacity); }
+
+  .m3e-chip:focus-visible {
+    outline: var(--m3e-state-focus-ring-width) solid var(--m3e-color-secondary);
+    outline-offset: var(--m3e-state-focus-ring-offset);
+  }
+
+  .m3e-chip .m3e-icon {
+    font-size: 18px;
+    --m3e-icon-opsz: 20;
+  }
+
+  .m3e-chip__leading {
+    color: var(--m3e-chip-leading);
+    margin-inline-start: -8px;
+  }
+
+  .m3e-chip__trailing {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    margin-inline-end: -8px;
+    margin-inline-start: 2px;
+    color: var(--m3e-chip-trailing);
+    border-radius: var(--m3e-shape-full);
+    background: none;
+  }
+
+  .m3e-chip:has(.m3e-chip__leading),
+  .m3e-chip:has(.m3e-chip__avatar) {
+    --m3e-chip-leading-space: 8px;
+  }
+
+  .m3e-chip:has(.m3e-chip__trailing) {
+    --m3e-chip-trailing-space: 8px;
+  }
+
+  .m3e-chip__avatar {
+    width: 24px;
+    height: 24px;
+    margin-inline-start: -4px;
+    border-radius: var(--m3e-shape-full);
+    object-fit: cover;
+    background: var(--m3e-color-primary-container);
+    color: var(--m3e-color-on-primary-container);
+    display: inline-grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .m3e-chip__avatar .m3e-icon {
+    font-size: 16px;
+  }
+
+  /* 按压形变 */
+  .m3e-chip:active:not(:disabled):not([aria-disabled='true']) {
+    border-radius: var(--m3e-shape-sm);
+  }
+
+  /* ---- Filter：未选中 描边+onSurfaceVariant；选中 secondaryContainer + 全圆 ---- */
+  .m3e-chip--filter {
+    --m3e-chip-content: var(--m3e-color-on-surface-variant);
+    --m3e-chip-leading: var(--m3e-color-primary);
+  }
+
+  .m3e-chip--filter[aria-pressed='true'] {
+    --m3e-chip-container: var(--m3e-color-secondary-container);
+    --m3e-chip-content: var(--m3e-color-on-secondary-container);
+    --m3e-chip-leading: var(--m3e-color-on-secondary-container);
+    --m3e-chip-outline-width: 0px;
+    --m3e-chip-outline: transparent;
+    border-radius: var(--m3e-shape-full);
+  }
+
+  .m3e-chip--filter[aria-pressed='true'] .m3e-chip__leading {
+    --m3e-icon-fill: 1;
+  }
+
+  /* ---- Assist：onSurface 文本 + primary 图标 ---- */
+  .m3e-chip--assist {
+    --m3e-chip-content: var(--m3e-color-on-surface);
+    --m3e-chip-leading: var(--m3e-color-primary);
+  }
+
+  /* ---- Suggestion ---- */
+  .m3e-chip--suggestion {
+    --m3e-chip-content: var(--m3e-color-on-surface-variant);
+    --m3e-chip-leading: var(--m3e-color-primary);
+  }
+
+  /* ---- Input：未选中 onSurfaceVariant；选中 secondaryContainer ---- */
+  .m3e-chip--input {
+    --m3e-chip-content: var(--m3e-color-on-surface-variant);
+    --m3e-chip-leading: var(--m3e-color-on-surface-variant);
+    --m3e-chip-trailing: var(--m3e-color-on-surface-variant);
+  }
+
+  .m3e-chip--input[aria-pressed='true'] {
+    --m3e-chip-container: var(--m3e-color-secondary-container);
+    --m3e-chip-content: var(--m3e-color-on-secondary-container);
+    --m3e-chip-leading: var(--m3e-color-primary);
+    --m3e-chip-trailing: var(--m3e-color-on-secondary-container);
+    --m3e-chip-outline-width: 0px;
+    --m3e-chip-outline: transparent;
+  }
+
+  /* ---- Elevated 变体 ---- */
+  .m3e-chip--elevated {
+    --m3e-chip-container: var(--m3e-color-surface-container-low);
+    --m3e-chip-outline-width: 0px;
+    --m3e-chip-outline: transparent;
+    box-shadow: var(--m3e-elevation-shadow-1);
+  }
+
+  .m3e-chip--elevated:hover {
+    box-shadow: var(--m3e-elevation-shadow-2);
+  }
+
+  .m3e-chip--elevated.m3e-chip--filter[aria-pressed='true'] {
+    --m3e-chip-container: var(--m3e-color-secondary-container);
+  }
+
+  /* ---- 禁用态 ---- */
+  .m3e-chip:disabled,
+  .m3e-chip[aria-disabled='true'] {
+    cursor: default;
+    pointer-events: none;
+    --m3e-chip-content: color-mix(in srgb, var(--m3e-color-on-surface) 38%, transparent);
+    --m3e-chip-outline: color-mix(in srgb, var(--m3e-color-on-surface) 12%, transparent);
+    --m3e-chip-leading: color-mix(in srgb, var(--m3e-color-on-surface) 38%, transparent);
+    --m3e-chip-trailing: color-mix(in srgb, var(--m3e-color-on-surface) 38%, transparent);
+    box-shadow: var(--m3e-elevation-shadow-0);
+    background: color-mix(in srgb, var(--m3e-color-on-surface) 12%, transparent);
+  }
+
+  .m3e-chip:disabled::after,
+  .m3e-chip[aria-disabled='true']::after {
+    opacity: 0;
+  }
+
+  /* 移除按钮交互 */
+  .m3e-chip__trailing:hover {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+}

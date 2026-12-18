@@ -1,0 +1,190 @@
+/* 由 library/scripts/generate-tokens.mjs 从 spec/token-lock.json 生成，禁止手改。来源：TypeScaleTokens.kt / TypefaceTokens.kt（30 styles：15 baseline + 15 Emphasized） */
+@layer m3e.tokens {
+  :root {
+    --m3e-font-brand: 'Roboto Variable', 'Roboto', system-ui, -apple-system, 'Segoe UI', 'Noto Sans SC', sans-serif;
+    --m3e-font-plain: 'Roboto Variable', 'Roboto', system-ui, -apple-system, 'Segoe UI', 'Noto Sans SC', sans-serif;
+    --m3e-font-mono: ui-monospace, 'SFMono-Regular', Consolas, 'Cascadia Mono', monospace;
+    --m3e-type-display-large-family: var(--m3e-font-brand);
+    --m3e-type-display-large-size: 3.5625rem;
+    --m3e-type-display-large-line-height: 4rem;
+    --m3e-type-display-large-weight: 400;
+    --m3e-type-display-large-tracking: -0.00351em;
+    --m3e-type-display-medium-family: var(--m3e-font-brand);
+    --m3e-type-display-medium-size: 2.8125rem;
+    --m3e-type-display-medium-line-height: 3.25rem;
+    --m3e-type-display-medium-weight: 400;
+    --m3e-type-display-medium-tracking: 0em;
+    --m3e-type-display-small-family: var(--m3e-font-brand);
+    --m3e-type-display-small-size: 2.25rem;
+    --m3e-type-display-small-line-height: 2.75rem;
+    --m3e-type-display-small-weight: 400;
+    --m3e-type-display-small-tracking: 0em;
+    --m3e-type-headline-large-family: var(--m3e-font-brand);
+    --m3e-type-headline-large-size: 2rem;
+    --m3e-type-headline-large-line-height: 2.5rem;
+    --m3e-type-headline-large-weight: 400;
+    --m3e-type-headline-large-tracking: 0em;
+    --m3e-type-headline-medium-family: var(--m3e-font-brand);
+    --m3e-type-headline-medium-size: 1.75rem;
+    --m3e-type-headline-medium-line-height: 2.25rem;
+    --m3e-type-headline-medium-weight: 400;
+    --m3e-type-headline-medium-tracking: 0em;
+    --m3e-type-headline-small-family: var(--m3e-font-brand);
+    --m3e-type-headline-small-size: 1.5rem;
+    --m3e-type-headline-small-line-height: 2rem;
+    --m3e-type-headline-small-weight: 400;
+    --m3e-type-headline-small-tracking: 0em;
+    --m3e-type-title-large-family: var(--m3e-font-brand);
+    --m3e-type-title-large-size: 1.375rem;
+    --m3e-type-title-large-line-height: 1.75rem;
+    --m3e-type-title-large-weight: 400;
+    --m3e-type-title-large-tracking: 0em;
+    --m3e-type-title-medium-family: var(--m3e-font-plain);
+    --m3e-type-title-medium-size: 1rem;
+    --m3e-type-title-medium-line-height: 1.5rem;
+    --m3e-type-title-medium-weight: 500;
+    --m3e-type-title-medium-tracking: 0.0125em;
+    --m3e-type-title-small-family: var(--m3e-font-plain);
+    --m3e-type-title-small-size: 0.875rem;
+    --m3e-type-title-small-line-height: 1.25rem;
+    --m3e-type-title-small-weight: 500;
+    --m3e-type-title-small-tracking: 0.00714em;
+    --m3e-type-body-large-family: var(--m3e-font-plain);
+    --m3e-type-body-large-size: 1rem;
+    --m3e-type-body-large-line-height: 1.5rem;
+    --m3e-type-body-large-weight: 400;
+    --m3e-type-body-large-tracking: 0.03125em;
+    --m3e-type-body-medium-family: var(--m3e-font-plain);
+    --m3e-type-body-medium-size: 0.875rem;
+    --m3e-type-body-medium-line-height: 1.25rem;
+    --m3e-type-body-medium-weight: 400;
+    --m3e-type-body-medium-tracking: 0.01429em;
+    --m3e-type-body-small-family: var(--m3e-font-plain);
+    --m3e-type-body-small-size: 0.75rem;
+    --m3e-type-body-small-line-height: 1rem;
+    --m3e-type-body-small-weight: 400;
+    --m3e-type-body-small-tracking: 0.03333em;
+    --m3e-type-label-large-family: var(--m3e-font-plain);
+    --m3e-type-label-large-size: 0.875rem;
+    --m3e-type-label-large-line-height: 1.25rem;
+    --m3e-type-label-large-weight: 500;
+    --m3e-type-label-large-tracking: 0.00714em;
+    --m3e-type-label-medium-family: var(--m3e-font-plain);
+    --m3e-type-label-medium-size: 0.75rem;
+    --m3e-type-label-medium-line-height: 1rem;
+    --m3e-type-label-medium-weight: 500;
+    --m3e-type-label-medium-tracking: 0.04167em;
+    --m3e-type-label-small-family: var(--m3e-font-plain);
+    --m3e-type-label-small-size: 0.6875rem;
+    --m3e-type-label-small-line-height: 1rem;
+    --m3e-type-label-small-weight: 500;
+    --m3e-type-label-small-tracking: 0.04545em;
+    --m3e-type-display-large-emphasized-family: var(--m3e-font-brand);
+    --m3e-type-display-large-emphasized-size: 3.5625rem;
+    --m3e-type-display-large-emphasized-line-height: 4rem;
+    --m3e-type-display-large-emphasized-weight: 500;
+    --m3e-type-display-large-emphasized-tracking: 0em;
+    --m3e-type-display-medium-emphasized-family: var(--m3e-font-brand);
+    --m3e-type-display-medium-emphasized-size: 2.8125rem;
+    --m3e-type-display-medium-emphasized-line-height: 3.25rem;
+    --m3e-type-display-medium-emphasized-weight: 500;
+    --m3e-type-display-medium-emphasized-tracking: 0em;
+    --m3e-type-display-small-emphasized-family: var(--m3e-font-brand);
+    --m3e-type-display-small-emphasized-size: 2.25rem;
+    --m3e-type-display-small-emphasized-line-height: 2.75rem;
+    --m3e-type-display-small-emphasized-weight: 500;
+    --m3e-type-display-small-emphasized-tracking: 0em;
+    --m3e-type-headline-large-emphasized-family: var(--m3e-font-brand);
+    --m3e-type-headline-large-emphasized-size: 2rem;
+    --m3e-type-headline-large-emphasized-line-height: 2.5rem;
+    --m3e-type-headline-large-emphasized-weight: 500;
+    --m3e-type-headline-large-emphasized-tracking: 0em;
+    --m3e-type-headline-medium-emphasized-family: var(--m3e-font-brand);
+    --m3e-type-headline-medium-emphasized-size: 1.75rem;
+    --m3e-type-headline-medium-emphasized-line-height: 2.25rem;
+    --m3e-type-headline-medium-emphasized-weight: 500;
+    --m3e-type-headline-medium-emphasized-tracking: 0em;
+    --m3e-type-headline-small-emphasized-family: var(--m3e-font-brand);
+    --m3e-type-headline-small-emphasized-size: 1.5rem;
+    --m3e-type-headline-small-emphasized-line-height: 2rem;
+    --m3e-type-headline-small-emphasized-weight: 500;
+    --m3e-type-headline-small-emphasized-tracking: 0em;
+    --m3e-type-title-large-emphasized-family: var(--m3e-font-brand);
+    --m3e-type-title-large-emphasized-size: 1.375rem;
+    --m3e-type-title-large-emphasized-line-height: 1.75rem;
+    --m3e-type-title-large-emphasized-weight: 500;
+    --m3e-type-title-large-emphasized-tracking: 0em;
+    --m3e-type-title-medium-emphasized-family: var(--m3e-font-plain);
+    --m3e-type-title-medium-emphasized-size: 1rem;
+    --m3e-type-title-medium-emphasized-line-height: 1.5rem;
+    --m3e-type-title-medium-emphasized-weight: 700;
+    --m3e-type-title-medium-emphasized-tracking: 0.00937em;
+    --m3e-type-title-small-emphasized-family: var(--m3e-font-plain);
+    --m3e-type-title-small-emphasized-size: 0.875rem;
+    --m3e-type-title-small-emphasized-line-height: 1.25rem;
+    --m3e-type-title-small-emphasized-weight: 700;
+    --m3e-type-title-small-emphasized-tracking: 0.00714em;
+    --m3e-type-body-large-emphasized-family: var(--m3e-font-plain);
+    --m3e-type-body-large-emphasized-size: 1rem;
+    --m3e-type-body-large-emphasized-line-height: 1.5rem;
+    --m3e-type-body-large-emphasized-weight: 500;
+    --m3e-type-body-large-emphasized-tracking: 0.00937em;
+    --m3e-type-body-medium-emphasized-family: var(--m3e-font-plain);
+    --m3e-type-body-medium-emphasized-size: 0.875rem;
+    --m3e-type-body-medium-emphasized-line-height: 1.25rem;
+    --m3e-type-body-medium-emphasized-weight: 500;
+    --m3e-type-body-medium-emphasized-tracking: 0.01786em;
+    --m3e-type-body-small-emphasized-family: var(--m3e-font-plain);
+    --m3e-type-body-small-emphasized-size: 0.75rem;
+    --m3e-type-body-small-emphasized-line-height: 1rem;
+    --m3e-type-body-small-emphasized-weight: 500;
+    --m3e-type-body-small-emphasized-tracking: 0.03333em;
+    --m3e-type-label-large-emphasized-family: var(--m3e-font-plain);
+    --m3e-type-label-large-emphasized-size: 0.875rem;
+    --m3e-type-label-large-emphasized-line-height: 1.25rem;
+    --m3e-type-label-large-emphasized-weight: 700;
+    --m3e-type-label-large-emphasized-tracking: 0.00714em;
+    --m3e-type-label-medium-emphasized-family: var(--m3e-font-plain);
+    --m3e-type-label-medium-emphasized-size: 0.75rem;
+    --m3e-type-label-medium-emphasized-line-height: 1rem;
+    --m3e-type-label-medium-emphasized-weight: 700;
+    --m3e-type-label-medium-emphasized-tracking: 0.04167em;
+    --m3e-type-label-small-emphasized-family: var(--m3e-font-plain);
+    --m3e-type-label-small-emphasized-size: 0.6875rem;
+    --m3e-type-label-small-emphasized-line-height: 1rem;
+    --m3e-type-label-small-emphasized-weight: 700;
+    --m3e-type-label-small-emphasized-tracking: 0.04545em;
+  }
+
+  /* 字体工具类：.m3e-type-<role> */
+  .m3e-type-display-large { font-family: var(--m3e-type-display-large-family); font-size: var(--m3e-type-display-large-size); line-height: var(--m3e-type-display-large-line-height); font-weight: var(--m3e-type-display-large-weight); letter-spacing: var(--m3e-type-display-large-tracking); }
+  .m3e-type-display-medium { font-family: var(--m3e-type-display-medium-family); font-size: var(--m3e-type-display-medium-size); line-height: var(--m3e-type-display-medium-line-height); font-weight: var(--m3e-type-display-medium-weight); letter-spacing: var(--m3e-type-display-medium-tracking); }
+  .m3e-type-display-small { font-family: var(--m3e-type-display-small-family); font-size: var(--m3e-type-display-small-size); line-height: var(--m3e-type-display-small-line-height); font-weight: var(--m3e-type-display-small-weight); letter-spacing: var(--m3e-type-display-small-tracking); }
+  .m3e-type-headline-large { font-family: var(--m3e-type-headline-large-family); font-size: var(--m3e-type-headline-large-size); line-height: var(--m3e-type-headline-large-line-height); font-weight: var(--m3e-type-headline-large-weight); letter-spacing: var(--m3e-type-headline-large-tracking); }
+  .m3e-type-headline-medium { font-family: var(--m3e-type-headline-medium-family); font-size: var(--m3e-type-headline-medium-size); line-height: var(--m3e-type-headline-medium-line-height); font-weight: var(--m3e-type-headline-medium-weight); letter-spacing: var(--m3e-type-headline-medium-tracking); }
+  .m3e-type-headline-small { font-family: var(--m3e-type-headline-small-family); font-size: var(--m3e-type-headline-small-size); line-height: var(--m3e-type-headline-small-line-height); font-weight: var(--m3e-type-headline-small-weight); letter-spacing: var(--m3e-type-headline-small-tracking); }
+  .m3e-type-title-large { font-family: var(--m3e-type-title-large-family); font-size: var(--m3e-type-title-large-size); line-height: var(--m3e-type-title-large-line-height); font-weight: var(--m3e-type-title-large-weight); letter-spacing: var(--m3e-type-title-large-tracking); }
+  .m3e-type-title-medium { font-family: var(--m3e-type-title-medium-family); font-size: var(--m3e-type-title-medium-size); line-height: var(--m3e-type-title-medium-line-height); font-weight: var(--m3e-type-title-medium-weight); letter-spacing: var(--m3e-type-title-medium-tracking); }
+  .m3e-type-title-small { font-family: var(--m3e-type-title-small-family); font-size: var(--m3e-type-title-small-size); line-height: var(--m3e-type-title-small-line-height); font-weight: var(--m3e-type-title-small-weight); letter-spacing: var(--m3e-type-title-small-tracking); }
+  .m3e-type-body-large { font-family: var(--m3e-type-body-large-family); font-size: var(--m3e-type-body-large-size); line-height: var(--m3e-type-body-large-line-height); font-weight: var(--m3e-type-body-large-weight); letter-spacing: var(--m3e-type-body-large-tracking); }
+  .m3e-type-body-medium { font-family: var(--m3e-type-body-medium-family); font-size: var(--m3e-type-body-medium-size); line-height: var(--m3e-type-body-medium-line-height); font-weight: var(--m3e-type-body-medium-weight); letter-spacing: var(--m3e-type-body-medium-tracking); }
+  .m3e-type-body-small { font-family: var(--m3e-type-body-small-family); font-size: var(--m3e-type-body-small-size); line-height: var(--m3e-type-body-small-line-height); font-weight: var(--m3e-type-body-small-weight); letter-spacing: var(--m3e-type-body-small-tracking); }
+  .m3e-type-label-large { font-family: var(--m3e-type-label-large-family); font-size: var(--m3e-type-label-large-size); line-height: var(--m3e-type-label-large-line-height); font-weight: var(--m3e-type-label-large-weight); letter-spacing: var(--m3e-type-label-large-tracking); }
+  .m3e-type-label-medium { font-family: var(--m3e-type-label-medium-family); font-size: var(--m3e-type-label-medium-size); line-height: var(--m3e-type-label-medium-line-height); font-weight: var(--m3e-type-label-medium-weight); letter-spacing: var(--m3e-type-label-medium-tracking); }
+  .m3e-type-label-small { font-family: var(--m3e-type-label-small-family); font-size: var(--m3e-type-label-small-size); line-height: var(--m3e-type-label-small-line-height); font-weight: var(--m3e-type-label-small-weight); letter-spacing: var(--m3e-type-label-small-tracking); }
+  .m3e-type-display-large-emphasized { font-family: var(--m3e-type-display-large-emphasized-family); font-size: var(--m3e-type-display-large-emphasized-size); line-height: var(--m3e-type-display-large-emphasized-line-height); font-weight: var(--m3e-type-display-large-emphasized-weight); letter-spacing: var(--m3e-type-display-large-emphasized-tracking); }
+  .m3e-type-display-medium-emphasized { font-family: var(--m3e-type-display-medium-emphasized-family); font-size: var(--m3e-type-display-medium-emphasized-size); line-height: var(--m3e-type-display-medium-emphasized-line-height); font-weight: var(--m3e-type-display-medium-emphasized-weight); letter-spacing: var(--m3e-type-display-medium-emphasized-tracking); }
+  .m3e-type-display-small-emphasized { font-family: var(--m3e-type-display-small-emphasized-family); font-size: var(--m3e-type-display-small-emphasized-size); line-height: var(--m3e-type-display-small-emphasized-line-height); font-weight: var(--m3e-type-display-small-emphasized-weight); letter-spacing: var(--m3e-type-display-small-emphasized-tracking); }
+  .m3e-type-headline-large-emphasized { font-family: var(--m3e-type-headline-large-emphasized-family); font-size: var(--m3e-type-headline-large-emphasized-size); line-height: var(--m3e-type-headline-large-emphasized-line-height); font-weight: var(--m3e-type-headline-large-emphasized-weight); letter-spacing: var(--m3e-type-headline-large-emphasized-tracking); }
+  .m3e-type-headline-medium-emphasized { font-family: var(--m3e-type-headline-medium-emphasized-family); font-size: var(--m3e-type-headline-medium-emphasized-size); line-height: var(--m3e-type-headline-medium-emphasized-line-height); font-weight: var(--m3e-type-headline-medium-emphasized-weight); letter-spacing: var(--m3e-type-headline-medium-emphasized-tracking); }
+  .m3e-type-headline-small-emphasized { font-family: var(--m3e-type-headline-small-emphasized-family); font-size: var(--m3e-type-headline-small-emphasized-size); line-height: var(--m3e-type-headline-small-emphasized-line-height); font-weight: var(--m3e-type-headline-small-emphasized-weight); letter-spacing: var(--m3e-type-headline-small-emphasized-tracking); }
+  .m3e-type-title-large-emphasized { font-family: var(--m3e-type-title-large-emphasized-family); font-size: var(--m3e-type-title-large-emphasized-size); line-height: var(--m3e-type-title-large-emphasized-line-height); font-weight: var(--m3e-type-title-large-emphasized-weight); letter-spacing: var(--m3e-type-title-large-emphasized-tracking); }
+  .m3e-type-title-medium-emphasized { font-family: var(--m3e-type-title-medium-emphasized-family); font-size: var(--m3e-type-title-medium-emphasized-size); line-height: var(--m3e-type-title-medium-emphasized-line-height); font-weight: var(--m3e-type-title-medium-emphasized-weight); letter-spacing: var(--m3e-type-title-medium-emphasized-tracking); }
+  .m3e-type-title-small-emphasized { font-family: var(--m3e-type-title-small-emphasized-family); font-size: var(--m3e-type-title-small-emphasized-size); line-height: var(--m3e-type-title-small-emphasized-line-height); font-weight: var(--m3e-type-title-small-emphasized-weight); letter-spacing: var(--m3e-type-title-small-emphasized-tracking); }
+  .m3e-type-body-large-emphasized { font-family: var(--m3e-type-body-large-emphasized-family); font-size: var(--m3e-type-body-large-emphasized-size); line-height: var(--m3e-type-body-large-emphasized-line-height); font-weight: var(--m3e-type-body-large-emphasized-weight); letter-spacing: var(--m3e-type-body-large-emphasized-tracking); }
+  .m3e-type-body-medium-emphasized { font-family: var(--m3e-type-body-medium-emphasized-family); font-size: var(--m3e-type-body-medium-emphasized-size); line-height: var(--m3e-type-body-medium-emphasized-line-height); font-weight: var(--m3e-type-body-medium-emphasized-weight); letter-spacing: var(--m3e-type-body-medium-emphasized-tracking); }
+  .m3e-type-body-small-emphasized { font-family: var(--m3e-type-body-small-emphasized-family); font-size: var(--m3e-type-body-small-emphasized-size); line-height: var(--m3e-type-body-small-emphasized-line-height); font-weight: var(--m3e-type-body-small-emphasized-weight); letter-spacing: var(--m3e-type-body-small-emphasized-tracking); }
+  .m3e-type-label-large-emphasized { font-family: var(--m3e-type-label-large-emphasized-family); font-size: var(--m3e-type-label-large-emphasized-size); line-height: var(--m3e-type-label-large-emphasized-line-height); font-weight: var(--m3e-type-label-large-emphasized-weight); letter-spacing: var(--m3e-type-label-large-emphasized-tracking); }
+  .m3e-type-label-medium-emphasized { font-family: var(--m3e-type-label-medium-emphasized-family); font-size: var(--m3e-type-label-medium-emphasized-size); line-height: var(--m3e-type-label-medium-emphasized-line-height); font-weight: var(--m3e-type-label-medium-emphasized-weight); letter-spacing: var(--m3e-type-label-medium-emphasized-tracking); }
+  .m3e-type-label-small-emphasized { font-family: var(--m3e-type-label-small-emphasized-family); font-size: var(--m3e-type-label-small-emphasized-size); line-height: var(--m3e-type-label-small-emphasized-line-height); font-weight: var(--m3e-type-label-small-emphasized-weight); letter-spacing: var(--m3e-type-label-small-emphasized-tracking); }
+}

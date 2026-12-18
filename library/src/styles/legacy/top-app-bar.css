@@ -1,0 +1,82 @@
+/* Legacy（淘汰）：M3 基线 TopAppBar（Small 64 / Center 64 / Medium 112 / Large 152）
+   M3E 替代：.m3e-app-bar（Small / Medium Flexible / Large Flexible） */
+@layer m3e.legacy {
+  .m3e-legacy-top-app-bar {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    background: var(--m3e-color-surface);
+    color: var(--m3e-color-on-surface);
+    z-index: 3;
+  }
+
+  .m3e-legacy-top-app-bar__row {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    height: 64px;
+    padding-inline: 4px;
+  }
+
+  .m3e-legacy-top-app-bar__title {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-inline: 12px;
+    font-family: var(--m3e-type-title-large-family);
+    font-size: var(--m3e-type-title-large-size);
+    line-height: var(--m3e-type-title-large-line-height);
+    font-weight: var(--m3e-type-title-large-weight);
+    letter-spacing: var(--m3e-type-title-large-tracking);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .m3e-legacy-top-app-bar--center .m3e-legacy-top-app-bar__row {
+    position: relative;
+    justify-content: space-between;
+  }
+
+  .m3e-legacy-top-app-bar--center .m3e-legacy-top-app-bar__title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 60%;
+    padding-inline: 0;
+    text-align: center;
+  }
+
+  .m3e-legacy-top-app-bar--medium {
+    height: 112px;
+  }
+
+  .m3e-legacy-top-app-bar--medium .m3e-legacy-top-app-bar__large-title {
+    padding: 0 16px 20px;
+    font-family: var(--m3e-type-headline-small-family);
+    font-size: var(--m3e-type-headline-small-size);
+    line-height: var(--m3e-type-headline-small-line-height);
+    font-weight: var(--m3e-type-headline-small-weight);
+    letter-spacing: var(--m3e-type-headline-small-tracking);
+  }
+
+  .m3e-legacy-top-app-bar--large {
+    height: 152px;
+  }
+
+  .m3e-legacy-top-app-bar--large .m3e-legacy-top-app-bar__large-title {
+    padding: 0 16px 28px;
+    font-family: var(--m3e-type-headline-medium-family);
+    font-size: var(--m3e-type-headline-medium-size);
+    line-height: var(--m3e-type-headline-medium-line-height);
+    font-weight: var(--m3e-type-headline-medium-weight);
+    letter-spacing: var(--m3e-type-headline-medium-tracking);
+  }
+
+  .m3e-legacy-top-app-bar__actions {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-inline-start: auto;
+    padding-inline-end: 4px;
+  }
+}

@@ -1,0 +1,245 @@
+/* M3E Menus — Standard（4px 圆角 / surfaceContainer / Level2）、Segmented（16px 容器 + 8px 分组 + 44px 项）、Vibrant
+   项高 48px，选中态（tertiaryContainer，全圆）与可勾选项（aria-checked）
+   令牌来源：MenuTokens.kt、StandardMenuTokens.kt、SegmentedMenuTokens.kt、VibrantMenuTokens.kt */
+@layer m3e.components {
+  .m3e-menu-anchor {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .m3e-menu {
+    --m3e-menu-container: var(--m3e-color-surface-container);
+    --m3e-menu-content: var(--m3e-color-on-surface);
+    --m3e-menu-radius: var(--m3e-shape-xs);
+    --m3e-menu-item-height: 48px;
+    --m3e-menu-item-radius: var(--m3e-shape-xs);
+    --m3e-menu-selected-container: var(--m3e-color-tertiary-container);
+    --m3e-menu-selected-content: var(--m3e-color-on-tertiary-container);
+    --m3e-menu-icon: var(--m3e-color-on-surface-variant);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 112px;
+    max-width: 320px;
+    max-height: min(70vh, 480px);
+    overflow-y: auto;
+    padding-block: 8px;
+    border-radius: var(--m3e-menu-radius);
+    background: var(--m3e-menu-container);
+    color: var(--m3e-menu-content);
+    box-shadow: var(--m3e-elevation-shadow-2);
+    font-family: var(--m3e-type-body-large-family);
+    scrollbar-width: thin;
+  }
+
+  .m3e-menu[data-m3e-popover='true'] {
+    z-index: 65;
+  }
+
+  .m3e-menu[hidden] {
+    display: none;
+  }
+
+  .m3e-menu__item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: var(--m3e-menu-item-height);
+    padding: 8px 12px;
+    padding-inline: 12px 12px;
+    border: 0;
+    border-radius: var(--m3e-menu-item-radius);
+    background: transparent;
+    color: var(--m3e-menu-content);
+    text-align: start;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: var(--m3e-type-body-large-size);
+    line-height: var(--m3e-type-body-large-line-height);
+    font-weight: var(--m3e-type-body-large-weight);
+    letter-spacing: var(--m3e-type-body-large-tracking);
+    isolation: isolate;
+    transition:
+      border-radius var(--m3e-motion-fast-spatial),
+      background-color var(--m3e-motion-fast-effects),
+      color var(--m3e-motion-fast-effects);
+  }
+
+  .m3e-menu__item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: currentColor;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--m3e-motion-fast-effects);
+  }
+
+  .m3e-menu__item:hover::after { opacity: var(--m3e-state-hover-opacity); }
+  .m3e-menu__item:focus-visible::after { opacity: var(--m3e-state-focus-opacity); }
+  .m3e-menu__item:active::after { opacity: var(--m3e-state-pressed-opacity); }
+
+  .m3e-menu__item:focus-visible {
+    outline: var(--m3e-state-focus-ring-width) solid var(--m3e-color-secondary);
+    outline-offset: -3px;
+  }
+
+  .m3e-menu__icon {
+    font-size: 24px;
+    color: var(--m3e-menu-icon);
+    flex: none;
+  }
+
+  .m3e-menu__text {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .m3e-menu__label {
+    flex: 1 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .m3e-menu__supporting {
+    color: var(--m3e-color-on-surface-variant);
+    font-family: var(--m3e-type-body-small-family);
+    font-size: var(--m3e-type-body-small-size);
+    line-height: var(--m3e-type-body-small-line-height);
+    letter-spacing: var(--m3e-type-body-small-tracking);
+  }
+
+  .m3e-menu__check {
+    font-size: 20px;
+    opacity: 0;
+    flex: none;
+    color: var(--m3e-menu-selected-content);
+  }
+
+  .m3e-menu__item[aria-checked='true'] .m3e-menu__check,
+  .m3e-menu__item--selected .m3e-menu__check {
+    opacity: 1;
+  }
+
+  .m3e-menu__trailing {
+    margin-inline-start: auto;
+    color: var(--m3e-menu-icon);
+    font-family: var(--m3e-type-label-small-family);
+    font-size: var(--m3e-type-label-small-size);
+    line-height: var(--m3e-type-label-small-line-height);
+    letter-spacing: var(--m3e-type-label-small-tracking);
+    white-space: nowrap;
+  }
+
+  /* 选中项（shape + color 双重表达） */
+  .m3e-menu__item[aria-checked='true'],
+  .m3e-menu__item--selected,
+  .m3e-menu__item[aria-current='true'] {
+    background: var(--m3e-menu-selected-container);
+    color: var(--m3e-menu-selected-content);
+    border-radius: var(--m3e-shape-full);
+    --m3e-menu-icon: var(--m3e-menu-selected-content);
+  }
+
+  .m3e-menu__item[aria-checked='true'] .m3e-menu__supporting,
+  .m3e-menu__item--selected .m3e-menu__supporting,
+  .m3e-menu__item[aria-current='true'] .m3e-menu__supporting {
+    color: var(--m3e-menu-selected-content);
+  }
+
+  .m3e-menu__item--error {
+    --m3e-menu-icon: var(--m3e-color-error);
+    color: var(--m3e-color-error);
+  }
+
+  .m3e-menu__item:disabled,
+  .m3e-menu__item[aria-disabled='true'] {
+    cursor: default;
+    opacity: 0.38;
+    pointer-events: none;
+  }
+
+  .m3e-menu__item:disabled::after,
+  .m3e-menu__item[aria-disabled='true']::after {
+    opacity: 0;
+  }
+
+  .m3e-menu__divider {
+    height: 1px;
+    margin-block: 8px;
+    background: var(--m3e-color-outline-variant);
+    flex: none;
+  }
+
+  .m3e-menu__heading {
+    padding: 8px 12px 4px;
+    color: var(--m3e-color-on-surface-variant);
+    font-family: var(--m3e-type-label-small-family);
+    font-size: var(--m3e-type-label-small-size);
+    line-height: var(--m3e-type-label-small-line-height);
+    letter-spacing: var(--m3e-type-label-small-tracking);
+  }
+
+  /* ---- Vibrant 菜单 ---- */
+  .m3e-menu--vibrant {
+    --m3e-menu-container: var(--m3e-color-tertiary-container);
+    --m3e-menu-content: var(--m3e-color-on-tertiary-container);
+    --m3e-menu-icon: var(--m3e-color-on-tertiary-container);
+    --m3e-menu-selected-container: var(--m3e-color-tertiary);
+    --m3e-menu-selected-content: var(--m3e-color-on-tertiary);
+  }
+
+  /* ---- Segmented 菜单：容器 16px / 分组 8px / 项 44px，形状随交互形变 ---- */
+  .m3e-menu--segmented {
+    --m3e-menu-radius: var(--m3e-shape-lg);
+    --m3e-menu-item-height: 44px;
+    gap: 2px;
+    padding: 8px;
+    background: var(--m3e-color-surface-container-low);
+  }
+
+  .m3e-menu__group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px;
+    border-radius: var(--m3e-shape-sm);
+    background: var(--m3e-color-surface-container-low);
+  }
+
+  .m3e-menu--segmented .m3e-menu__item {
+    --m3e-menu-item-radius: var(--m3e-shape-xs);
+  }
+
+  .m3e-menu--segmented .m3e-menu__item:hover {
+    border-radius: var(--m3e-shape-md);
+  }
+
+  .m3e-menu--segmented .m3e-menu__item:active {
+    border-radius: var(--m3e-shape-md);
+  }
+
+  .m3e-menu--segmented .m3e-menu__item[aria-checked='true'],
+  .m3e-menu--segmented .m3e-menu__item--selected {
+    border-radius: var(--m3e-shape-lg);
+  }
+
+  .m3e-menu__separator-gap {
+    height: 12px;
+    flex: none;
+  }
+
+  /* 图标按钮型菜单（Segmented menu 的 icon-only 项） */
+  .m3e-menu__item--icon {
+    justify-content: center;
+    min-width: 44px;
+    padding-inline: 12px;
+  }
+}

@@ -1,0 +1,174 @@
+/* M3E Split Button — Leading + Trailing(菜单) 两段胶囊，内角 4/8/12px，按压/悬停时内角放大，菜单展开时 trailing 变全圆
+   令牌来源：SplitButton{XSmall,Small,Medium,Large,XLarge}Tokens.kt、SplitButton.kt */
+@layer m3e.components {
+  .m3e-split-btn {
+    --m3e-split-height: 40px;
+    --m3e-split-leading: 16px;
+    --m3e-split-leading-trailing: 12px;
+    --m3e-split-icon: 22px;
+    --m3e-split-trailing: 13px;
+    --m3e-split-inner: var(--m3e-shape-xs);
+    --m3e-split-inner-pressed: var(--m3e-shape-md);
+    --m3e-split-outer: var(--m3e-shape-full);
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    vertical-align: middle;
+  }
+
+  .m3e-split-btn--xs {
+    --m3e-split-height: 32px;
+    --m3e-split-leading: 12px;
+    --m3e-split-leading-trailing: 10px;
+    --m3e-split-icon: 22px;
+    --m3e-split-trailing: 13px;
+    --m3e-split-inner: var(--m3e-shape-xs);
+    --m3e-split-inner-pressed: var(--m3e-shape-sm);
+  }
+
+  .m3e-split-btn--sm {
+    --m3e-split-height: 40px;
+    --m3e-split-leading: 16px;
+    --m3e-split-leading-trailing: 12px;
+    --m3e-split-icon: 22px;
+    --m3e-split-trailing: 13px;
+    --m3e-split-inner: var(--m3e-shape-xs);
+    --m3e-split-inner-pressed: var(--m3e-shape-md);
+  }
+
+  .m3e-split-btn--md {
+    --m3e-split-height: 56px;
+    --m3e-split-leading: 24px;
+    --m3e-split-leading-trailing: 24px;
+    --m3e-split-icon: 26px;
+    --m3e-split-trailing: 15px;
+    --m3e-split-inner: var(--m3e-shape-xs);
+    --m3e-split-inner-pressed: var(--m3e-shape-md);
+  }
+
+  .m3e-split-btn--lg {
+    --m3e-split-height: 96px;
+    --m3e-split-leading: 48px;
+    --m3e-split-leading-trailing: 48px;
+    --m3e-split-icon: 38px;
+    --m3e-split-trailing: 29px;
+    --m3e-split-inner: var(--m3e-shape-sm);
+    --m3e-split-inner-pressed: var(--m3e-shape-lg-increased);
+  }
+
+  .m3e-split-btn--xl {
+    --m3e-split-height: 136px;
+    --m3e-split-leading: 64px;
+    --m3e-split-leading-trailing: 64px;
+    --m3e-split-icon: 50px;
+    --m3e-split-trailing: 43px;
+    --m3e-split-inner: var(--m3e-shape-md);
+    --m3e-split-inner-pressed: var(--m3e-shape-lg-increased);
+  }
+
+  .m3e-split-btn > .m3e-btn {
+    height: var(--m3e-split-height);
+    min-width: var(--m3e-split-height);
+    flex: none;
+  }
+
+  /* 外角始终为全圆角（覆盖基类按压收缩） */
+  .m3e-split-btn > .m3e-btn:active,
+  .m3e-split-btn > .m3e-btn[data-m3e-pressed='true'] {
+    border-radius: var(--m3e-split-outer);
+  }
+
+  .m3e-split-btn > .m3e-split-btn__leading.m3e-btn {
+    padding-inline: var(--m3e-split-leading) var(--m3e-split-leading-trailing);
+    border-start-end-radius: var(--m3e-split-inner);
+    border-end-end-radius: var(--m3e-split-inner);
+  }
+
+  .m3e-split-btn > .m3e-split-btn__trailing.m3e-btn {
+    padding-inline: var(--m3e-split-trailing);
+    border-start-start-radius: var(--m3e-split-inner);
+    border-end-start-radius: var(--m3e-split-inner);
+  }
+
+  /* 悬停 / 按压时内角放大（expressive 形变） */
+  .m3e-split-btn > .m3e-split-btn__leading.m3e-btn:hover,
+  .m3e-split-btn > .m3e-split-btn__leading.m3e-btn:active,
+  .m3e-split-btn > .m3e-split-btn__leading.m3e-btn[data-m3e-pressed='true'] {
+    border-start-end-radius: var(--m3e-split-inner-pressed);
+    border-end-end-radius: var(--m3e-split-inner-pressed);
+  }
+
+  .m3e-split-btn > .m3e-split-btn__trailing.m3e-btn:hover,
+  .m3e-split-btn > .m3e-split-btn__trailing.m3e-btn:active,
+  .m3e-split-btn > .m3e-split-btn__trailing.m3e-btn[data-m3e-pressed='true'] {
+    border-start-start-radius: var(--m3e-split-inner-pressed);
+    border-end-start-radius: var(--m3e-split-inner-pressed);
+  }
+
+  /* 菜单展开：trailing 变全圆角 */
+  .m3e-split-btn > .m3e-split-btn__trailing.m3e-btn[aria-expanded='true'] {
+    border-radius: var(--m3e-shape-full);
+  }
+
+  .m3e-split-btn > .m3e-split-btn__trailing.m3e-btn .m3e-icon {
+    font-size: var(--m3e-split-icon);
+    --m3e-icon-opsz: var(--m3e-split-icon);
+    transition: transform var(--m3e-motion-fast-spatial);
+  }
+
+  .m3e-split-btn > .m3e-split-btn__trailing.m3e-btn[aria-expanded='true'] .m3e-icon {
+    transform: rotate(180deg);
+  }
+
+  /* 尺寸字号 */
+  .m3e-split-btn--lg > .m3e-btn {
+    font-size: var(--m3e-type-title-medium-size);
+    line-height: var(--m3e-type-title-medium-line-height);
+    font-weight: var(--m3e-type-title-medium-weight);
+    letter-spacing: var(--m3e-type-title-medium-tracking);
+  }
+
+  .m3e-split-btn--xl > .m3e-btn {
+    font-size: var(--m3e-type-headline-small-size);
+    line-height: var(--m3e-type-headline-small-line-height);
+    font-weight: var(--m3e-type-headline-small-weight);
+    letter-spacing: var(--m3e-type-headline-small-tracking);
+  }
+
+  /* 颜色样式（默认 filled：primaryContainer） */
+  .m3e-split-btn--filled > .m3e-btn {
+    --m3e-btn-container: var(--m3e-color-primary-container);
+    --m3e-btn-content: var(--m3e-color-on-primary-container);
+    box-shadow: var(--m3e-elevation-shadow-0);
+  }
+
+  .m3e-split-btn--tonal > .m3e-btn {
+    --m3e-btn-container: var(--m3e-color-secondary-container);
+    --m3e-btn-content: var(--m3e-color-on-secondary-container);
+  }
+
+  .m3e-split-btn--elevated > .m3e-btn {
+    --m3e-btn-container: var(--m3e-color-surface-container-low);
+    --m3e-btn-content: var(--m3e-color-primary);
+    box-shadow: var(--m3e-elevation-shadow-1);
+  }
+
+  .m3e-split-btn--elevated > .m3e-btn:hover {
+    box-shadow: var(--m3e-elevation-shadow-2);
+  }
+
+  .m3e-split-btn--outlined > .m3e-btn {
+    --m3e-btn-container: transparent;
+    --m3e-btn-content: var(--m3e-color-on-surface-variant);
+    border: 1px solid var(--m3e-color-outline-variant);
+  }
+
+  .m3e-split-btn > .m3e-btn:disabled,
+  .m3e-split-btn > .m3e-btn[aria-disabled='true'] {
+    --m3e-btn-container: color-mix(in srgb, var(--m3e-color-on-surface) 10%, transparent);
+    --m3e-btn-content: color-mix(in srgb, var(--m3e-color-on-surface-variant) 38%, transparent);
+    box-shadow: none;
+  }
+}

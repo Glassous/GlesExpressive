@@ -1,0 +1,245 @@
+/* M3E Wide Navigation Rail — Collapsed 96（窄 80）/ Expanded 220–360 / Modal（16px 圆角 + Level2 + 遮罩）
+   项：Collapsed 列式（指示器 56×32 + label）；Expanded 行式（全圆选中胶囊）
+   令牌来源：NavigationRailCollapsedTokens.kt、NavigationRailExpandedTokens.kt、NavigationRailBaselineItemTokens.kt */
+@layer m3e.components {
+  .m3e-nav-rail {
+    --m3e-rail-width: 96px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    width: var(--m3e-rail-width);
+    min-height: 240px;
+    padding: 44px 0 16px;
+    background: var(--m3e-color-surface);
+    color: var(--m3e-color-on-surface);
+    overflow: hidden;
+    transition: width var(--m3e-motion-default-spatial);
+    flex: none;
+  }
+
+  .m3e-nav-rail--narrow {
+    --m3e-rail-width: 80px;
+  }
+
+  .m3e-nav-rail[data-m3e-expanded] {
+    --m3e-rail-width: 280px;
+    align-items: stretch;
+    padding-inline: 16px;
+  }
+
+  .m3e-nav-rail__header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    margin-bottom: 8px;
+    padding-inline: 8px;
+  }
+
+  .m3e-nav-rail[data-m3e-expanded] .m3e-nav-rail__header {
+    justify-content: space-between;
+  }
+
+  .m3e-nav-rail__title {
+    display: none;
+    color: var(--m3e-color-on-surface);
+    font-family: var(--m3e-type-title-large-family);
+    font-size: var(--m3e-type-title-large-size);
+    line-height: var(--m3e-type-title-large-line-height);
+    font-weight: var(--m3e-type-title-large-weight);
+    letter-spacing: var(--m3e-type-title-large-tracking);
+    white-space: nowrap;
+  }
+
+  .m3e-nav-rail[data-m3e-expanded] .m3e-nav-rail__title {
+    display: block;
+  }
+
+  .m3e-nav-rail__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 64px;
+    padding: 10px 4px;
+    border: 0;
+    border-radius: var(--m3e-shape-lg);
+    background: transparent;
+    color: var(--m3e-color-on-surface-variant);
+    text-decoration: none;
+    cursor: pointer;
+    font-family: var(--m3e-type-label-medium-family);
+    font-size: var(--m3e-type-label-medium-size);
+    line-height: var(--m3e-type-label-medium-line-height);
+    font-weight: var(--m3e-type-label-medium-weight);
+    letter-spacing: var(--m3e-type-label-medium-tracking);
+    isolation: isolate;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--m3e-motion-fast-effects),
+      color var(--m3e-motion-fast-effects),
+      border-radius var(--m3e-motion-fast-spatial);
+  }
+
+  .m3e-nav-rail__item:focus-visible {
+    outline: var(--m3e-state-focus-ring-width) solid var(--m3e-color-secondary);
+    outline-offset: -3px;
+  }
+
+  .m3e-nav-rail__indicator {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 32px;
+    border-radius: var(--m3e-shape-full);
+    overflow: hidden;
+    transition: background-color var(--m3e-motion-fast-effects);
+  }
+
+  .m3e-nav-rail__indicator::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+    opacity: 0;
+    transition: opacity var(--m3e-motion-fast-effects);
+    pointer-events: none;
+  }
+
+  .m3e-nav-rail__item:hover .m3e-nav-rail__indicator::after {
+    opacity: var(--m3e-state-hover-opacity);
+  }
+
+  .m3e-nav-rail__indicator .m3e-icon {
+    font-size: 24px;
+    z-index: 1;
+  }
+
+  .m3e-nav-rail__label {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .m3e-nav-rail__item[aria-current='page'],
+  .m3e-nav-rail__item[aria-selected='true'],
+  .m3e-nav-rail__item--active {
+    color: var(--m3e-color-secondary);
+  }
+
+  .m3e-nav-rail__item[aria-current='page'] .m3e-nav-rail__indicator,
+  .m3e-nav-rail__item[aria-selected='true'] .m3e-nav-rail__indicator,
+  .m3e-nav-rail__item--active .m3e-nav-rail__indicator {
+    background: var(--m3e-color-secondary-container);
+    color: var(--m3e-color-on-secondary-container);
+  }
+
+  .m3e-nav-rail__item[aria-current='page'] .m3e-icon,
+  .m3e-nav-rail__item[aria-selected='true'] .m3e-icon,
+  .m3e-nav-rail__item--active .m3e-icon {
+    --m3e-icon-fill: 1;
+  }
+
+  .m3e-nav-rail__spacer {
+    flex: 1 1 auto;
+    min-height: 16px;
+  }
+
+  /* 展开态：行式胶囊 item（图标在左，label 在右） */
+  .m3e-nav-rail[data-m3e-expanded] .m3e-nav-rail__item {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    min-height: 56px;
+    padding: 8px 16px;
+    border-radius: var(--m3e-shape-full);
+    font-family: var(--m3e-type-label-large-family);
+    font-size: var(--m3e-type-label-large-size);
+    line-height: var(--m3e-type-label-large-line-height);
+    font-weight: var(--m3e-type-label-large-weight);
+    letter-spacing: var(--m3e-type-label-large-tracking);
+    color: var(--m3e-color-on-surface-variant);
+  }
+
+  .m3e-nav-rail[data-m3e-expanded] .m3e-nav-rail__indicator {
+    background: transparent;
+    color: inherit;
+    width: 32px;
+    height: 32px;
+    overflow: visible;
+  }
+
+  .m3e-nav-rail[data-m3e-expanded] .m3e-nav-rail__item[aria-current='page'],
+  .m3e-nav-rail[data-m3e-expanded] .m3e-nav-rail__item[aria-selected='true'],
+  .m3e-nav-rail[data-m3e-expanded] .m3e-nav-rail__item--active {
+    background: var(--m3e-color-secondary-container);
+    color: var(--m3e-color-on-secondary-container);
+  }
+
+  .m3e-nav-rail[data-m3e-expanded] .m3e-nav-rail__item[aria-current='page'] .m3e-nav-rail__indicator,
+  .m3e-nav-rail[data-m3e-expanded] .m3e-nav-rail__item[aria-selected='true'] .m3e-nav-rail__indicator,
+  .m3e-nav-rail[data-m3e-expanded] .m3e-nav-rail__item--active .m3e-nav-rail__indicator {
+    background: transparent;
+    color: inherit;
+  }
+
+  .m3e-nav-rail__item:disabled,
+  .m3e-nav-rail__item[aria-disabled='true'] {
+    opacity: 0.38;
+    pointer-events: none;
+  }
+
+  .m3e-nav-rail__fab {
+    margin-block-start: 12px;
+    align-self: center;
+  }
+
+  /* Modal Wide Navigation Rail（dialog） */
+  dialog.m3e-sheet--rail {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    margin: 0;
+    padding: 0;
+    width: min(360px, 88vw);
+    max-width: 88vw;
+    height: 100vh;
+    max-height: 100vh;
+    border: 0;
+    border-start-end-radius: var(--m3e-shape-lg);
+    border-end-end-radius: var(--m3e-shape-lg);
+    background: var(--m3e-color-surface-container);
+    color: var(--m3e-color-on-surface);
+    box-shadow: var(--m3e-elevation-shadow-2);
+    overflow: hidden;
+    transform: translateX(-100%);
+    transition: transform var(--m3e-motion-default-spatial);
+  }
+
+  dialog.m3e-sheet--rail[open] {
+    transform: translateX(0);
+  }
+
+  dialog.m3e-sheet--rail[data-m3e-closing] {
+    transform: translateX(-100%);
+  }
+
+  dialog.m3e-sheet--rail::backdrop {
+    background: color-mix(in srgb, var(--m3e-color-scrim) 32%, transparent);
+  }
+
+  dialog.m3e-sheet--rail .m3e-nav-rail {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    padding: 24px 16px;
+    background: transparent;
+    overflow-y: auto;
+  }
+}

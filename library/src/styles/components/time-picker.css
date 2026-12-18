@@ -1,0 +1,220 @@
+/* M3E Time Picker — 表盘 256 / 手柄 48 / 中心点 8 / 轨道 2 / 时间字段 96×80 / 周期选择 216×38
+   令牌来源：TimePickerTokens.kt */
+@layer m3e.components {
+  .m3e-time-picker {
+    --m3e-tp-dial: 256px;
+    --m3e-tp-field-w: 96px;
+    --m3e-tp-field-h: 80px;
+    --m3e-tp-field-radius: var(--m3e-shape-sm);
+    --m3e-tp-dial-bg: var(--m3e-color-surface-container-highest);
+
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 24px;
+    width: 360px;
+    max-width: 100%;
+    border-radius: var(--m3e-shape-xl);
+    background: var(--m3e-color-surface-container-high);
+    color: var(--m3e-color-on-surface);
+    box-shadow: var(--m3e-elevation-shadow-3);
+  }
+
+  .m3e-time-picker__headline {
+    align-self: stretch;
+    padding-inline-start: 4px;
+    color: var(--m3e-color-on-surface-variant);
+    font-family: var(--m3e-type-label-medium-family);
+    font-size: var(--m3e-type-label-medium-size);
+    line-height: var(--m3e-type-label-medium-line-height);
+    font-weight: var(--m3e-type-label-medium-weight);
+    letter-spacing: var(--m3e-type-label-medium-tracking);
+  }
+
+  .m3e-time-picker__display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .m3e-time-picker__field {
+    width: var(--m3e-tp-field-w);
+    height: var(--m3e-tp-field-h);
+    border: 0;
+    border-radius: var(--m3e-tp-field-radius);
+    background: var(--m3e-tp-dial-bg);
+    color: var(--m3e-color-on-surface);
+    font-family: var(--m3e-type-display-large-family);
+    font-size: var(--m3e-type-display-large-size);
+    line-height: var(--m3e-type-display-large-line-height);
+    font-weight: var(--m3e-type-display-large-weight);
+    letter-spacing: var(--m3e-type-display-large-tracking);
+    cursor: pointer;
+    transition:
+      background-color var(--m3e-motion-fast-effects),
+      color var(--m3e-motion-fast-effects),
+      border-radius var(--m3e-motion-fast-spatial);
+  }
+
+  .m3e-time-picker--24h .m3e-time-picker__field {
+    width: 114px;
+  }
+
+  .m3e-time-picker__field[aria-pressed='true'],
+  .m3e-time-picker__field--active {
+    background: var(--m3e-color-primary-container);
+    color: var(--m3e-color-on-primary-container);
+  }
+
+  .m3e-time-picker__field:focus-visible {
+    outline: var(--m3e-state-focus-ring-width) solid var(--m3e-color-secondary);
+    outline-offset: 2px;
+  }
+
+  .m3e-time-picker__separator {
+    color: var(--m3e-color-on-surface);
+    font-family: var(--m3e-type-display-large-family);
+    font-size: var(--m3e-type-display-large-size);
+    line-height: var(--m3e-type-display-large-line-height);
+    font-weight: var(--m3e-type-display-large-weight);
+    user-select: none;
+  }
+
+  .m3e-time-picker__period {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-inline-start: 8px;
+    width: 52px;
+    height: 80px;
+    border: 1px solid var(--m3e-color-outline);
+    border-radius: var(--m3e-shape-sm);
+    overflow: hidden;
+  }
+
+  .m3e-time-picker--24h .m3e-time-picker__period {
+    display: none;
+  }
+
+  .m3e-time-picker__period-btn {
+    flex: 1 1 50%;
+    border: 0;
+    background: transparent;
+    color: var(--m3e-color-on-surface-variant);
+    font-family: var(--m3e-type-title-medium-family);
+    font-size: var(--m3e-type-title-medium-size);
+    line-height: var(--m3e-type-title-medium-line-height);
+    font-weight: var(--m3e-type-title-medium-weight);
+    cursor: pointer;
+    transition:
+      background-color var(--m3e-motion-fast-effects),
+      color var(--m3e-motion-fast-effects);
+  }
+
+  .m3e-time-picker__period-btn[aria-pressed='true'] {
+    background: var(--m3e-color-tertiary-container);
+    color: var(--m3e-color-on-tertiary-container);
+  }
+
+  .m3e-time-picker__period-btn:focus-visible {
+    outline: var(--m3e-state-focus-ring-width) solid var(--m3e-color-secondary);
+    outline-offset: -3px;
+  }
+
+  /* ---- 表盘 ---- */
+  .m3e-time-picker__dial {
+    position: relative;
+    width: var(--m3e-tp-dial);
+    height: var(--m3e-tp-dial);
+    margin-block: 8px;
+    border-radius: var(--m3e-shape-full);
+    background: var(--m3e-tp-dial-bg);
+    touch-action: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+  }
+
+  .m3e-time-picker__number {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
+    border-radius: var(--m3e-shape-full);
+    color: var(--m3e-color-on-surface);
+    font-family: var(--m3e-type-body-large-family);
+    font-size: var(--m3e-type-body-large-size);
+    line-height: var(--m3e-type-body-large-line-height);
+    font-weight: var(--m3e-type-body-large-weight);
+    letter-spacing: var(--m3e-type-body-large-tracking);
+    pointer-events: none;
+    transition: color var(--m3e-motion-fast-effects);
+    z-index: 2;
+  }
+
+  .m3e-time-picker__number--selected {
+    color: var(--m3e-color-on-primary);
+  }
+
+  .m3e-time-picker__number--inner {
+    font-size: var(--m3e-type-body-medium-size);
+  }
+
+  .m3e-time-picker__track {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    height: 2px;
+    transform-origin: 0 50%;
+    background: var(--m3e-color-primary);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .m3e-time-picker__handle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 48px;
+    height: 48px;
+    margin: -24px 0 0 -24px;
+    border-radius: var(--m3e-shape-full);
+    background: var(--m3e-color-primary);
+    pointer-events: none;
+    z-index: 3;
+    transition: transform var(--m3e-motion-fast-spatial);
+  }
+
+  .m3e-time-picker__center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
+    border-radius: var(--m3e-shape-full);
+    background: var(--m3e-color-primary);
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  .m3e-time-picker__actions {
+    display: flex;
+    justify-content: flex-end;
+    align-self: stretch;
+    gap: 8px;
+    padding-top: 4px;
+  }
+
+  .m3e-time-picker--input .m3e-time-picker__dial {
+    display: none;
+  }
+
+  .m3e-time-picker--input {
+    width: 256px;
+  }
+}

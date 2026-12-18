@@ -1,0 +1,37 @@
+/* 由 library/scripts/generate-tokens.mjs 从 spec/token-lock.json 生成，禁止手改。来源：ShapeTokens.kt（8 档 shape scale + 方向变体） */
+@layer m3e.tokens {
+  :root {
+    --m3e-shape-none: 0px;
+    --m3e-shape-xs: 4px;
+    --m3e-shape-sm: 8px;
+    --m3e-shape-md: 12px;
+    --m3e-shape-lg: 16px;
+    --m3e-shape-lg-increased: 20px;
+    --m3e-shape-xl: 28px;
+    --m3e-shape-xl-increased: 32px;
+    --m3e-shape-xxl: 48px;
+    --m3e-shape-full: 9999px;
+    --m3e-shape-extra-small-top: 4px 4px 0px 0px;
+    --m3e-shape-large-top: 16px 16px 0px 0px;
+    --m3e-shape-extra-large-top: 28px 28px 0px 0px;
+    --m3e-shape-large-start: 16px 0px 0px 16px;
+    --m3e-shape-large-end: 0px 16px 16px 0px;
+  }
+
+  /* 8 档 shape scale 工具类 */
+  .m3e-corner-none { border-radius: var(--m3e-shape-none); }
+  .m3e-corner-xs { border-radius: var(--m3e-shape-xs); }
+  .m3e-corner-sm { border-radius: var(--m3e-shape-sm); }
+  .m3e-corner-md { border-radius: var(--m3e-shape-md); }
+  .m3e-corner-lg { border-radius: var(--m3e-shape-lg); }
+  .m3e-corner-lg-increased { border-radius: var(--m3e-shape-lg-increased); }
+  .m3e-corner-xl { border-radius: var(--m3e-shape-xl); }
+  .m3e-corner-xl-increased { border-radius: var(--m3e-shape-xl-increased); }
+  .m3e-corner-xxl { border-radius: var(--m3e-shape-xxl); }
+  .m3e-corner-full { border-radius: var(--m3e-shape-full); }
+  .m3e-corner-xs-top { border-radius: var(--m3e-shape-extra-small-top); }
+  .m3e-corner-lg-top { border-radius: var(--m3e-shape-large-top); }
+  .m3e-corner-xl-top { border-radius: var(--m3e-shape-extra-large-top); }
+  .m3e-corner-lg-start { border-start-start-radius: var(--m3e-shape-lg); border-end-start-radius: var(--m3e-shape-lg); }
+  .m3e-corner-lg-end { border-start-end-radius: var(--m3e-shape-lg); border-end-end-radius: var(--m3e-shape-lg); }
+}

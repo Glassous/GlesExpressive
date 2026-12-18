@@ -1,0 +1,13 @@
+/* 由 library/scripts/generate-tokens.mjs 从 spec/token-lock.json 生成，禁止手改。来源：StateTokens.kt + m3.material.io/styles/interaction-states/overview */
+@layer m3e.tokens {
+  :root {
+    --m3e-state-hover-opacity: 0.08;
+    --m3e-state-focus-opacity: 0.1;
+    --m3e-state-pressed-opacity: 0.1;
+    --m3e-state-dragged-opacity: 0.16;
+    --m3e-state-disabled-opacity: 0.38;
+    --m3e-state-disabled-container-opacity: 0.1;
+    --m3e-state-focus-ring-width: 3px;
+    --m3e-state-focus-ring-offset: 2px;
+  }
+}

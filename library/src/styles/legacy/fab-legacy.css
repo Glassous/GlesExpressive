@@ -1,0 +1,80 @@
+/* Legacy（淘汰）：M3 基线 FAB（56 / Small 40 / Large 96；primaryContainer + Level3）
+   M3E 替代：.m3e-fab（56 / 80 / 96，primary 容器，形状随交互形变） */
+@layer m3e.legacy {
+  .m3e-legacy-fab {
+    display: inline-grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border: 0;
+    border-radius: var(--m3e-shape-lg);
+    background: var(--m3e-color-primary-container);
+    color: var(--m3e-color-on-primary-container);
+    box-shadow: var(--m3e-elevation-shadow-3);
+    cursor: pointer;
+    transition:
+      box-shadow var(--m3e-motion-fast-effects),
+      border-radius var(--m3e-motion-fast-spatial);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .m3e-legacy-fab .m3e-icon {
+    font-size: 24px;
+  }
+
+  .m3e-legacy-fab--small {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--m3e-shape-md);
+  }
+
+  .m3e-legacy-fab--small .m3e-icon {
+    font-size: 24px;
+  }
+
+  .m3e-legacy-fab--large {
+    width: 96px;
+    height: 96px;
+    border-radius: var(--m3e-shape-xl);
+  }
+
+  .m3e-legacy-fab--large .m3e-icon {
+    font-size: 36px;
+  }
+
+  .m3e-legacy-fab--surface {
+    background: var(--m3e-color-surface-container-high);
+    color: var(--m3e-color-primary);
+  }
+
+  .m3e-legacy-fab--secondary {
+    background: var(--m3e-color-secondary-container);
+    color: var(--m3e-color-on-secondary-container);
+  }
+
+  .m3e-legacy-fab--tertiary {
+    background: var(--m3e-color-tertiary-container);
+    color: var(--m3e-color-on-tertiary-container);
+  }
+
+  .m3e-legacy-fab:hover {
+    box-shadow: var(--m3e-elevation-shadow-4);
+  }
+
+  .m3e-legacy-fab:active {
+    box-shadow: var(--m3e-elevation-shadow-3);
+    border-radius: var(--m3e-shape-md);
+  }
+
+  .m3e-legacy-fab:focus-visible {
+    outline: var(--m3e-state-focus-ring-width) solid var(--m3e-color-secondary);
+    outline-offset: 2px;
+  }
+
+  .m3e-legacy-fab:disabled {
+    background: color-mix(in srgb, var(--m3e-color-on-surface) 12%, transparent);
+    color: color-mix(in srgb, var(--m3e-color-on-surface) 38%, transparent);
+    box-shadow: none;
+    pointer-events: none;
+  }
+}

@@ -1,0 +1,74 @@
+/* M3E Snackbar — 48px 单行 / 68px 双行、4px 圆角、inverseSurface、Level3、动作 inversePrimary */
+@layer m3e.components {
+  .m3e-snackbar-host {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 16px;
+    z-index: 70;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding-inline: 16px;
+    pointer-events: none;
+  }
+
+  .m3e-snackbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: min(560px, 100%);
+    min-height: 48px;
+    padding: 4px 8px 4px 16px;
+    padding-inline: 16px 8px;
+    border-radius: var(--m3e-shape-xs);
+    background: var(--m3e-color-inverse-surface);
+    color: var(--m3e-color-inverse-on-surface);
+    box-shadow: var(--m3e-elevation-shadow-3);
+    font-family: var(--m3e-type-body-medium-family);
+    font-size: var(--m3e-type-body-medium-size);
+    line-height: var(--m3e-type-body-medium-line-height);
+    font-weight: var(--m3e-type-body-medium-weight);
+    letter-spacing: var(--m3e-type-body-medium-tracking);
+    pointer-events: auto;
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity var(--m3e-motion-fast-effects),
+      transform var(--m3e-motion-default-spatial);
+  }
+
+  .m3e-snackbar[data-m3e-visible] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .m3e-snackbar--two-line {
+    min-height: 68px;
+    align-items: center;
+  }
+
+  .m3e-snackbar__icon {
+    font-size: 24px;
+    flex: none;
+    color: var(--m3e-color-inverse-on-surface);
+  }
+
+  .m3e-snackbar__message {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-block: 12px;
+  }
+
+  .m3e-snackbar__action.m3e-btn {
+    --m3e-btn-content: var(--m3e-color-inverse-primary);
+    --m3e-btn-container: transparent;
+    flex: none;
+  }
+
+  .m3e-snackbar__close.m3e-icon-btn {
+    --m3e-ib-content: var(--m3e-color-inverse-on-surface);
+    --m3e-ib-size: 40px;
+    flex: none;
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "name": "Material 3 Expressive Web 基线",
+  "verifiedAt": "2026-12-18",
+  "compose": {
+    "artifact": "androidx.compose.material3:material3-android:1.5.0",
+    "version": "1.5.0",
+    "channel": "stable",
+    "releasedAt": "2026-11-18",
+    "sourcesUrl": "https://dl.google.com/dl/android/maven2/androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0-sources.jar",
+    "apiReference": "https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary"
+  },
+  "design": {
+    "site": "https://m3.material.io/",
+    "componentsIndex": "https://m3.material.io/components",
+    "componentDirectoryCount": 36,
+    "foundations": {
+      "color": "https://m3.material.io/styles/color/overview",
+      "typography": "https://m3.material.io/styles/typography/overview",
+      "shape": "https://m3.material.io/styles/shapes/overview",
+      "motion": "https://m3.material.io/styles/motion/overview/specs",
+      "elevation": "https://m3.material.io/styles/elevation/overview",
+      "states": "https://m3.material.io/styles/interaction-states/overview",
+      "accessibility": "https://m3.material.io/foundations/accessible-design/accessibility-basics",
+      "adaptive": "https://m3.material.io/foundations/layout/applying-layout/window-size-classes",
+      "icons": "https://m3.material.io/styles/icons/overview"
+    }
+  },
+  "web": {
+    "materialWebStatus": "维护模式，未实现 Material 3 Expressive",
+    "materialWebUrl": "https://m3.material.io/develop/web/",
+    "implementationBasis": [
+      "Compose Material 3 1.5.0 源码令牌（数值优先源）",
+      "m3.material.io 当前规范页面（设计意图、组件规格、无障碍）",
+      "官方 Web 弹簧换算表（m3.material.io/styles/motion/overview/specs）",
+      "官方 @material/material-color-utilities@0.4.0（medium/high 对比度配色生成）",
+      "官方 androidx.graphics:graphics-shapes-android:1.0.1（RoundedPolygon 形变算法移植）"
+    ],
+    "unitConventions": {
+      "structuralSize": "1dp = 1px",
+      "fontSize": "sp / 16 = rem",
+      "letterSpacing": "tracking(sp) / size(sp) = em",
+      "shapeRadius": "dp = px",
+      "touchTargetMin": "48px"
+    },
+    "stateLayerValues": {
+      "hover": 0.08,
+      "focus": 0.1,
+      "pressed": 0.1,
+      "dragged": 0.16,
+      "disabled": 0.38
+    },
+    "targetBrowser": "最新 Chromium（Chrome / Edge）"
+  },
+  "deprecatedInM3E": [
+    { "retired": "Segmented buttons", "replacement": "connected ButtonGroup", "specUrl": "https://m3.material.io/components/segmented-buttons/overview" },
+    { "retired": "NavigationBar", "replacement": "ShortNavigationBar", "specUrl": "https://m3.material.io/components/navigation-bar/overview" },
+    { "retired": "NavigationRail", "replacement": "WideNavigationRail", "specUrl": "https://m3.material.io/components/navigation-rail/overview" },
+    { "retired": "NavigationDrawer (Modal / Permanent / Dismissible)", "replacement": "WideNavigationRail / ModalWideNavigationRail", "specUrl": "https://m3.material.io/components/navigation-drawer/overview" },
+    { "retired": "MediumTopAppBar / LargeTopAppBar", "replacement": "MediumFlexibleTopAppBar / LargeFlexibleTopAppBar", "specUrl": "https://m3.material.io/components/app-bars/overview" },
+    { "retired": "BottomAppBar", "replacement": "docked HorizontalFloatingToolbar", "specUrl": "https://m3.material.io/components/toolbars/overview" },
+    { "retired": "SmallFloatingActionButton (40dp)", "replacement": "56dp FloatingActionButton", "specUrl": "https://m3.material.io/components/floating-action-button/overview" },
+    { "retired": "ExtendedFloatingActionButton (基线)", "replacement": "Small Extended FAB (56dp)", "specUrl": "https://m3.material.io/components/extended-fab/overview" },
+    { "retired": "surface 色 FAB", "replacement": "任意 container 色 FAB", "specUrl": "https://m3.material.io/components/floating-action-button/overview" },
+    { "retired": "小按钮 24dp 内容内边距", "replacement": "16dp（匹配新尺寸比例）", "specUrl": "https://m3.material.io/components/buttons/overview" },
+    { "retired": "TabRow / ScrollableTabRow（基线）", "replacement": "PrimaryTabRow / SecondaryTabRow", "specUrl": "https://m3.material.io/components/tabs/overview" }
+  ]
+}

@@ -1,0 +1,188 @@
+/* M3E Tabs — Primary（底部 3px primary 活动指示条 + active primary）与 Secondary（无指示条，仅颜色区分）
+   容器高 48（纯文字）/ 64（图标 + 文字）；label titleSmall；可滚动变体
+   令牌来源：PrimaryNavigationTabTokens.kt、SecondaryNavigationTabTokens.kt */
+@layer m3e.components {
+  .m3e-tabs {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    min-height: 48px;
+    background: var(--m3e-color-surface);
+    color: var(--m3e-color-on-surface);
+    flex: none;
+  }
+
+  .m3e-tabs--secondary {
+    border-block-end: 1px solid var(--m3e-color-surface-variant);
+  }
+
+  .m3e-tabs--scrollable {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    scroll-behavior: smooth;
+  }
+
+  .m3e-tabs--scrollable::-webkit-scrollbar {
+    display: none;
+  }
+
+  .m3e-tabs__tab {
+    position: relative;
+    display: inline-flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 90px;
+    min-height: 48px;
+    padding-inline: 16px;
+    border: 0;
+    background: transparent;
+    color: var(--m3e-color-on-surface-variant);
+    cursor: pointer;
+    font-family: var(--m3e-type-title-small-family);
+    font-size: var(--m3e-type-title-small-size);
+    line-height: var(--m3e-type-title-small-line-height);
+    font-weight: var(--m3e-type-title-small-weight);
+    letter-spacing: var(--m3e-type-title-small-tracking);
+    -webkit-tap-highlight-color: transparent;
+    isolation: isolate;
+    scroll-snap-align: start;
+    transition: color var(--m3e-motion-fast-effects);
+  }
+
+  .m3e-tabs--scrollable .m3e-tabs__tab {
+    flex: 0 0 auto;
+  }
+
+  .m3e-tabs--with-icon .m3e-tabs__tab {
+    min-height: 64px;
+    flex-direction: column;
+    gap: 4px;
+    font-family: var(--m3e-type-label-medium-family);
+    font-size: var(--m3e-type-label-medium-size);
+    line-height: var(--m3e-type-label-medium-line-height);
+    font-weight: var(--m3e-type-label-medium-weight);
+    letter-spacing: var(--m3e-type-label-medium-tracking);
+  }
+
+  .m3e-tabs__tab .m3e-icon {
+    font-size: 24px;
+    flex: none;
+  }
+
+  .m3e-tabs__tab::before {
+    content: '';
+    position: absolute;
+    inset: 4px 4px;
+    border-radius: var(--m3e-shape-md);
+    background: currentColor;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--m3e-motion-fast-effects);
+  }
+
+  .m3e-tabs__tab:hover::before {
+    opacity: var(--m3e-state-hover-opacity);
+  }
+
+  .m3e-tabs__tab:focus-visible::before {
+    opacity: var(--m3e-state-focus-opacity);
+  }
+
+  .m3e-tabs__tab:active::before {
+    opacity: var(--m3e-state-pressed-opacity);
+  }
+
+  .m3e-tabs__tab:focus-visible {
+    outline: var(--m3e-state-focus-ring-width) solid var(--m3e-color-secondary);
+    outline-offset: -4px;
+    border-radius: var(--m3e-shape-md);
+  }
+
+  .m3e-tabs__tab > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .m3e-tabs__label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .m3e-tabs__tab[aria-selected='true'] {
+    color: var(--m3e-color-primary);
+  }
+
+  .m3e-tabs__tab[aria-selected='true'] .m3e-icon {
+    --m3e-icon-fill: 1;
+  }
+
+  .m3e-tabs__tab:disabled,
+  .m3e-tabs__tab[aria-disabled='true'] {
+    opacity: 0.38;
+    cursor: default;
+    pointer-events: none;
+  }
+
+  /* Primary 活动指示条由 JS 驱动，平滑移动 |
+     无 JS 时回退为静态指示条 */
+  .m3e-tabs__indicator {
+    position: absolute;
+    inset-block-end: 0;
+    left: 0;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: var(--m3e-color-primary);
+    transform-origin: left center;
+    transition:
+      transform var(--m3e-motion-default-spatial),
+      width var(--m3e-motion-default-spatial);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .m3e-tabs--secondary .m3e-tabs__tab[aria-selected='true'] {
+    color: var(--m3e-color-on-surface);
+  }
+
+  .m3e-tabs__panel {
+    padding-block: 16px;
+    outline: none;
+  }
+
+  .m3e-tabs__panel[hidden] {
+    display: none;
+  }
+
+  .m3e-tabs__panel:focus-visible {
+    outline: var(--m3e-state-focus-ring-width) solid var(--m3e-color-secondary);
+    outline-offset: 2px;
+    border-radius: var(--m3e-shape-xs);
+  }
+
+  .m3e-tabs__panels {
+    width: 100%;
+  }
+
+  /* 带徽标的 tab */
+  .m3e-tabs__badge {
+    position: absolute;
+    top: 8px;
+    margin-inline-start: 20px;
+  }
+
+  /* 可滚动时的边缘渐隐（可选） */
+  .m3e-tabs--fade-start {
+    mask-image: linear-gradient(to right, transparent 0, black 24px);
+  }
+
+  .m3e-tabs--fade-end {
+    mask-image: linear-gradient(to left, transparent 0, black 24px);
+  }
+}

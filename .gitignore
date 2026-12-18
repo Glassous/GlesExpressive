@@ -1,0 +1,13 @@
+# 依赖
+node_modules/
+
+# 构建产物
+dist/
+*.tsbuildinfo
+
+# 本地运行/工具产物
+.vite/
+.screenshots/
+*.log
+.DS_Store
+Thumbs.db

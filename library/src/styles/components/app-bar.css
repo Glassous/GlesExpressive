@@ -1,0 +1,267 @@
+/* M3E App Bars — Small 64 / MediumFlexible 112↔136 / LargeFlexible 120↔152 / TwoRows / FlexibleBottomAppBar
+   容器直角（CornerNone）；静止透明，滚动后 surfaceContainer + Level2
+   令牌来源：AppBarTokens.kt、AppBarSmallTokens.kt、AppBarMediumFlexibleTokens.kt、AppBarLargeFlexibleTokens.kt */
+@layer m3e.components {
+  .m3e-app-bar {
+    --m3e-app-bar-bg: transparent;
+    --m3e-app-bar-height: 64px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    background: var(--m3e-app-bar-bg);
+    color: var(--m3e-color-on-surface);
+    box-shadow: var(--m3e-elevation-shadow-0);
+    transition:
+      background-color var(--m3e-motion-fast-effects),
+      box-shadow var(--m3e-motion-fast-spatial),
+      height var(--m3e-motion-default-spatial);
+    z-index: 3;
+  }
+
+  .m3e-app-bar[data-m3e-scrolled],
+  .m3e-app-bar--scrolled {
+    --m3e-app-bar-bg: var(--m3e-color-surface-container);
+    box-shadow: var(--m3e-elevation-shadow-2);
+  }
+
+  .m3e-app-bar__row {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    min-height: var(--m3e-app-bar-height);
+    padding-inline: 4px;
+  }
+
+  .m3e-app-bar__title {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-inline-start: 12px;
+    color: var(--m3e-color-on-surface);
+    font-family: var(--m3e-type-title-large-family);
+    font-size: var(--m3e-type-title-large-size);
+    line-height: var(--m3e-type-title-large-line-height);
+    font-weight: var(--m3e-type-title-large-weight);
+    letter-spacing: var(--m3e-type-title-large-tracking);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .m3e-app-bar__subtitle {
+    padding-inline-start: 16px;
+    color: var(--m3e-color-on-surface-variant);
+    font-family: var(--m3e-type-label-medium-family);
+    font-size: var(--m3e-type-label-medium-size);
+    line-height: var(--m3e-type-label-medium-line-height);
+    font-weight: var(--m3e-type-label-medium-weight);
+    letter-spacing: var(--m3e-type-label-medium-tracking);
+  }
+
+  .m3e-app-bar__actions {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex: none;
+    margin-inline-start: auto;
+    padding-inline-end: 4px;
+  }
+
+  .m3e-app-bar__leading.m3e-icon-btn {
+    --m3e-ib-content: var(--m3e-color-on-surface);
+  }
+
+  .m3e-app-bar__actions .m3e-icon-btn {
+    --m3e-ib-content: var(--m3e-color-on-surface-variant);
+  }
+
+  /* 居中标题（Small center-aligned） */
+  .m3e-app-bar--center .m3e-app-bar__row {
+    position: relative;
+    justify-content: space-between;
+  }
+
+  .m3e-app-bar--center .m3e-app-bar__title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 60%;
+    text-align: center;
+    padding-inline-start: 0;
+  }
+
+  /* 双行标题 */
+  .m3e-app-bar--two-rows {
+    --m3e-app-bar-height: 64px;
+  }
+
+  .m3e-app-bar--two-rows .m3e-app-bar__titles {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 4px 16px 12px;
+  }
+
+  .m3e-app-bar--two-rows .m3e-app-bar__title {
+    padding-inline-start: 0;
+    font-family: var(--m3e-type-headline-small-family);
+    font-size: var(--m3e-type-headline-small-size);
+    line-height: var(--m3e-type-headline-small-line-height);
+    font-weight: var(--m3e-type-headline-small-weight);
+    letter-spacing: var(--m3e-type-headline-small-tracking);
+  }
+
+  .m3e-app-bar--two-rows .m3e-app-bar__subtitle {
+    padding-inline-start: 0;
+    font-family: var(--m3e-type-body-large-family);
+    font-size: var(--m3e-type-body-large-size);
+    line-height: var(--m3e-type-body-large-line-height);
+    letter-spacing: var(--m3e-type-body-large-tracking);
+  }
+
+  /* ---- Medium flexible：136 ↔ 112 ---- */
+  .m3e-app-bar--medium-flexible {
+    --m3e-app-bar-height: 64px;
+    min-height: 136px;
+  }
+
+  .m3e-app-bar--medium-flexible .m3e-app-bar__titles {
+    padding: 16px 16px 20px;
+    transition: padding var(--m3e-motion-default-spatial);
+  }
+
+  .m3e-app-bar--medium-flexible .m3e-app-bar__title {
+    padding-inline-start: 0;
+    font-family: var(--m3e-type-headline-medium-family);
+    font-size: var(--m3e-type-headline-medium-size);
+    line-height: var(--m3e-type-headline-medium-line-height);
+    font-weight: var(--m3e-type-headline-medium-weight);
+    letter-spacing: var(--m3e-type-headline-medium-tracking);
+  }
+
+  .m3e-app-bar--medium-flexible .m3e-app-bar__subtitle {
+    padding-inline-start: 0;
+    font-family: var(--m3e-type-label-large-family);
+    font-size: var(--m3e-type-label-large-size);
+    line-height: var(--m3e-type-label-large-line-height);
+    font-weight: var(--m3e-type-label-large-weight);
+    letter-spacing: var(--m3e-type-label-large-tracking);
+  }
+
+  .m3e-app-bar--medium-flexible[data-m3e-collapsed] {
+    min-height: 112px;
+  }
+
+  .m3e-app-bar--medium-flexible[data-m3e-collapsed] .m3e-app-bar__titles {
+    padding-block: 4px 12px;
+  }
+
+  .m3e-app-bar--medium-flexible[data-m3e-collapsed] .m3e-app-bar__title {
+    font-family: var(--m3e-type-title-large-family);
+    font-size: var(--m3e-type-title-large-size);
+    line-height: var(--m3e-type-title-large-line-height);
+    font-weight: var(--m3e-type-title-large-weight);
+    letter-spacing: var(--m3e-type-title-large-tracking);
+  }
+
+  .m3e-app-bar--medium-flexible[data-m3e-collapsed] .m3e-app-bar__subtitle {
+    display: none;
+  }
+
+  /* ---- Large flexible：152 ↔ 120 ---- */
+  .m3e-app-bar--large-flexible {
+    --m3e-app-bar-height: 64px;
+    min-height: 152px;
+  }
+
+  .m3e-app-bar--large-flexible .m3e-app-bar__titles {
+    padding: 24px 16px 28px;
+    transition: padding var(--m3e-motion-default-spatial);
+  }
+
+  .m3e-app-bar--large-flexible .m3e-app-bar__title {
+    padding-inline-start: 0;
+    font-family: var(--m3e-type-display-small-family);
+    font-size: var(--m3e-type-display-small-size);
+    line-height: var(--m3e-type-display-small-line-height);
+    font-weight: var(--m3e-type-display-small-weight);
+    letter-spacing: var(--m3e-type-display-small-tracking);
+  }
+
+  .m3e-app-bar--large-flexible .m3e-app-bar__subtitle {
+    padding-inline-start: 0;
+    font-family: var(--m3e-type-title-medium-family);
+    font-size: var(--m3e-type-title-medium-size);
+    line-height: var(--m3e-type-title-medium-line-height);
+    font-weight: var(--m3e-type-title-medium-weight);
+    letter-spacing: var(--m3e-type-title-medium-tracking);
+  }
+
+  .m3e-app-bar--large-flexible[data-m3e-collapsed] {
+    min-height: 120px;
+  }
+
+  .m3e-app-bar--large-flexible[data-m3e-collapsed] .m3e-app-bar__titles {
+    padding-block: 8px 16px;
+  }
+
+  .m3e-app-bar--large-flexible[data-m3e-collapsed] .m3e-app-bar__title {
+    font-family: var(--m3e-type-headline-medium-family);
+    font-size: var(--m3e-type-headline-medium-size);
+    line-height: var(--m3e-type-headline-medium-line-height);
+    font-weight: var(--m3e-type-headline-medium-weight);
+    letter-spacing: var(--m3e-type-headline-medium-tracking);
+  }
+
+  .m3e-app-bar--large-flexible[data-m3e-collapsed] .m3e-app-bar__subtitle {
+    display: none;
+  }
+
+  .m3e-app-bar__titles {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  /* 含搜索的 app bar（AppBarWithSearch 的组合结构） */
+  .m3e-app-bar--search {
+    --m3e-app-bar-height: 64px;
+    background: var(--m3e-color-surface-container);
+  }
+
+  .m3e-app-bar--search .m3e-search-bar {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .m3e-app-bar--search .m3e-search-bar__bar {
+    box-shadow: var(--m3e-elevation-shadow-0);
+    background: var(--m3e-color-surface-container-high);
+  }
+
+  /* 含滚动区的演示容器（可滚动区域内展示 app bar） */
+  .m3e-scroll-area {
+    position: relative;
+    overflow-y: auto;
+    max-height: 320px;
+    border-radius: var(--m3e-shape-md);
+    background: var(--m3e-color-surface);
+    color: var(--m3e-color-on-surface);
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+
+  .m3e-scroll-area .m3e-app-bar {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+  }
+
+  .m3e-scroll-area__body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: var(--m3e-color-on-surface-variant);
+  }
+}

@@ -1,0 +1,91 @@
+/* M3E Utilities — 布局、颜色、高度、窗口尺寸类工具 */
+@layer m3e.utilities {
+  /* ---- 布局 ---- */
+  .m3e-row { display: flex; flex-direction: row; align-items: center; }
+  .m3e-col { display: flex; flex-direction: column; }
+  .m3e-wrap { flex-wrap: wrap; }
+  .m3e-center { align-items: center; justify-content: center; }
+  .m3e-between { justify-content: space-between; }
+  .m3e-grow { flex: 1 1 auto; min-width: 0; }
+  .m3e-gap-1 { gap: 4px; }
+  .m3e-gap-2 { gap: 8px; }
+  .m3e-gap-3 { gap: 12px; }
+  .m3e-gap-4 { gap: 16px; }
+  .m3e-gap-5 { gap: 24px; }
+  .m3e-gap-6 { gap: 32px; }
+  .m3e-p-1 { padding: 4px; }
+  .m3e-p-2 { padding: 8px; }
+  .m3e-p-3 { padding: 12px; }
+  .m3e-p-4 { padding: 16px; }
+  .m3e-p-5 { padding: 24px; }
+  .m3e-m-0 { margin: 0; }
+  .m3e-w-full { width: 100%; }
+  .m3e-text-center { text-align: center; }
+  .m3e-nowrap { white-space: nowrap; }
+  .m3e-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* ---- 颜色 ---- */
+  .m3e-text-primary { color: var(--m3e-color-primary); }
+  .m3e-text-on-primary { color: var(--m3e-color-on-primary); }
+  .m3e-text-on-primary-container { color: var(--m3e-color-on-primary-container); }
+  .m3e-text-secondary { color: var(--m3e-color-secondary); }
+  .m3e-text-tertiary { color: var(--m3e-color-tertiary); }
+  .m3e-text-error { color: var(--m3e-color-error); }
+  .m3e-text-on-surface { color: var(--m3e-color-on-surface); }
+  .m3e-text-on-surface-variant { color: var(--m3e-color-on-surface-variant); }
+  .m3e-text-outline { color: var(--m3e-color-outline); }
+  .m3e-bg-surface { background-color: var(--m3e-color-surface); color: var(--m3e-color-on-surface); }
+  .m3e-bg-surface-container { background-color: var(--m3e-color-surface-container); color: var(--m3e-color-on-surface); }
+  .m3e-bg-surface-container-low { background-color: var(--m3e-color-surface-container-low); color: var(--m3e-color-on-surface); }
+  .m3e-bg-surface-container-high { background-color: var(--m3e-color-surface-container-high); color: var(--m3e-color-on-surface); }
+  .m3e-bg-surface-container-highest { background-color: var(--m3e-color-surface-container-highest); color: var(--m3e-color-on-surface); }
+  .m3e-bg-primary { background-color: var(--m3e-color-primary); color: var(--m3e-color-on-primary); }
+  .m3e-bg-primary-container { background-color: var(--m3e-color-primary-container); color: var(--m3e-color-on-primary-container); }
+  .m3e-bg-secondary-container { background-color: var(--m3e-color-secondary-container); color: var(--m3e-color-on-secondary-container); }
+  .m3e-bg-tertiary-container { background-color: var(--m3e-color-tertiary-container); color: var(--m3e-color-on-tertiary-container); }
+  .m3e-bg-error-container { background-color: var(--m3e-color-error-container); color: var(--m3e-color-on-error-container); }
+  .m3e-bg-inverse-surface { background-color: var(--m3e-color-inverse-surface); color: var(--m3e-color-inverse-on-surface); }
+
+  /* ---- 高度 ---- */
+  .m3e-elevation-1 { box-shadow: var(--m3e-elevation-shadow-1); }
+  .m3e-elevation-2 { box-shadow: var(--m3e-elevation-shadow-2); }
+  .m3e-elevation-3 { box-shadow: var(--m3e-elevation-shadow-3); }
+  .m3e-elevation-4 { box-shadow: var(--m3e-elevation-shadow-4); }
+  .m3e-elevation-5 { box-shadow: var(--m3e-elevation-shadow-5); }
+
+  /* ---- 窗口尺寸类：Compact < 600，Medium 600–839，Expanded 840–1199，Large 1200–1599，Extra-large ≥ 1600 ---- */
+  .m3e-show-medium,
+  .m3e-show-expanded,
+  .m3e-show-large,
+  .m3e-show-xlarge { display: none !important; }
+
+  @media (min-width: 600px) {
+    .m3e-hide-medium { display: none !important; }
+    .m3e-show-medium { display: revert !important; }
+  }
+
+  @media (min-width: 840px) {
+    .m3e-hide-expanded { display: none !important; }
+    .m3e-show-expanded { display: revert !important; }
+  }
+
+  @media (min-width: 1200px) {
+    .m3e-hide-large { display: none !important; }
+    .m3e-show-large { display: revert !important; }
+  }
+
+  @media (min-width: 1600px) {
+    .m3e-show-xlarge { display: revert !important; }
+  }
+
+  @media (max-width: 599.98px) {
+    .m3e-show-expanded-only,
+    .m3e-hide-compact { display: none !important; }
+  }
+
+  .m3e-divider-h {
+    height: 1px;
+    background: var(--m3e-color-outline-variant);
+    border: 0;
+  }
+}

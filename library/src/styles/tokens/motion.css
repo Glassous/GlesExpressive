@@ -1,0 +1,177 @@
+/* 由 library/scripts/generate-tokens.mjs 从 spec/token-lock.json 生成，禁止手改。来源：ExpressiveMotionTokens.kt / StandardMotionTokens.kt / MotionTokens.kt / 官方 Web 弹簧换算表 */
+@layer m3e.tokens {
+  :root {
+    /* ---- 官方 Web 弹簧换算表（spring → curve + duration） ---- */
+    --m3e-motion-expressive-fast-spatial-curve: cubic-bezier(0.42, 1.67, 0.21, 0.9);
+    --m3e-motion-expressive-fast-spatial-duration: 350ms;
+    --m3e-motion-expressive-default-spatial-curve: cubic-bezier(0.38, 1.21, 0.22, 1);
+    --m3e-motion-expressive-default-spatial-duration: 500ms;
+    --m3e-motion-expressive-slow-spatial-curve: cubic-bezier(0.39, 1.29, 0.35, 0.98);
+    --m3e-motion-expressive-slow-spatial-duration: 650ms;
+    --m3e-motion-expressive-fast-effects-curve: cubic-bezier(0.31, 0.94, 0.34, 1);
+    --m3e-motion-expressive-fast-effects-duration: 150ms;
+    --m3e-motion-expressive-default-effects-curve: cubic-bezier(0.34, 0.8, 0.34, 1);
+    --m3e-motion-expressive-default-effects-duration: 200ms;
+    --m3e-motion-expressive-slow-effects-curve: cubic-bezier(0.34, 0.88, 0.34, 1);
+    --m3e-motion-expressive-slow-effects-duration: 300ms;
+    --m3e-motion-standard-fast-spatial-curve: cubic-bezier(0.27, 1.06, 0.18, 1);
+    --m3e-motion-standard-fast-spatial-duration: 350ms;
+    --m3e-motion-standard-default-spatial-curve: cubic-bezier(0.27, 1.06, 0.18, 1);
+    --m3e-motion-standard-default-spatial-duration: 500ms;
+    --m3e-motion-standard-slow-spatial-curve: cubic-bezier(0.27, 1.06, 0.18, 1);
+    --m3e-motion-standard-slow-spatial-duration: 750ms;
+    --m3e-motion-standard-fast-effects-curve: cubic-bezier(0.31, 0.94, 0.34, 1);
+    --m3e-motion-standard-fast-effects-duration: 150ms;
+    --m3e-motion-standard-default-effects-curve: cubic-bezier(0.34, 0.8, 0.34, 1);
+    --m3e-motion-standard-default-effects-duration: 200ms;
+    --m3e-motion-standard-slow-effects-curve: cubic-bezier(0.34, 0.88, 0.34, 1);
+    --m3e-motion-standard-slow-effects-duration: 300ms;
+
+    /* ---- 弹簧参数（JS 手势 / 可中断动画使用） ---- */
+    --m3e-spring-expressive-fast-spatial-damping: 0.6;
+    --m3e-spring-expressive-fast-spatial-stiffness: 800;
+    --m3e-spring-expressive-fast-effects-damping: 1;
+    --m3e-spring-expressive-fast-effects-stiffness: 3800;
+    --m3e-spring-expressive-default-spatial-damping: 0.8;
+    --m3e-spring-expressive-default-spatial-stiffness: 380;
+    --m3e-spring-expressive-default-effects-damping: 1;
+    --m3e-spring-expressive-default-effects-stiffness: 1600;
+    --m3e-spring-expressive-slow-spatial-damping: 0.8;
+    --m3e-spring-expressive-slow-spatial-stiffness: 200;
+    --m3e-spring-expressive-slow-effects-damping: 1;
+    --m3e-spring-expressive-slow-effects-stiffness: 800;
+    --m3e-spring-standard-fast-spatial-damping: 0.9;
+    --m3e-spring-standard-fast-spatial-stiffness: 1400;
+    --m3e-spring-standard-fast-effects-damping: 1;
+    --m3e-spring-standard-fast-effects-stiffness: 3800;
+    --m3e-spring-standard-default-spatial-damping: 0.9;
+    --m3e-spring-standard-default-spatial-stiffness: 700;
+    --m3e-spring-standard-default-effects-damping: 1;
+    --m3e-spring-standard-default-effects-stiffness: 1600;
+    --m3e-spring-standard-slow-spatial-damping: 0.9;
+    --m3e-spring-standard-slow-spatial-stiffness: 300;
+    --m3e-spring-standard-slow-effects-damping: 1;
+    --m3e-spring-standard-slow-effects-stiffness: 800;
+
+    /* ---- 旧 easing / duration 回退令牌 ---- */
+    --m3e-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+    --m3e-ease-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+    --m3e-ease-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+    --m3e-ease-legacy: cubic-bezier(0.4, 0, 0.2, 1);
+    --m3e-ease-legacy-accelerate: cubic-bezier(0.4, 0, 1, 1);
+    --m3e-ease-legacy-decelerate: cubic-bezier(0, 0, 0.2, 1);
+    --m3e-ease-linear: cubic-bezier(0, 0, 1, 1);
+    --m3e-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --m3e-ease-standard-accelerate: cubic-bezier(0.3, 0, 1, 1);
+    --m3e-ease-standard-decelerate: cubic-bezier(0, 0, 0, 1);
+    --m3e-duration-extra-long-1: 700ms;
+    --m3e-duration-extra-long-2: 800ms;
+    --m3e-duration-extra-long-3: 900ms;
+    --m3e-duration-extra-long-4: 1000ms;
+    --m3e-duration-long-1: 450ms;
+    --m3e-duration-long-2: 500ms;
+    --m3e-duration-long-3: 550ms;
+    --m3e-duration-long-4: 600ms;
+    --m3e-duration-medium-1: 250ms;
+    --m3e-duration-medium-2: 300ms;
+    --m3e-duration-medium-3: 350ms;
+    --m3e-duration-medium-4: 400ms;
+    --m3e-duration-short-1: 50ms;
+    --m3e-duration-short-2: 100ms;
+    --m3e-duration-short-3: 150ms;
+    --m3e-duration-short-4: 200ms;
+
+    /* ---- 当前动效方案别名（默认 expressive） ---- */
+    --m3e-motion-fast-spatial-curve: var(--m3e-motion-expressive-fast-spatial-curve);
+    --m3e-motion-fast-spatial-duration: var(--m3e-motion-expressive-fast-spatial-duration);
+    --m3e-motion-fast-spatial: var(--m3e-motion-fast-spatial-duration) var(--m3e-motion-fast-spatial-curve);
+    --m3e-motion-fast-effects-curve: var(--m3e-motion-expressive-fast-effects-curve);
+    --m3e-motion-fast-effects-duration: var(--m3e-motion-expressive-fast-effects-duration);
+    --m3e-motion-fast-effects: var(--m3e-motion-fast-effects-duration) var(--m3e-motion-fast-effects-curve);
+    --m3e-motion-default-spatial-curve: var(--m3e-motion-expressive-default-spatial-curve);
+    --m3e-motion-default-spatial-duration: var(--m3e-motion-expressive-default-spatial-duration);
+    --m3e-motion-default-spatial: var(--m3e-motion-default-spatial-duration) var(--m3e-motion-default-spatial-curve);
+    --m3e-motion-default-effects-curve: var(--m3e-motion-expressive-default-effects-curve);
+    --m3e-motion-default-effects-duration: var(--m3e-motion-expressive-default-effects-duration);
+    --m3e-motion-default-effects: var(--m3e-motion-default-effects-duration) var(--m3e-motion-default-effects-curve);
+    --m3e-motion-slow-spatial-curve: var(--m3e-motion-expressive-slow-spatial-curve);
+    --m3e-motion-slow-spatial-duration: var(--m3e-motion-expressive-slow-spatial-duration);
+    --m3e-motion-slow-spatial: var(--m3e-motion-slow-spatial-duration) var(--m3e-motion-slow-spatial-curve);
+    --m3e-motion-slow-effects-curve: var(--m3e-motion-expressive-slow-effects-curve);
+    --m3e-motion-slow-effects-duration: var(--m3e-motion-expressive-slow-effects-duration);
+    --m3e-motion-slow-effects: var(--m3e-motion-slow-effects-duration) var(--m3e-motion-slow-effects-curve);
+  }
+
+  [data-m3e-motion="standard"] {
+    --m3e-motion-fast-spatial-curve: var(--m3e-motion-standard-fast-spatial-curve);
+    --m3e-motion-fast-spatial-duration: var(--m3e-motion-standard-fast-spatial-duration);
+    --m3e-motion-fast-spatial: var(--m3e-motion-fast-spatial-duration) var(--m3e-motion-fast-spatial-curve);
+    --m3e-motion-fast-effects-curve: var(--m3e-motion-standard-fast-effects-curve);
+    --m3e-motion-fast-effects-duration: var(--m3e-motion-standard-fast-effects-duration);
+    --m3e-motion-fast-effects: var(--m3e-motion-fast-effects-duration) var(--m3e-motion-fast-effects-curve);
+    --m3e-motion-default-spatial-curve: var(--m3e-motion-standard-default-spatial-curve);
+    --m3e-motion-default-spatial-duration: var(--m3e-motion-standard-default-spatial-duration);
+    --m3e-motion-default-spatial: var(--m3e-motion-default-spatial-duration) var(--m3e-motion-default-spatial-curve);
+    --m3e-motion-default-effects-curve: var(--m3e-motion-standard-default-effects-curve);
+    --m3e-motion-default-effects-duration: var(--m3e-motion-standard-default-effects-duration);
+    --m3e-motion-default-effects: var(--m3e-motion-default-effects-duration) var(--m3e-motion-default-effects-curve);
+    --m3e-motion-slow-spatial-curve: var(--m3e-motion-standard-slow-spatial-curve);
+    --m3e-motion-slow-spatial-duration: var(--m3e-motion-standard-slow-spatial-duration);
+    --m3e-motion-slow-spatial: var(--m3e-motion-slow-spatial-duration) var(--m3e-motion-slow-spatial-curve);
+    --m3e-motion-slow-effects-curve: var(--m3e-motion-standard-slow-effects-curve);
+    --m3e-motion-slow-effects-duration: var(--m3e-motion-standard-slow-effects-duration);
+    --m3e-motion-slow-effects: var(--m3e-motion-slow-effects-duration) var(--m3e-motion-slow-effects-curve);
+  }
+  [data-m3e-motion="expressive"] {
+    --m3e-motion-fast-spatial-curve: var(--m3e-motion-expressive-fast-spatial-curve);
+    --m3e-motion-fast-spatial-duration: var(--m3e-motion-expressive-fast-spatial-duration);
+    --m3e-motion-fast-spatial: var(--m3e-motion-fast-spatial-duration) var(--m3e-motion-fast-spatial-curve);
+    --m3e-motion-fast-effects-curve: var(--m3e-motion-expressive-fast-effects-curve);
+    --m3e-motion-fast-effects-duration: var(--m3e-motion-expressive-fast-effects-duration);
+    --m3e-motion-fast-effects: var(--m3e-motion-fast-effects-duration) var(--m3e-motion-fast-effects-curve);
+    --m3e-motion-default-spatial-curve: var(--m3e-motion-expressive-default-spatial-curve);
+    --m3e-motion-default-spatial-duration: var(--m3e-motion-expressive-default-spatial-duration);
+    --m3e-motion-default-spatial: var(--m3e-motion-default-spatial-duration) var(--m3e-motion-default-spatial-curve);
+    --m3e-motion-default-effects-curve: var(--m3e-motion-expressive-default-effects-curve);
+    --m3e-motion-default-effects-duration: var(--m3e-motion-expressive-default-effects-duration);
+    --m3e-motion-default-effects: var(--m3e-motion-default-effects-duration) var(--m3e-motion-default-effects-curve);
+    --m3e-motion-slow-spatial-curve: var(--m3e-motion-expressive-slow-spatial-curve);
+    --m3e-motion-slow-spatial-duration: var(--m3e-motion-expressive-slow-spatial-duration);
+    --m3e-motion-slow-spatial: var(--m3e-motion-slow-spatial-duration) var(--m3e-motion-slow-spatial-curve);
+    --m3e-motion-slow-effects-curve: var(--m3e-motion-expressive-slow-effects-curve);
+    --m3e-motion-slow-effects-duration: var(--m3e-motion-expressive-slow-effects-duration);
+    --m3e-motion-slow-effects: var(--m3e-motion-slow-effects-duration) var(--m3e-motion-slow-effects-curve);
+  }
+
+  /* ---- 减弱动效 ---- */
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --m3e-motion-fast-spatial-duration: 0ms;
+      --m3e-motion-fast-spatial: 0ms linear;
+      --m3e-motion-fast-effects-duration: 0ms;
+      --m3e-motion-fast-effects: 0ms linear;
+      --m3e-motion-default-spatial-duration: 0ms;
+      --m3e-motion-default-spatial: 0ms linear;
+      --m3e-motion-default-effects-duration: 0ms;
+      --m3e-motion-default-effects: 0ms linear;
+      --m3e-motion-slow-spatial-duration: 0ms;
+      --m3e-motion-slow-spatial: 0ms linear;
+      --m3e-motion-slow-effects-duration: 0ms;
+      --m3e-motion-slow-effects: 0ms linear;
+    }
+  }
+  [data-m3e-reduced-motion="true"] {
+    --m3e-motion-fast-spatial-duration: 0ms;
+    --m3e-motion-fast-spatial: 0ms linear;
+    --m3e-motion-fast-effects-duration: 0ms;
+    --m3e-motion-fast-effects: 0ms linear;
+    --m3e-motion-default-spatial-duration: 0ms;
+    --m3e-motion-default-spatial: 0ms linear;
+    --m3e-motion-default-effects-duration: 0ms;
+    --m3e-motion-default-effects: 0ms linear;
+    --m3e-motion-slow-spatial-duration: 0ms;
+    --m3e-motion-slow-spatial: 0ms linear;
+    --m3e-motion-slow-effects-duration: 0ms;
+    --m3e-motion-slow-effects: 0ms linear;
+  }
+}

@@ -1,0 +1,17 @@
+/* 由 library/scripts/generate-tokens.mjs 从 spec/token-lock.json 生成，禁止手改。来源：ElevationTokens.kt + m3.material.io/styles/elevation（Web 阴影换算） */
+@layer m3e.tokens {
+  :root {
+    --m3e-elevation-0: 0px;
+    --m3e-elevation-shadow-0: none;
+    --m3e-elevation-1: 1px;
+    --m3e-elevation-shadow-1: 0 1px 2px 0 rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15);
+    --m3e-elevation-2: 3px;
+    --m3e-elevation-shadow-2: 0 1px 2px 0 rgb(0 0 0 / 0.3), 0 2px 6px 2px rgb(0 0 0 / 0.15);
+    --m3e-elevation-3: 6px;
+    --m3e-elevation-shadow-3: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 4px 8px 3px rgb(0 0 0 / 0.15);
+    --m3e-elevation-4: 8px;
+    --m3e-elevation-shadow-4: 0 2px 3px 0 rgb(0 0 0 / 0.3), 0 6px 10px 4px rgb(0 0 0 / 0.15);
+    --m3e-elevation-5: 12px;
+    --m3e-elevation-shadow-5: 0 4px 4px 0 rgb(0 0 0 / 0.3), 0 8px 12px 6px rgb(0 0 0 / 0.15);
+  }
+}

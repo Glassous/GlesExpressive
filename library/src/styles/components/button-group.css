@@ -1,0 +1,89 @@
+/* M3E Button Group — standard（12px 间距，溢出菜单）与 connected（2px 间距,内角 8px/按压 4px/选中全圆角）
+   令牌来源：ButtonGroupSmallTokens.kt、ConnectedButtonGroupSmallTokens.kt、ButtonGroup.kt */
+@layer m3e.components {
+  .m3e-overflow-hidden {
+    display: none !important;
+  }
+
+  .m3e-btn-group {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+  }
+
+  /* ---- Standard：按钮 + 溢出按钮（more_horiz），溢出项进入菜单 ---- */
+  .m3e-btn-group--standard {
+    position: relative;
+    gap: 12px;
+    flex-wrap: nowrap;
+  }
+
+  .m3e-btn-group--standard > .m3e-btn {
+    flex: none;
+  }
+
+  .m3e-btn-group--standard > .m3e-btn-group__overflow {
+    flex: none;
+  }
+
+  .m3e-btn-group--standard > .m3e-btn-group__overflow[hidden] {
+    display: none !important;
+  }
+
+  /* ---- Connected：等宽连接，内角随按压/选中形变 ---- */
+  .m3e-btn-group--connected {
+    display: flex;
+    gap: 2px;
+    width: 100%;
+  }
+
+  .m3e-btn-group--connected > .m3e-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 12px;
+    border-radius: var(--m3e-shape-sm);
+    transition:
+      border-radius var(--m3e-motion-fast-spatial),
+      background-color var(--m3e-motion-fast-effects),
+      color var(--m3e-motion-fast-effects);
+  }
+
+  .m3e-btn-group--connected > .m3e-btn:first-child {
+    border-start-start-radius: var(--m3e-shape-full);
+    border-end-start-radius: var(--m3e-shape-full);
+  }
+
+  .m3e-btn-group--connected > .m3e-btn:last-child {
+    border-start-end-radius: var(--m3e-shape-full);
+    border-end-end-radius: var(--m3e-shape-full);
+  }
+
+  .m3e-btn-group--connected > .m3e-btn:first-child:last-child {
+    border-radius: var(--m3e-shape-full);
+  }
+
+  /* 选中（checked）形变：选中项变为全圆角胶囊 */
+  .m3e-btn-group--connected > .m3e-btn[aria-pressed='true'],
+  .m3e-btn-group--connected > .m3e-btn[aria-checked='true'] {
+    border-radius: var(--m3e-shape-full);
+    z-index: 2;
+  }
+
+  /* 按压内角收缩（4px），高于选中规则顺序 */
+  .m3e-btn-group--connected > .m3e-btn:active:not(:disabled):not([aria-disabled='true']),
+  .m3e-btn-group--connected > .m3e-btn[data-m3e-pressed='true'] {
+    border-radius: var(--m3e-shape-xs);
+  }
+
+  /* 图标尺寸随按钮尺寸 */
+  .m3e-btn-group--connected > .m3e-btn.m3e-btn--md,
+  .m3e-btn-group--connected > .m3e-btn.m3e-btn--lg,
+  .m3e-btn-group--connected > .m3e-btn.m3e-btn--xl {
+    padding-inline: 16px;
+  }
+
+  /* 溢出菜单按钮（复用 m3e-icon-btn 外观） */
+  .m3e-btn-group__overflow {
+    flex: none;
+  }
+}

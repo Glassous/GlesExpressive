@@ -1,0 +1,234 @@
+/* M3E Slider — 细手柄 4×44 / 粗轨道 16 / 激活段 primary / 停靠点 4px / 值气泡
+   支持单值、区间（.m3e-slider--range，双滑块）、垂直（.m3e-slider--vertical）
+   令牌来源：SliderTokens.kt */
+@layer m3e.components {
+  .m3e-slider {
+    --m3e-slider-start: 0%;
+    --m3e-slider-end: 0%;
+    --m3e-slider-pos: var(--m3e-slider-end);
+    --m3e-slider-thumb-w: 4px;
+    --m3e-slider-gradient-dir: to right;
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 120px;
+    height: 48px;
+    cursor: pointer;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  [dir='rtl'] .m3e-slider {
+    --m3e-slider-gradient-dir: to left;
+  }
+
+  /* 轨道 */
+  .m3e-slider__track {
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    height: 16px;
+    transform: translateY(-50%);
+    border-radius: var(--m3e-shape-full);
+    background: linear-gradient(
+      var(--m3e-slider-gradient-dir),
+      var(--m3e-color-secondary-container) 0 var(--m3e-slider-start),
+      var(--m3e-color-primary) var(--m3e-slider-start) var(--m3e-slider-end),
+      var(--m3e-color-secondary-container) var(--m3e-slider-end) 100%
+    );
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  /* 停靠点（4px，轨道末端内 6px） */
+  .m3e-slider__stop {
+    position: absolute;
+    top: 50%;
+    inset-inline-end: 8px;
+    width: 4px;
+    height: 4px;
+    border-radius: var(--m3e-shape-full);
+    background: var(--m3e-color-secondary-container);
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .m3e-slider__stop[hidden] {
+    display: none;
+  }
+
+  /* 原生 range 语义层：透明轨道，仅显示 M3E 手柄 */
+  .m3e-slider__input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    outline: none;
+    z-index: 1;
+    cursor: pointer;
+    direction: inherit;
+  }
+
+  .m3e-slider__input::-webkit-slider-runnable-track {
+    height: 16px;
+    background: transparent;
+    border: 0;
+  }
+
+  .m3e-slider__input::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: var(--m3e-slider-thumb-w);
+    height: 44px;
+    margin-top: -14px;
+    border-radius: var(--m3e-shape-full);
+    background: var(--m3e-color-primary);
+    border: 0;
+    box-shadow: none;
+    transition: width var(--m3e-motion-fast-spatial), height var(--m3e-motion-fast-spatial);
+  }
+
+  .m3e-slider__input:hover::-webkit-slider-thumb {
+    width: 4px;
+  }
+
+  .m3e-slider__input:active::-webkit-slider-thumb {
+    width: 2px;
+  }
+
+  .m3e-slider__input:focus-visible::-webkit-slider-thumb {
+    width: 2px;
+    outline: 3px solid var(--m3e-color-secondary);
+    outline-offset: 4px;
+  }
+
+  /* 区间滑块：双输入叠加，仅手柄可拖动 */
+  .m3e-slider--range .m3e-slider__input {
+    pointer-events: none;
+  }
+
+  .m3e-slider--range .m3e-slider__input::-webkit-slider-thumb {
+    pointer-events: auto;
+  }
+
+  .m3e-slider--range .m3e-slider__input--start {
+    z-index: 2;
+  }
+
+  /* 值气泡 */
+  .m3e-slider__value-indicator {
+    position: absolute;
+    bottom: calc(50% + 28px);
+    inset-inline-start: var(--m3e-slider-pos);
+    transform: translateX(-50%) translateY(6px) scale(0.8);
+    transform-origin: bottom center;
+    min-width: 28px;
+    padding: 4px 8px;
+    border-radius: var(--m3e-shape-sm);
+    background: var(--m3e-color-inverse-surface);
+    color: var(--m3e-color-inverse-on-surface);
+    font-family: var(--m3e-type-label-large-family);
+    font-size: var(--m3e-type-label-large-size);
+    line-height: var(--m3e-type-label-large-line-height);
+    font-weight: var(--m3e-type-label-large-weight);
+    letter-spacing: var(--m3e-type-label-large-tracking);
+    text-align: center;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity var(--m3e-motion-fast-effects),
+      transform var(--m3e-motion-fast-spatial);
+    z-index: 3;
+  }
+
+  .m3e-slider:hover .m3e-slider__value-indicator,
+  .m3e-slider:focus-within .m3e-slider__value-indicator,
+  .m3e-slider[data-m3e-dragging] .m3e-slider__value-indicator {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+
+  .m3e-slider--no-indicator .m3e-slider__value-indicator {
+    display: none;
+  }
+
+  /* 禁用 */
+  .m3e-slider:has(.m3e-slider__input:disabled) {
+    cursor: default;
+  }
+
+  .m3e-slider:has(.m3e-slider__input:disabled) .m3e-slider__track {
+    background: linear-gradient(
+      var(--m3e-slider-gradient-dir),
+      color-mix(in srgb, var(--m3e-color-on-surface) 12%, transparent) 0 var(--m3e-slider-start),
+      color-mix(in srgb, var(--m3e-color-on-surface) 38%, transparent) var(--m3e-slider-start) var(--m3e-slider-end),
+      color-mix(in srgb, var(--m3e-color-on-surface) 12%, transparent) var(--m3e-slider-end) 100%
+    );
+  }
+
+  .m3e-slider:has(.m3e-slider__input:disabled) .m3e-slider__input::-webkit-slider-thumb {
+    background: color-mix(in srgb, var(--m3e-color-on-surface) 38%, transparent);
+  }
+
+  .m3e-slider:has(.m3e-slider__input:disabled) .m3e-slider__value-indicator {
+    display: none;
+  }
+
+  /* 垂直滑块 */
+  .m3e-slider--vertical {
+    width: 48px;
+    min-width: 48px;
+    height: 200px;
+    flex-direction: column;
+  }
+
+  .m3e-slider--vertical .m3e-slider__track {
+    inset-inline: auto;
+    inset-block: 0;
+    top: 0;
+    width: 16px;
+    height: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(
+      to top,
+      var(--m3e-color-secondary-container) 0 var(--m3e-slider-start),
+      var(--m3e-color-primary) var(--m3e-slider-start) var(--m3e-slider-end),
+      var(--m3e-color-secondary-container) var(--m3e-slider-end) 100%
+    );
+  }
+
+  .m3e-slider--vertical .m3e-slider__input {
+    width: 200px;
+    height: 48px;
+    inset: auto;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-90deg);
+  }
+
+  .m3e-slider--vertical .m3e-slider__stop {
+    display: none;
+  }
+
+  .m3e-slider--vertical .m3e-slider__value-indicator {
+    bottom: auto;
+    inset-block-start: auto;
+    top: 50%;
+    inset-inline-start: calc(100% + 4px);
+    transform: translateY(-50%) scale(0.8);
+  }
+
+  .m3e-slider--vertical:hover .m3e-slider__value-indicator,
+  .m3e-slider--vertical:focus-within .m3e-slider__value-indicator,
+  .m3e-slider--vertical[data-m3e-dragging] .m3e-slider__value-indicator {
+    transform: translateY(-50%) scale(1);
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "gles-expressive",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Material 3 Expressive Web 组件库 (@gles/m3e) 与演示文档站",
+  "workspaces": [
+    "library",
+    "demo"
+  ],
+  "scripts": {
+    "build:lib": "node library/scripts/build.mjs",
+    "dev": "npm run build:lib && npm run dev -w demo",
+    "build": "npm run build:lib && npm run build -w demo",
+    "preview": "npm run preview -w demo",
+    "typecheck": "npm run typecheck -w library && npm run typecheck -w demo",
+    "verify": "node library/scripts/verify.mjs && node library/scripts/verify-contrast.mjs && npm run typecheck && npm run build"
+  }
+}

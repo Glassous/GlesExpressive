@@ -1,0 +1,101 @@
+/* M3E Radio Button — 20px 圆环 / 2px 描边 / 选中 10px 内点 / 40px 状态层
+   令牌来源：RadioButtonTokens.kt */
+@layer m3e.components {
+  .m3e-radio {
+    --m3e-radio-state: var(--m3e-color-on-surface);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    font-family: var(--m3e-type-body-large-family);
+    font-size: var(--m3e-type-body-large-size);
+    line-height: var(--m3e-type-body-large-line-height);
+    font-weight: var(--m3e-type-body-large-weight);
+    letter-spacing: var(--m3e-type-body-large-tracking);
+    color: var(--m3e-color-on-surface);
+    user-select: none;
+  }
+
+  .m3e-radio__input {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .m3e-radio__box {
+    position: relative;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin: 10px;
+    border: 2px solid var(--m3e-color-on-surface-variant);
+    border-radius: var(--m3e-shape-full);
+    background: transparent;
+    transition:
+      border-color var(--m3e-motion-fast-effects),
+      background var(--m3e-motion-fast-effects);
+  }
+
+  .m3e-radio__box::before {
+    content: '';
+    position: absolute;
+    inset: -12px;
+    border-radius: var(--m3e-shape-full);
+    background: var(--m3e-radio-state);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--m3e-motion-fast-effects);
+  }
+
+  .m3e-radio__box::after {
+    content: '';
+    position: absolute;
+    inset: -15px;
+    border-radius: var(--m3e-shape-full);
+    border: 3px solid var(--m3e-color-secondary);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--m3e-motion-fast-effects);
+  }
+
+  .m3e-radio:hover .m3e-radio__box::before { opacity: var(--m3e-state-hover-opacity); }
+  .m3e-radio:active .m3e-radio__box::before { opacity: var(--m3e-state-pressed-opacity); }
+  .m3e-radio__input:focus-visible + .m3e-radio__box::after { opacity: 1; }
+
+  .m3e-radio__input:checked + .m3e-radio__box {
+    border-color: var(--m3e-color-primary);
+    background: radial-gradient(circle, var(--m3e-color-primary) 0 5px, transparent 5.5px);
+    --m3e-radio-state: var(--m3e-color-primary);
+  }
+
+  /* 禁用态 */
+  .m3e-radio:has(.m3e-radio__input:disabled) {
+    cursor: default;
+  }
+
+  .m3e-radio__input:disabled + .m3e-radio__box {
+    border-color: color-mix(in srgb, var(--m3e-color-on-surface) 38%, transparent);
+    background: transparent;
+  }
+
+  .m3e-radio__input:disabled:checked + .m3e-radio__box {
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--m3e-color-on-surface) 38%, transparent) 0 5px,
+      transparent 5.5px
+    );
+  }
+
+  .m3e-radio:has(.m3e-radio__input:disabled) .m3e-radio__label {
+    color: color-mix(in srgb, var(--m3e-color-on-surface) 38%, transparent);
+  }
+
+  .m3e-radio:has(.m3e-radio__input:disabled) .m3e-radio__box::before {
+    opacity: 0;
+  }
+}

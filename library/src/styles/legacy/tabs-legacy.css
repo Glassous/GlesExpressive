@@ -1,0 +1,67 @@
+/* Legacy（淘汰）：M3 基线 Tabs（Primary / Secondary，48 / 64 高，固定等分）
+   M3E 替代：.m3e-tabs（Primary / Secondary Navigation Tab，含可滚动变体） */
+@layer m3e.legacy {
+  .m3e-legacy-tabs {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    min-height: 48px;
+    background: var(--m3e-color-surface);
+    color: var(--m3e-color-on-surface);
+  }
+
+  .m3e-legacy-tab {
+    position: relative;
+    display: inline-flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 90px;
+    min-height: 48px;
+    padding-inline: 16px;
+    border: 0;
+    background: transparent;
+    color: var(--m3e-color-on-surface-variant);
+    cursor: pointer;
+    font-family: var(--m3e-type-title-small-family);
+    font-size: var(--m3e-type-title-small-size);
+    line-height: var(--m3e-type-title-small-line-height);
+    font-weight: var(--m3e-type-title-small-weight);
+    letter-spacing: var(--m3e-type-title-small-tracking);
+  }
+
+  .m3e-legacy-tab .m3e-icon {
+    font-size: 24px;
+  }
+
+  .m3e-legacy-tab[aria-selected='true'] {
+    color: var(--m3e-color-primary);
+  }
+
+  .m3e-legacy-tab[aria-selected='true'] .m3e-icon {
+    --m3e-icon-fill: 1;
+  }
+
+  .m3e-legacy-tab[aria-selected='true']::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--m3e-color-primary);
+    border-radius: 3px 3px 0 0;
+  }
+
+  .m3e-legacy-tabs--secondary {
+    border-block-end: 1px solid var(--m3e-color-surface-variant);
+  }
+
+  .m3e-legacy-tabs--secondary .m3e-legacy-tab[aria-selected='true'] {
+    color: var(--m3e-color-on-surface);
+  }
+
+  .m3e-legacy-tabs--secondary .m3e-legacy-tab[aria-selected='true']::after {
+    display: none;
+  }
+}

@@ -1,0 +1,38 @@
+/* M3E Divider — 1px outlineVariant（水平 / 垂直 / 缩进） */
+@layer m3e.components {
+  .m3e-divider {
+    height: var(--m3e-divider-thickness, 1px);
+    width: 100%;
+    background: var(--m3e-divider-color, var(--m3e-color-outline-variant));
+    border: 0;
+    margin: 0;
+    flex: none;
+  }
+
+  .m3e-divider--inset {
+    width: auto;
+    margin-inline: 16px;
+  }
+
+  .m3e-divider--inset-start {
+    width: auto;
+    margin-inline-start: 16px;
+  }
+
+  .m3e-divider--inset-end {
+    width: auto;
+    margin-inline-end: 16px;
+  }
+
+  .m3e-divider--middle {
+    width: auto;
+    margin-inline: 16px;
+  }
+
+  .m3e-divider--vertical {
+    width: var(--m3e-divider-thickness, 1px);
+    height: auto;
+    align-self: stretch;
+    min-height: 24px;
+  }
+}

@@ -1,0 +1,81 @@
+/* Legacy（淘汰）：M3 基线按钮 — 40px 高、全圆角、labelLarge；M3E 请使用 .m3e-btn */
+@layer m3e.legacy {
+  .m3e-legacy-btn {
+    --m3e-legacy-btn-bg: var(--m3e-color-primary);
+    --m3e-legacy-btn-fg: var(--m3e-color-on-primary);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+    padding-inline: 24px;
+    border: 0;
+    border-radius: var(--m3e-shape-full);
+    background: var(--m3e-legacy-btn-bg);
+    color: var(--m3e-legacy-btn-fg);
+    font-family: var(--m3e-type-label-large-family);
+    font-size: var(--m3e-type-label-large-size);
+    line-height: var(--m3e-type-label-large-line-height);
+    font-weight: var(--m3e-type-label-large-weight);
+    letter-spacing: var(--m3e-type-label-large-tracking);
+    cursor: pointer;
+    isolation: isolate;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .m3e-legacy-btn .m3e-icon { font-size: 18px; }
+
+  .m3e-legacy-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--m3e-legacy-btn-fg);
+    opacity: 0;
+  }
+
+  .m3e-legacy-btn:hover::after { opacity: var(--m3e-state-hover-opacity); }
+  .m3e-legacy-btn:focus-visible::after { opacity: var(--m3e-state-focus-opacity); }
+  .m3e-legacy-btn:active::after { opacity: var(--m3e-state-pressed-opacity); }
+
+  .m3e-legacy-btn:focus-visible {
+    outline: var(--m3e-state-focus-ring-width) solid var(--m3e-color-secondary);
+    outline-offset: 2px;
+  }
+
+  .m3e-legacy-btn--filled-tonal {
+    --m3e-legacy-btn-bg: var(--m3e-color-secondary-container);
+    --m3e-legacy-btn-fg: var(--m3e-color-on-secondary-container);
+  }
+
+  .m3e-legacy-btn--elevated {
+    --m3e-legacy-btn-bg: var(--m3e-color-surface-container-low);
+    --m3e-legacy-btn-fg: var(--m3e-color-primary);
+    box-shadow: var(--m3e-elevation-shadow-1);
+  }
+
+  .m3e-legacy-btn--outlined {
+    --m3e-legacy-btn-bg: transparent;
+    --m3e-legacy-btn-fg: var(--m3e-color-primary);
+    border: 1px solid var(--m3e-color-outline);
+  }
+
+  .m3e-legacy-btn--text {
+    --m3e-legacy-btn-bg: transparent;
+    --m3e-legacy-btn-fg: var(--m3e-color-primary);
+    padding-inline: 12px;
+  }
+
+  .m3e-legacy-btn--elevated::after,
+  .m3e-legacy-btn--text::after { background: var(--m3e-legacy-btn-fg); }
+
+  .m3e-legacy-btn:disabled {
+    background: color-mix(in srgb, var(--m3e-color-on-surface) 12%, transparent);
+    color: color-mix(in srgb, var(--m3e-color-on-surface) 38%, transparent);
+    border-color: color-mix(in srgb, var(--m3e-color-on-surface) 12%, transparent);
+    box-shadow: none;
+    cursor: default;
+    pointer-events: none;
+  }
+}

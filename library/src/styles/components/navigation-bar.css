@@ -1,0 +1,127 @@
+/* M3E Short Navigation Bar — 64px 高（Tall 80px）、surfaceContainer、Level2、指示器 secondaryContainer 全圆
+   2–5 个 destination；激活图标 filled + 指示器；激活 label secondary，未激活 onSurfaceVariant
+   令牌来源：NavigationBarTokens.kt、NavigationBarHorizontalItemTokens.kt */
+@layer m3e.components {
+  .m3e-nav-bar {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-around;
+    width: 100%;
+    height: 64px;
+    background: var(--m3e-color-surface-container);
+    color: var(--m3e-color-on-surface);
+    box-shadow: var(--m3e-elevation-shadow-2);
+    padding-inline: 8px;
+  }
+
+  .m3e-nav-bar--tall {
+    height: 80px;
+  }
+
+  .m3e-nav-bar__item {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 48px;
+    max-width: 120px;
+    padding: 8px 4px;
+    border: 0;
+    background: transparent;
+    color: var(--m3e-color-on-surface-variant);
+    text-decoration: none;
+    cursor: pointer;
+    font-family: var(--m3e-type-label-medium-family);
+    font-size: var(--m3e-type-label-medium-size);
+    line-height: var(--m3e-type-label-medium-line-height);
+    font-weight: var(--m3e-type-label-medium-weight);
+    letter-spacing: var(--m3e-type-label-medium-tracking);
+    -webkit-tap-highlight-color: transparent;
+    isolation: isolate;
+  }
+
+  .m3e-nav-bar__item:focus-visible {
+    outline: var(--m3e-state-focus-ring-width) solid var(--m3e-color-secondary);
+    outline-offset: -4px;
+    border-radius: var(--m3e-shape-md);
+  }
+
+  .m3e-nav-bar__indicator {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 32px;
+    border-radius: var(--m3e-shape-full);
+    overflow: hidden;
+    transition:
+      background-color var(--m3e-motion-fast-effects),
+      width var(--m3e-motion-fast-spatial);
+  }
+
+  .m3e-nav-bar__indicator::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+    opacity: 0;
+    transition: opacity var(--m3e-motion-fast-effects);
+    pointer-events: none;
+  }
+
+  .m3e-nav-bar__item:hover .m3e-nav-bar__indicator::after {
+    opacity: var(--m3e-state-hover-opacity);
+  }
+
+  .m3e-nav-bar__item:active .m3e-nav-bar__indicator::after {
+    opacity: var(--m3e-state-pressed-opacity);
+  }
+
+  .m3e-nav-bar__indicator .m3e-icon {
+    font-size: 24px;
+    z-index: 1;
+  }
+
+  .m3e-nav-bar__label {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color var(--m3e-motion-fast-effects);
+  }
+
+  .m3e-nav-bar__item[aria-current='page'],
+  .m3e-nav-bar__item[aria-selected='true'],
+  .m3e-nav-bar__item--active {
+    color: var(--m3e-color-secondary);
+  }
+
+  .m3e-nav-bar__item[aria-current='page'] .m3e-nav-bar__indicator,
+  .m3e-nav-bar__item[aria-selected='true'] .m3e-nav-bar__indicator,
+  .m3e-nav-bar__item--active .m3e-nav-bar__indicator {
+    background: var(--m3e-color-secondary-container);
+    color: var(--m3e-color-on-secondary-container);
+  }
+
+  .m3e-nav-bar__item[aria-current='page'] .m3e-icon,
+  .m3e-nav-bar__item[aria-selected='true'] .m3e-icon,
+  .m3e-nav-bar__item--active .m3e-icon {
+    --m3e-icon-fill: 1;
+  }
+
+  .m3e-nav-bar__badge {
+    position: absolute;
+    top: 2px;
+    inset-inline-end: 12px;
+  }
+
+  .m3e-nav-bar__item:disabled,
+  .m3e-nav-bar__item[aria-disabled='true'] {
+    opacity: 0.38;
+    pointer-events: none;
+  }
+}

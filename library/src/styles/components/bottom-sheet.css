@@ -1,0 +1,127 @@
+/* M3E Bottom Sheet — 模态/标准：仅顶部 28px 圆角（CornerExtraLargeTop）、surfaceContainerLow、Level1
+   拖拽手柄 32×4 全圆；最小化后直角
+   令牌来源：SheetBottomTokens.kt */
+@layer m3e.components {
+  dialog.m3e-sheet--bottom {
+    --m3e-sheet-max-height: 85vh;
+    position: fixed;
+    inset: auto 0 0 0;
+    width: min(640px, 100vw);
+    max-width: 100vw;
+    max-height: var(--m3e-sheet-max-height);
+    margin: 0 auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--m3e-shape-xl) var(--m3e-shape-xl) 0 0;
+    background: var(--m3e-color-surface-container-low);
+    color: var(--m3e-color-on-surface);
+    box-shadow: var(--m3e-elevation-shadow-1);
+    overflow: hidden;
+    transform: translateY(100%);
+    transition: transform var(--m3e-motion-default-spatial);
+  }
+
+  dialog.m3e-sheet--bottom[open] {
+    transform: translateY(0);
+  }
+
+  dialog.m3e-sheet--bottom[data-m3e-closing] {
+    transform: translateY(100%);
+  }
+
+  dialog.m3e-sheet--bottom::backdrop,
+  dialog.m3e-sheet--side::backdrop {
+    background: color-mix(in srgb, var(--m3e-color-scrim) 32%, transparent);
+    opacity: 0;
+    transition: opacity var(--m3e-motion-default-effects);
+  }
+
+  dialog.m3e-sheet--bottom[open]::backdrop,
+  dialog.m3e-sheet--side[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    dialog.m3e-sheet--bottom[open] {
+      transform: translateY(100%);
+    }
+    dialog.m3e-sheet--bottom[open]::backdrop,
+    dialog.m3e-sheet--side[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  .m3e-sheet__handle-area {
+    display: grid;
+    place-items: center;
+    height: 24px;
+    padding-top: 8px;
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .m3e-sheet__handle-area:active {
+    cursor: grabbing;
+  }
+
+  .m3e-sheet__handle {
+    width: 32px;
+    height: 4px;
+    border-radius: var(--m3e-shape-full);
+    background: color-mix(in srgb, var(--m3e-color-on-surface-variant) 40%, transparent);
+  }
+
+  .m3e-sheet__header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 24px 12px;
+  }
+
+  .m3e-sheet__title {
+    color: var(--m3e-color-on-surface);
+    font-family: var(--m3e-type-title-large-family);
+    font-size: var(--m3e-type-title-large-size);
+    line-height: var(--m3e-type-title-large-line-height);
+    font-weight: var(--m3e-type-title-large-weight);
+    letter-spacing: var(--m3e-type-title-large-tracking);
+    margin: 0;
+  }
+
+  .m3e-sheet__subtitle {
+    color: var(--m3e-color-on-surface-variant);
+    font-family: var(--m3e-type-body-medium-family);
+    font-size: var(--m3e-type-body-medium-size);
+    line-height: var(--m3e-type-body-medium-line-height);
+  }
+
+  .m3e-sheet__content {
+    padding: 0 24px 24px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    max-height: calc(var(--m3e-sheet-max-height) - 120px);
+  }
+
+  .m3e-sheet__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 8px 24px 24px;
+  }
+
+  /* 标准（停靠）底部面板：嵌入页面，不弹窗 */
+  .m3e-sheet--standard {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    background: var(--m3e-color-surface-container-low);
+    color: var(--m3e-color-on-surface);
+    border-radius: var(--m3e-shape-extra-large-top);
+    box-shadow: var(--m3e-elevation-shadow-1);
+    overflow: hidden;
+  }
+
+  .m3e-sheet--minimized {
+    border-radius: 0;
+  }
+}

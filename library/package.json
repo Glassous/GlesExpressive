@@ -1,0 +1,33 @@
+{
+  "name": "@gles/m3e",
+  "version": "0.1.0",
+  "description": "Material 3 Expressive 组件库 — CSS 先行、框架无关，对齐 Compose Material 3 1.5.0 stable 与 m3.material.io 规范",
+  "type": "module",
+  "main": "./dist/m3e.js",
+  "module": "./dist/m3e.js",
+  "types": "./dist/types/index.d.ts",
+  "style": "./dist/m3e.css",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/m3e.js"
+    },
+    "./style.css": "./dist/m3e.css",
+    "./legacy.css": "./dist/m3e-legacy.css",
+    "./spec/*": "./spec/*"
+  },
+  "files": [
+    "dist",
+    "spec"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "verify": "node scripts/verify.mjs && node scripts/verify-contrast.mjs"
+  },
+  "devDependencies": {
+    "@material/material-color-utilities": "0.4.0",
+    "esbuild": "^0.25.12",
+    "typescript": "^5.9.3"
+  }
+}

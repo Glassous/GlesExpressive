@@ -1,0 +1,1345 @@
+{
+  "generatedAt": "2026-12-18T15:11:05.839Z",
+  "source": "androidx.compose.material3:material3:1.5.0 (ColorLightTokens/ColorDarkTokens/expressive schemes) + SchemeExpressive(Hct.fromInt(0xFF6750A4))",
+  "wcag": {
+    "normalText": 4.5,
+    "largeText": 3,
+    "nonText": 3
+  },
+  "schemes": {
+    "light-standard": {
+      "minTextRatio": 6.44,
+      "entries": [
+        {
+          "pair": "primary / on-primary",
+          "foreground": "#6750A4",
+          "background": "#FFFFFF",
+          "ratio": 6.44,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "填充按钮/选中态文字"
+        },
+        {
+          "pair": "primary-container / on-primary-container",
+          "foreground": "#EADDFF",
+          "background": "#4F378B",
+          "ratio": 7.23,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "主容器（tonal）文字"
+        },
+        {
+          "pair": "secondary / on-secondary",
+          "foreground": "#625B71",
+          "background": "#FFFFFF",
+          "ratio": 6.45,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "次强调文字"
+        },
+        {
+          "pair": "secondary-container / on-secondary-container",
+          "foreground": "#E8DEF8",
+          "background": "#4A4458",
+          "ratio": 7.19,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "导航指示器/选中项文字"
+        },
+        {
+          "pair": "tertiary / on-tertiary",
+          "foreground": "#7D5260",
+          "background": "#FFFFFF",
+          "ratio": 6.47,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "第三强调文字"
+        },
+        {
+          "pair": "tertiary-container / on-tertiary-container",
+          "foreground": "#FFD8E4",
+          "background": "#633B48",
+          "ratio": 7.2,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "Menu 选中项/第三容器文字"
+        },
+        {
+          "pair": "error / on-error",
+          "foreground": "#B3261E",
+          "background": "#FFFFFF",
+          "ratio": 6.54,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "错误按钮文字"
+        },
+        {
+          "pair": "error-container / on-error-container",
+          "foreground": "#F9DEDC",
+          "background": "#8C1D18",
+          "ratio": 7.17,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "错误容器文字"
+        },
+        {
+          "pair": "surface / on-surface",
+          "foreground": "#FEF7FF",
+          "background": "#1D1B20",
+          "ratio": 16.23,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "正文/标题"
+        },
+        {
+          "pair": "surface / on-surface-variant",
+          "foreground": "#FEF7FF",
+          "background": "#49454F",
+          "ratio": 8.88,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "次级文字"
+        },
+        {
+          "pair": "surface-container-low / on-surface",
+          "foreground": "#F7F2FA",
+          "background": "#1D1B20",
+          "ratio": 15.48,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "低层容器文字"
+        },
+        {
+          "pair": "surface-container / on-surface",
+          "foreground": "#F3EDF7",
+          "background": "#1D1B20",
+          "ratio": 14.85,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "标准容器文字（导航栏/菜单）"
+        },
+        {
+          "pair": "surface-container-high / on-surface",
+          "foreground": "#ECE6F0",
+          "background": "#1D1B20",
+          "ratio": 13.94,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "高容器文字（对话框/搜索栏）"
+        },
+        {
+          "pair": "surface-container-highest / on-surface",
+          "foreground": "#E6E0E9",
+          "background": "#1D1B20",
+          "ratio": 13.17,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "最高容器文字（文本域/卡片）"
+        },
+        {
+          "pair": "surface-container-low / on-surface-variant",
+          "foreground": "#F7F2FA",
+          "background": "#49454F",
+          "ratio": 8.47,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "低层容器次级文字"
+        },
+        {
+          "pair": "surface-container / on-surface-variant",
+          "foreground": "#F3EDF7",
+          "background": "#49454F",
+          "ratio": 8.13,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "标准容器次级文字"
+        },
+        {
+          "pair": "surface-container-high / on-surface-variant",
+          "foreground": "#ECE6F0",
+          "background": "#49454F",
+          "ratio": 7.63,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "高容器次级文字"
+        },
+        {
+          "pair": "surface-container-highest / on-surface-variant",
+          "foreground": "#E6E0E9",
+          "background": "#49454F",
+          "ratio": 7.21,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "最高容器次级文字"
+        },
+        {
+          "pair": "inverse-surface / inverse-on-surface",
+          "foreground": "#322F35",
+          "background": "#F5EFF7",
+          "ratio": 11.65,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "Snackbar/Tooltip 文字"
+        },
+        {
+          "pair": "inverse-surface / inverse-primary",
+          "foreground": "#322F35",
+          "background": "#D0BCFF",
+          "ratio": 7.73,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "Snackbar 动作文字"
+        },
+        {
+          "pair": "surface / outline",
+          "foreground": "#FEF7FF",
+          "background": "#79747E",
+          "ratio": 4.33,
+          "threshold": 3,
+          "pass": true,
+          "usage": "边框/非文本图形"
+        },
+        {
+          "pair": "surface / primary",
+          "foreground": "#FEF7FF",
+          "background": "#6750A4",
+          "ratio": 6.12,
+          "threshold": 3,
+          "pass": true,
+          "usage": "图标/指示条（非文本）"
+        },
+        {
+          "pair": "surface / secondary",
+          "foreground": "#FEF7FF",
+          "background": "#625B71",
+          "ratio": 6.13,
+          "threshold": 3,
+          "pass": true,
+          "usage": "图标/焦点环"
+        },
+        {
+          "pair": "surface / error",
+          "foreground": "#FEF7FF",
+          "background": "#B3261E",
+          "ratio": 6.21,
+          "threshold": 3,
+          "pass": true,
+          "usage": "错误指示"
+        }
+      ]
+    },
+    "light-medium": {
+      "minTextRatio": 4.62,
+      "entries": [
+        {
+          "pair": "primary / on-primary",
+          "foreground": "#4B3386",
+          "background": "#E1D3FF",
+          "ratio": 7.07,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "填充按钮/选中态文字"
+        },
+        {
+          "pair": "primary-container / on-primary-container",
+          "foreground": "#7E66BC",
+          "background": "#FFFFFF",
+          "ratio": 4.65,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "主容器（tonal）文字"
+        },
+        {
+          "pair": "secondary / on-secondary",
+          "foreground": "#31492B",
+          "background": "#C5E2B9",
+          "ratio": 7.06,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "次强调文字"
+        },
+        {
+          "pair": "secondary-container / on-secondary-container",
+          "foreground": "#627C5A",
+          "background": "#FFFFFF",
+          "ratio": 4.62,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "导航指示器/选中项文字"
+        },
+        {
+          "pair": "tertiary / on-tertiary",
+          "foreground": "#1A4D04",
+          "background": "#AEEA90",
+          "ratio": 7.1,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "第三强调文字"
+        },
+        {
+          "pair": "tertiary-container / on-tertiary-container",
+          "foreground": "#4C8135",
+          "background": "#FFFFFF",
+          "ratio": 4.67,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "Menu 选中项/第三容器文字"
+        },
+        {
+          "pair": "error / on-error",
+          "foreground": "#85112F",
+          "background": "#FFCDD1",
+          "ratio": 7.04,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "错误按钮文字"
+        },
+        {
+          "pair": "error-container / on-error-container",
+          "foreground": "#C8475D",
+          "background": "#FFFFFF",
+          "ratio": 4.65,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "错误容器文字"
+        },
+        {
+          "pair": "surface / on-surface",
+          "foreground": "#FFF7FF",
+          "background": "#2D1B42",
+          "ratio": 14.85,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "正文/标题"
+        },
+        {
+          "pair": "surface / on-surface-variant",
+          "foreground": "#FFF7FF",
+          "background": "#4E3A63",
+          "ratio": 9.48,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "次级文字"
+        },
+        {
+          "pair": "surface-container-low / on-surface",
+          "foreground": "#FBF0FF",
+          "background": "#2D1B42",
+          "ratio": 14.11,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "低层容器文字"
+        },
+        {
+          "pair": "surface-container / on-surface",
+          "foreground": "#F7E9FF",
+          "background": "#2D1B42",
+          "ratio": 13.4,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "标准容器文字（导航栏/菜单）"
+        },
+        {
+          "pair": "surface-container-high / on-surface",
+          "foreground": "#F3E2FF",
+          "background": "#2D1B42",
+          "ratio": 12.72,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "高容器文字（对话框/搜索栏）"
+        },
+        {
+          "pair": "surface-container-highest / on-surface",
+          "foreground": "#EFDBFF",
+          "background": "#2D1B42",
+          "ratio": 12.06,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "最高容器文字（文本域/卡片）"
+        },
+        {
+          "pair": "surface-container-low / on-surface-variant",
+          "foreground": "#FBF0FF",
+          "background": "#4E3A63",
+          "ratio": 9.01,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "低层容器次级文字"
+        },
+        {
+          "pair": "surface-container / on-surface-variant",
+          "foreground": "#F7E9FF",
+          "background": "#4E3A63",
+          "ratio": 8.56,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "标准容器次级文字"
+        },
+        {
+          "pair": "surface-container-high / on-surface-variant",
+          "foreground": "#F3E2FF",
+          "background": "#4E3A63",
+          "ratio": 8.12,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "高容器次级文字"
+        },
+        {
+          "pair": "surface-container-highest / on-surface-variant",
+          "foreground": "#EFDBFF",
+          "background": "#4E3A63",
+          "ratio": 7.7,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "最高容器次级文字"
+        },
+        {
+          "pair": "inverse-surface / inverse-on-surface",
+          "foreground": "#130A1E",
+          "background": "#CFBFDB",
+          "ratio": 11.13,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "Snackbar/Tooltip 文字"
+        },
+        {
+          "pair": "inverse-surface / inverse-primary",
+          "foreground": "#130A1E",
+          "background": "#BBA2FE",
+          "ratio": 8.91,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "Snackbar 动作文字"
+        },
+        {
+          "pair": "surface / outline",
+          "foreground": "#FFF7FF",
+          "background": "#6B5681",
+          "ratio": 6.11,
+          "threshold": 3,
+          "pass": true,
+          "usage": "边框/非文本图形"
+        },
+        {
+          "pair": "surface / primary",
+          "foreground": "#FFF7FF",
+          "background": "#4B3386",
+          "ratio": 9.45,
+          "threshold": 3,
+          "pass": true,
+          "usage": "图标/指示条（非文本）"
+        },
+        {
+          "pair": "surface / secondary",
+          "foreground": "#FFF7FF",
+          "background": "#31492B",
+          "ratio": 9.44,
+          "threshold": 3,
+          "pass": true,
+          "usage": "图标/焦点环"
+        },
+        {
+          "pair": "surface / error",
+          "foreground": "#FFF7FF",
+          "background": "#85112F",
+          "ratio": 9.44,
+          "threshold": 3,
+          "pass": true,
+          "usage": "错误指示"
+        }
+      ]
+    },
+    "light-high": {
+      "minTextRatio": 7.8,
+      "entries": [
+        {
+          "pair": "primary / on-primary",
+          "foreground": "#2B0D66",
+          "background": "#E1D3FF",
+          "ratio": 11.07,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "填充按钮/选中态文字"
+        },
+        {
+          "pair": "primary-container / on-primary-container",
+          "foreground": "#5A4397",
+          "background": "#FFFFFF",
+          "ratio": 7.82,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "主容器（tonal）文字"
+        },
+        {
+          "pair": "secondary / on-secondary",
+          "foreground": "#12290F",
+          "background": "#C5E2BA",
+          "ratio": 11.08,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "次强调文字"
+        },
+        {
+          "pair": "secondary-container / on-secondary-container",
+          "foreground": "#405839",
+          "background": "#FFFFFF",
+          "ratio": 7.86,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "导航指示器/选中项文字"
+        },
+        {
+          "pair": "tertiary / on-tertiary",
+          "foreground": "#092A00",
+          "background": "#AEEA90",
+          "ratio": 11.15,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "第三强调文字"
+        },
+        {
+          "pair": "tertiary-container / on-tertiary-container",
+          "foreground": "#2A5D14",
+          "background": "#FFFFFF",
+          "ratio": 7.85,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "Menu 选中项/第三容器文字"
+        },
+        {
+          "pair": "error / on-error",
+          "foreground": "#500016",
+          "background": "#FFCED2",
+          "ratio": 11.1,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "错误按钮文字"
+        },
+        {
+          "pair": "error-container / on-error-container",
+          "foreground": "#9A243D",
+          "background": "#FFFFFF",
+          "ratio": 7.8,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "错误容器文字"
+        },
+        {
+          "pair": "surface / on-surface",
+          "foreground": "#FFF7FF",
+          "background": "#000000",
+          "ratio": 20,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "正文/标题"
+        },
+        {
+          "pair": "surface / on-surface-variant",
+          "foreground": "#FFF7FF",
+          "background": "#2D1B42",
+          "ratio": 14.85,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "次级文字"
+        },
+        {
+          "pair": "surface-container-low / on-surface",
+          "foreground": "#FBF0FF",
+          "background": "#000000",
+          "ratio": 19.01,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "低层容器文字"
+        },
+        {
+          "pair": "surface-container / on-surface",
+          "foreground": "#F7E9FF",
+          "background": "#000000",
+          "ratio": 18.05,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "标准容器文字（导航栏/菜单）"
+        },
+        {
+          "pair": "surface-container-high / on-surface",
+          "foreground": "#F3E2FF",
+          "background": "#000000",
+          "ratio": 17.13,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "高容器文字（对话框/搜索栏）"
+        },
+        {
+          "pair": "surface-container-highest / on-surface",
+          "foreground": "#EFDBFF",
+          "background": "#000000",
+          "ratio": 16.25,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "最高容器文字（文本域/卡片）"
+        },
+        {
+          "pair": "surface-container-low / on-surface-variant",
+          "foreground": "#FBF0FF",
+          "background": "#2D1B42",
+          "ratio": 14.11,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "低层容器次级文字"
+        },
+        {
+          "pair": "surface-container / on-surface-variant",
+          "foreground": "#F7E9FF",
+          "background": "#2D1B42",
+          "ratio": 13.4,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "标准容器次级文字"
+        },
+        {
+          "pair": "surface-container-high / on-surface-variant",
+          "foreground": "#F3E2FF",
+          "background": "#2D1B42",
+          "ratio": 12.72,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "高容器次级文字"
+        },
+        {
+          "pair": "surface-container-highest / on-surface-variant",
+          "foreground": "#EFDBFF",
+          "background": "#2D1B42",
+          "ratio": 12.06,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "最高容器次级文字"
+        },
+        {
+          "pair": "inverse-surface / inverse-on-surface",
+          "foreground": "#130A1E",
+          "background": "#FFFFFF",
+          "ratio": 19.27,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "Snackbar/Tooltip 文字"
+        },
+        {
+          "pair": "inverse-surface / inverse-primary",
+          "foreground": "#130A1E",
+          "background": "#CEBAFF",
+          "ratio": 11.1,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "Snackbar 动作文字"
+        },
+        {
+          "pair": "surface / outline",
+          "foreground": "#FFF7FF",
+          "background": "#4E3A63",
+          "ratio": 9.48,
+          "threshold": 3,
+          "pass": true,
+          "usage": "边框/非文本图形"
+        },
+        {
+          "pair": "surface / primary",
+          "foreground": "#FFF7FF",
+          "background": "#2B0D66",
+          "ratio": 14.79,
+          "threshold": 3,
+          "pass": true,
+          "usage": "图标/指示条（非文本）"
+        },
+        {
+          "pair": "surface / secondary",
+          "foreground": "#FFF7FF",
+          "background": "#12290F",
+          "ratio": 14.82,
+          "threshold": 3,
+          "pass": true,
+          "usage": "图标/焦点环"
+        },
+        {
+          "pair": "surface / error",
+          "foreground": "#FFF7FF",
+          "background": "#500016",
+          "ratio": 14.79,
+          "threshold": 3,
+          "pass": true,
+          "usage": "错误指示"
+        }
+      ]
+    },
+    "dark-standard": {
+      "minTextRatio": 4.97,
+      "entries": [
+        {
+          "pair": "primary / on-primary",
+          "foreground": "#D0BCFF",
+          "background": "#381E72",
+          "ratio": 7.71,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "填充按钮/选中态文字"
+        },
+        {
+          "pair": "primary-container / on-primary-container",
+          "foreground": "#4F378B",
+          "background": "#EADDFF",
+          "ratio": 7.23,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "主容器（tonal）文字"
+        },
+        {
+          "pair": "secondary / on-secondary",
+          "foreground": "#CCC2DC",
+          "background": "#332D41",
+          "ratio": 7.74,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "次强调文字"
+        },
+        {
+          "pair": "secondary-container / on-secondary-container",
+          "foreground": "#4A4458",
+          "background": "#E8DEF8",
+          "ratio": 7.19,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "导航指示器/选中项文字"
+        },
+        {
+          "pair": "tertiary / on-tertiary",
+          "foreground": "#EFB8C8",
+          "background": "#492532",
+          "ratio": 7.75,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "第三强调文字"
+        },
+        {
+          "pair": "tertiary-container / on-tertiary-container",
+          "foreground": "#633B48",
+          "background": "#FFD8E4",
+          "ratio": 7.2,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "Menu 选中项/第三容器文字"
+        },
+        {
+          "pair": "error / on-error",
+          "foreground": "#F2B8B5",
+          "background": "#601410",
+          "ratio": 7.66,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "错误按钮文字"
+        },
+        {
+          "pair": "error-container / on-error-container",
+          "foreground": "#8C1D18",
+          "background": "#F9DEDC",
+          "ratio": 7.17,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "错误容器文字"
+        },
+        {
+          "pair": "surface / on-surface",
+          "foreground": "#141218",
+          "background": "#E6E0E9",
+          "ratio": 14.35,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "正文/标题"
+        },
+        {
+          "pair": "surface / on-surface-variant",
+          "foreground": "#141218",
+          "background": "#CAC4D0",
+          "ratio": 10.91,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "次级文字"
+        },
+        {
+          "pair": "surface-container-low / on-surface",
+          "foreground": "#1D1B20",
+          "background": "#E6E0E9",
+          "ratio": 13.17,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "低层容器文字"
+        },
+        {
+          "pair": "surface-container / on-surface",
+          "foreground": "#211F26",
+          "background": "#E6E0E9",
+          "ratio": 12.57,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "标准容器文字（导航栏/菜单）"
+        },
+        {
+          "pair": "surface-container-high / on-surface",
+          "foreground": "#2B2930",
+          "background": "#E6E0E9",
+          "ratio": 11.08,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "高容器文字（对话框/搜索栏）"
+        },
+        {
+          "pair": "surface-container-highest / on-surface",
+          "foreground": "#36343B",
+          "background": "#E6E0E9",
+          "ratio": 9.47,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "最高容器文字（文本域/卡片）"
+        },
+        {
+          "pair": "surface-container-low / on-surface-variant",
+          "foreground": "#1D1B20",
+          "background": "#CAC4D0",
+          "ratio": 10.02,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "低层容器次级文字"
+        },
+        {
+          "pair": "surface-container / on-surface-variant",
+          "foreground": "#211F26",
+          "background": "#CAC4D0",
+          "ratio": 9.56,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "标准容器次级文字"
+        },
+        {
+          "pair": "surface-container-high / on-surface-variant",
+          "foreground": "#2B2930",
+          "background": "#CAC4D0",
+          "ratio": 8.42,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "高容器次级文字"
+        },
+        {
+          "pair": "surface-container-highest / on-surface-variant",
+          "foreground": "#36343B",
+          "background": "#CAC4D0",
+          "ratio": 7.2,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "最高容器次级文字"
+        },
+        {
+          "pair": "inverse-surface / inverse-on-surface",
+          "foreground": "#E6E0E9",
+          "background": "#322F35",
+          "ratio": 10.17,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "Snackbar/Tooltip 文字"
+        },
+        {
+          "pair": "inverse-surface / inverse-primary",
+          "foreground": "#E6E0E9",
+          "background": "#6750A4",
+          "ratio": 4.97,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "Snackbar 动作文字"
+        },
+        {
+          "pair": "surface / outline",
+          "foreground": "#141218",
+          "background": "#938F99",
+          "ratio": 5.87,
+          "threshold": 3,
+          "pass": true,
+          "usage": "边框/非文本图形"
+        },
+        {
+          "pair": "surface / primary",
+          "foreground": "#141218",
+          "background": "#D0BCFF",
+          "ratio": 10.91,
+          "threshold": 3,
+          "pass": true,
+          "usage": "图标/指示条（非文本）"
+        },
+        {
+          "pair": "surface / secondary",
+          "foreground": "#141218",
+          "background": "#CCC2DC",
+          "ratio": 10.91,
+          "threshold": 3,
+          "pass": true,
+          "usage": "图标/焦点环"
+        },
+        {
+          "pair": "surface / error",
+          "foreground": "#141218",
+          "background": "#F2B8B5",
+          "ratio": 10.89,
+          "threshold": 3,
+          "pass": true,
+          "usage": "错误指示"
+        }
+      ]
+    },
+    "dark-medium": {
+      "minTextRatio": 4.65,
+      "entries": [
+        {
+          "pair": "primary / on-primary",
+          "foreground": "#D4C3FF",
+          "background": "#3F3067",
+          "ratio": 7.13,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "填充按钮/选中态文字"
+        },
+        {
+          "pair": "primary-container / on-primary-container",
+          "foreground": "#C7B4F5",
+          "background": "#36265D",
+          "ratio": 7.08,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "主容器（tonal）文字"
+        },
+        {
+          "pair": "secondary / on-secondary",
+          "foreground": "#BBCBB2",
+          "background": "#2C3A27",
+          "ratio": 7.06,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "次强调文字"
+        },
+        {
+          "pair": "secondary-container / on-secondary-container",
+          "foreground": "#697963",
+          "background": "#FFFFFF",
+          "ratio": 4.65,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "导航指示器/选中项文字"
+        },
+        {
+          "pair": "tertiary / on-tertiary",
+          "foreground": "#EDFFDF",
+          "background": "#2D6017",
+          "ratio": 7.14,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "第三强调文字"
+        },
+        {
+          "pair": "tertiary-container / on-tertiary-container",
+          "foreground": "#BFFCA0",
+          "background": "#25580F",
+          "ratio": 7.11,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "Menu 选中项/第三容器文字"
+        },
+        {
+          "pair": "error / on-error",
+          "foreground": "#FF9DA8",
+          "background": "#5F001C",
+          "ratio": 7.08,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "错误按钮文字"
+        },
+        {
+          "pair": "error-container / on-error-container",
+          "foreground": "#C8475D",
+          "background": "#FFFFFF",
+          "ratio": 4.65,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "错误容器文字"
+        },
+        {
+          "pair": "surface / on-surface",
+          "foreground": "#120B1A",
+          "background": "#FFFFFF",
+          "ratio": 19.29,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "正文/标题"
+        },
+        {
+          "pair": "surface / on-surface-variant",
+          "foreground": "#120B1A",
+          "background": "#C5B1D5",
+          "ratio": 9.76,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "次级文字"
+        },
+        {
+          "pair": "surface-container-low / on-surface",
+          "foreground": "#181021",
+          "background": "#FFFFFF",
+          "ratio": 18.5,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "低层容器文字"
+        },
+        {
+          "pair": "surface-container / on-surface",
+          "foreground": "#1F152A",
+          "background": "#FFFFFF",
+          "ratio": 17.52,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "标准容器文字（导航栏/菜单）"
+        },
+        {
+          "pair": "surface-container-high / on-surface",
+          "foreground": "#261A33",
+          "background": "#FFFFFF",
+          "ratio": 16.43,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "高容器文字（对话框/搜索栏）"
+        },
+        {
+          "pair": "surface-container-highest / on-surface",
+          "foreground": "#2D203C",
+          "background": "#FFFFFF",
+          "ratio": 15.18,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "最高容器文字（文本域/卡片）"
+        },
+        {
+          "pair": "surface-container-low / on-surface-variant",
+          "foreground": "#181021",
+          "background": "#C5B1D5",
+          "ratio": 9.36,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "低层容器次级文字"
+        },
+        {
+          "pair": "surface-container / on-surface-variant",
+          "foreground": "#1F152A",
+          "background": "#C5B1D5",
+          "ratio": 8.86,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "标准容器次级文字"
+        },
+        {
+          "pair": "surface-container-high / on-surface-variant",
+          "foreground": "#261A33",
+          "background": "#C5B1D5",
+          "ratio": 8.31,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "高容器次级文字"
+        },
+        {
+          "pair": "surface-container-highest / on-surface-variant",
+          "foreground": "#2D203C",
+          "background": "#C5B1D5",
+          "ratio": 7.68,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "最高容器次级文字"
+        },
+        {
+          "pair": "inverse-surface / inverse-on-surface",
+          "foreground": "#FFF7FF",
+          "background": "#3D3545",
+          "ratio": 11.15,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "Snackbar/Tooltip 文字"
+        },
+        {
+          "pair": "inverse-surface / inverse-primary",
+          "foreground": "#FFF7FF",
+          "background": "#5B4C85",
+          "ratio": 7.1,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "Snackbar 动作文字"
+        },
+        {
+          "pair": "surface / outline",
+          "foreground": "#120B1A",
+          "background": "#9E8DAF",
+          "ratio": 6.32,
+          "threshold": 3,
+          "pass": true,
+          "usage": "边框/非文本图形"
+        },
+        {
+          "pair": "surface / primary",
+          "foreground": "#120B1A",
+          "background": "#D4C3FF",
+          "ratio": 11.99,
+          "threshold": 3,
+          "pass": true,
+          "usage": "图标/指示条（非文本）"
+        },
+        {
+          "pair": "surface / secondary",
+          "foreground": "#120B1A",
+          "background": "#BBCBB2",
+          "ratio": 11.3,
+          "threshold": 3,
+          "pass": true,
+          "usage": "图标/焦点环"
+        },
+        {
+          "pair": "surface / error",
+          "foreground": "#120B1A",
+          "background": "#FF9DA8",
+          "ratio": 9.78,
+          "threshold": 3,
+          "pass": true,
+          "usage": "错误指示"
+        }
+      ]
+    },
+    "dark-high": {
+      "minTextRatio": 8.34,
+      "entries": [
+        {
+          "pair": "primary / on-primary",
+          "foreground": "#EBE1FF",
+          "background": "#312258",
+          "ratio": 11.16,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "填充按钮/选中态文字"
+        },
+        {
+          "pair": "primary-container / on-primary-container",
+          "foreground": "#C7B4F5",
+          "background": "#040018",
+          "ratio": 11.07,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "主容器（tonal）文字"
+        },
+        {
+          "pair": "secondary / on-secondary",
+          "foreground": "#DAEBD0",
+          "background": "#22301E",
+          "ratio": 11.11,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "次强调文字"
+        },
+        {
+          "pair": "secondary-container / on-secondary-container",
+          "foreground": "#98A890",
+          "background": "#000000",
+          "ratio": 8.34,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "导航指示器/选中项文字"
+        },
+        {
+          "pair": "tertiary / on-tertiary",
+          "foreground": "#EDFFDF",
+          "background": "#124100",
+          "ratio": 11.21,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "第三强调文字"
+        },
+        {
+          "pair": "tertiary-container / on-tertiary-container",
+          "foreground": "#BFFCA0",
+          "background": "#0F3800",
+          "ratio": 11.13,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "Menu 选中项/第三容器文字"
+        },
+        {
+          "pair": "error / on-error",
+          "foreground": "#FFDDDF",
+          "background": "#5F001C",
+          "ratio": 11.08,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "错误按钮文字"
+        },
+        {
+          "pair": "error-container / on-error-container",
+          "foreground": "#FF798C",
+          "background": "#000000",
+          "ratio": 8.37,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "错误容器文字"
+        },
+        {
+          "pair": "surface / on-surface",
+          "foreground": "#120B1A",
+          "background": "#FFFFFF",
+          "ratio": 19.29,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "正文/标题"
+        },
+        {
+          "pair": "surface / on-surface-variant",
+          "foreground": "#120B1A",
+          "background": "#F1DFFF",
+          "ratio": 15.38,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "次级文字"
+        },
+        {
+          "pair": "surface-container-low / on-surface",
+          "foreground": "#181021",
+          "background": "#FFFFFF",
+          "ratio": 18.5,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "低层容器文字"
+        },
+        {
+          "pair": "surface-container / on-surface",
+          "foreground": "#1F152A",
+          "background": "#FFFFFF",
+          "ratio": 17.52,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "标准容器文字（导航栏/菜单）"
+        },
+        {
+          "pair": "surface-container-high / on-surface",
+          "foreground": "#261A33",
+          "background": "#FFFFFF",
+          "ratio": 16.43,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "高容器文字（对话框/搜索栏）"
+        },
+        {
+          "pair": "surface-container-highest / on-surface",
+          "foreground": "#2D203C",
+          "background": "#FFFFFF",
+          "ratio": 15.18,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "最高容器文字（文本域/卡片）"
+        },
+        {
+          "pair": "surface-container-low / on-surface-variant",
+          "foreground": "#181021",
+          "background": "#F1DFFF",
+          "ratio": 14.75,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "低层容器次级文字"
+        },
+        {
+          "pair": "surface-container / on-surface-variant",
+          "foreground": "#1F152A",
+          "background": "#F1DFFF",
+          "ratio": 13.96,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "标准容器次级文字"
+        },
+        {
+          "pair": "surface-container-high / on-surface-variant",
+          "foreground": "#261A33",
+          "background": "#F1DFFF",
+          "ratio": 13.1,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "高容器次级文字"
+        },
+        {
+          "pair": "surface-container-highest / on-surface-variant",
+          "foreground": "#2D203C",
+          "background": "#F1DFFF",
+          "ratio": 12.1,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "最高容器次级文字"
+        },
+        {
+          "pair": "inverse-surface / inverse-on-surface",
+          "foreground": "#FFF7FF",
+          "background": "#000000",
+          "ratio": 20,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "Snackbar/Tooltip 文字"
+        },
+        {
+          "pair": "inverse-surface / inverse-primary",
+          "foreground": "#FFF7FF",
+          "background": "#3E2F66",
+          "ratio": 11.09,
+          "threshold": 4.5,
+          "pass": true,
+          "usage": "Snackbar 动作文字"
+        },
+        {
+          "pair": "surface / outline",
+          "foreground": "#120B1A",
+          "background": "#C5B1D5",
+          "ratio": 9.76,
+          "threshold": 3,
+          "pass": true,
+          "usage": "边框/非文本图形"
+        },
+        {
+          "pair": "surface / primary",
+          "foreground": "#120B1A",
+          "background": "#EBE1FF",
+          "ratio": 15.38,
+          "threshold": 3,
+          "pass": true,
+          "usage": "图标/指示条（非文本）"
+        },
+        {
+          "pair": "surface / secondary",
+          "foreground": "#120B1A",
+          "background": "#DAEBD0",
+          "ratio": 15.41,
+          "threshold": 3,
+          "pass": true,
+          "usage": "图标/焦点环"
+        },
+        {
+          "pair": "surface / error",
+          "foreground": "#120B1A",
+          "background": "#FFDDDF",
+          "ratio": 15.31,
+          "threshold": 3,
+          "pass": true,
+          "usage": "错误指示"
+        }
+      ]
+    }
+  },
+  "summary": {
+    "schemes": 6,
+    "pairsPerScheme": 24,
+    "total": 144,
+    "passed": 144,
+    "failed": 0,
+    "failures": []
+  }
+}

@@ -1,0 +1,92 @@
+/* Legacy（淘汰）：Segmented Button（Outlined / Filled 分段按钮）
+   M3E 替代：Split Button（首尾拆分）与 Toggle Button Group */
+@layer m3e.legacy {
+  .m3e-legacy-segmented {
+    display: inline-flex;
+    align-items: stretch;
+    height: 40px;
+    border: 1px solid var(--m3e-color-outline);
+    border-radius: var(--m3e-shape-full);
+    overflow: hidden;
+    background: transparent;
+    color: var(--m3e-color-on-surface);
+  }
+
+  .m3e-legacy-segmented--filled {
+    border-color: transparent;
+    background: var(--m3e-color-surface-container-highest);
+  }
+
+  .m3e-legacy-segment {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 48px;
+    padding-inline: 12px;
+    border: 0;
+    border-inline-start: 1px solid var(--m3e-color-outline);
+    background: transparent;
+    color: var(--m3e-color-on-surface);
+    font-family: var(--m3e-type-label-large-family);
+    font-size: var(--m3e-type-label-large-size);
+    line-height: var(--m3e-type-label-large-line-height);
+    font-weight: var(--m3e-type-label-large-weight);
+    letter-spacing: var(--m3e-type-label-large-tracking);
+    cursor: pointer;
+    isolation: isolate;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .m3e-legacy-segmented--filled .m3e-legacy-segment {
+    border-inline-start-color: transparent;
+  }
+
+  .m3e-legacy-segment:first-child {
+    border-inline-start: 0;
+  }
+
+  .m3e-legacy-segment .m3e-icon {
+    font-size: 18px;
+  }
+
+  .m3e-legacy-segment::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+    opacity: 0;
+    transition: opacity var(--m3e-motion-fast-effects);
+  }
+
+  .m3e-legacy-segment:hover::after { opacity: var(--m3e-state-hover-opacity); }
+  .m3e-legacy-segment:focus-visible::after { opacity: var(--m3e-state-focus-opacity); }
+  .m3e-legacy-segment:active::after { opacity: var(--m3e-state-pressed-opacity); }
+
+  .m3e-legacy-segment:focus-visible {
+    outline: var(--m3e-state-focus-ring-width) solid var(--m3e-color-secondary);
+    outline-offset: -3px;
+  }
+
+  .m3e-legacy-segment[aria-pressed='true'],
+  .m3e-legacy-segment[aria-checked='true'],
+  .m3e-legacy-segment[aria-selected='true'] {
+    background: var(--m3e-color-secondary-container);
+    color: var(--m3e-color-on-secondary-container);
+    border-inline-start-color: transparent;
+  }
+
+  .m3e-legacy-segment[aria-pressed='true'] .m3e-icon,
+  .m3e-legacy-segment[aria-checked='true'] .m3e-icon,
+  .m3e-legacy-segment[aria-selected='true'] .m3e-icon {
+    --m3e-icon-fill: 1;
+  }
+
+  .m3e-legacy-segment:disabled {
+    opacity: 0.38;
+    cursor: default;
+    pointer-events: none;
+  }
+}

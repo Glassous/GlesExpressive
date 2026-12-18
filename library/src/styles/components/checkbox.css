@@ -1,0 +1,132 @@
+/* M3E Checkbox — 18px 容器 / 2px 描边 / 40px 状态层 / 三态（indeterminate）
+   令牌来源：CheckboxTokens.kt */
+@layer m3e.components {
+  .m3e-checkbox {
+    --m3e-checkbox-state: var(--m3e-color-on-surface);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    font-family: var(--m3e-type-body-large-family);
+    font-size: var(--m3e-type-body-large-size);
+    line-height: var(--m3e-type-body-large-line-height);
+    font-weight: var(--m3e-type-body-large-weight);
+    letter-spacing: var(--m3e-type-body-large-tracking);
+    color: var(--m3e-color-on-surface);
+    user-select: none;
+  }
+
+  .m3e-checkbox__input {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .m3e-checkbox__box {
+    position: relative;
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin: 11px;
+    border: 2px solid var(--m3e-color-on-surface-variant);
+    border-radius: 2px;
+    display: grid;
+    place-items: center;
+    color: transparent;
+    transition:
+      background-color var(--m3e-motion-fast-effects),
+      border-color var(--m3e-motion-fast-effects),
+      color var(--m3e-motion-fast-effects),
+      border-radius var(--m3e-motion-fast-spatial);
+  }
+
+  /* 40px 圆形状态层 */
+  .m3e-checkbox__box::before {
+    content: '';
+    position: absolute;
+    inset: -11px;
+    border-radius: var(--m3e-shape-full);
+    background: var(--m3e-checkbox-state);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--m3e-motion-fast-effects);
+  }
+
+  /* 焦点指示环 */
+  .m3e-checkbox__box::after {
+    content: '';
+    position: absolute;
+    inset: -14px;
+    border-radius: var(--m3e-shape-full);
+    border: 3px solid var(--m3e-color-secondary);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--m3e-motion-fast-effects);
+  }
+
+  .m3e-checkbox:hover .m3e-checkbox__box::before { opacity: var(--m3e-state-hover-opacity); }
+  .m3e-checkbox:active .m3e-checkbox__box::before { opacity: var(--m3e-state-pressed-opacity); }
+  .m3e-checkbox__input:focus-visible + .m3e-checkbox__box::after { opacity: 1; }
+
+  .m3e-checkbox__icon {
+    position: relative;
+    z-index: 1;
+    font-size: 18px;
+    --m3e-icon-wght: 600;
+    --m3e-icon-opsz: 20;
+  }
+
+  /* 选中 / 半选 */
+  .m3e-checkbox__input:checked + .m3e-checkbox__box,
+  .m3e-checkbox__input:indeterminate + .m3e-checkbox__box {
+    background: var(--m3e-color-primary);
+    border-color: var(--m3e-color-primary);
+    color: var(--m3e-color-on-primary);
+    --m3e-checkbox-state: var(--m3e-color-primary);
+  }
+
+  /* 错误态 */
+  .m3e-checkbox--error .m3e-checkbox__box {
+    border-color: var(--m3e-color-error);
+  }
+
+  .m3e-checkbox--error .m3e-checkbox__input:checked + .m3e-checkbox__box {
+    background: var(--m3e-color-error);
+    border-color: var(--m3e-color-error);
+    color: var(--m3e-color-on-error);
+    --m3e-checkbox-state: var(--m3e-color-error);
+  }
+
+  .m3e-checkbox--error .m3e-checkbox__box::after {
+    border-color: var(--m3e-color-error);
+  }
+
+  /* 禁用态 */
+  .m3e-checkbox:has(.m3e-checkbox__input:disabled) {
+    cursor: default;
+  }
+
+  .m3e-checkbox__input:disabled + .m3e-checkbox__box {
+    border-color: color-mix(in srgb, var(--m3e-color-on-surface) 38%, transparent);
+  }
+
+  .m3e-checkbox__input:disabled:checked + .m3e-checkbox__box,
+  .m3e-checkbox__input:disabled:indeterminate + .m3e-checkbox__box {
+    background: color-mix(in srgb, var(--m3e-color-on-surface) 38%, transparent);
+    border-color: transparent;
+    color: var(--m3e-color-surface);
+  }
+
+  .m3e-checkbox:has(.m3e-checkbox__input:disabled) .m3e-checkbox__label {
+    color: color-mix(in srgb, var(--m3e-color-on-surface) 38%, transparent);
+  }
+
+  .m3e-checkbox:has(.m3e-checkbox__input:disabled) .m3e-checkbox__box::before {
+    opacity: 0;
+  }
+}
