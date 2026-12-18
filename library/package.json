@@ -2,6 +2,12 @@
   "name": "@gles/m3e",
   "version": "0.1.0",
   "description": "Material 3 Expressive 组件库 — CSS 先行、框架无关，对齐 Compose Material 3 1.5.0 stable 与 m3.material.io 规范",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Glassous/GlesExpressive.git",
+    "directory": "library"
+  },
   "type": "module",
   "main": "./dist/m3e.js",
   "module": "./dist/m3e.js",

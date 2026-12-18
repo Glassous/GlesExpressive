@@ -3,6 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "description": "Material 3 Expressive Web 组件库 (@gles/m3e) 与演示文档站",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Glassous/GlesExpressive.git"
+  },
   "workspaces": [
     "library",
     "demo"
