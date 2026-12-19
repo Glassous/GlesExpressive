@@ -3,7 +3,7 @@ import { registerBehavior } from './core/init';
 import { $$ } from './core/dom';
 import { emit } from './core/events';
 
-const ITEM_SELECTOR = '.m3e-nav-bar__item, .m3e-nav-rail__item, [data-m3e-nav-item]';
+const ITEM_SELECTOR = '.m3e-nav-bar__item, .m3e-nav-rail__item, .m3e-nav-dock__item, [data-m3e-nav-item]';
 
 registerBehavior('navigation', ({ el, signal, emit: emitLocal }) => {
   const isDisabled = (item: HTMLElement) => item.hasAttribute('disabled') || item.getAttribute('aria-disabled') === 'true';
@@ -11,7 +11,7 @@ registerBehavior('navigation', ({ el, signal, emit: emitLocal }) => {
   const items = () =>
     $$<HTMLElement>(ITEM_SELECTOR, el).filter((item) => {
       // 只处理直属当前导航组件（避免嵌套导航互相干扰）
-      const nav = item.closest('.m3e-nav-bar, .m3e-nav-rail');
+      const nav = item.closest('.m3e-nav-bar, .m3e-nav-rail, .m3e-nav-dock');
       if (nav && nav !== el && el.contains(nav)) return false;
       return !isDisabled(item);
     });
@@ -47,7 +47,7 @@ registerBehavior('navigation', ({ el, signal, emit: emitLocal }) => {
         ev.preventDefault();
         return;
       }
-      const nav = target.closest('.m3e-nav-bar, .m3e-nav-rail');
+      const nav = target.closest('.m3e-nav-bar, .m3e-nav-rail, .m3e-nav-dock');
       if (nav && nav !== el) return;
       // 链接默认跳转保留；按钮/无 href 仅切换状态
       select(target, true);
