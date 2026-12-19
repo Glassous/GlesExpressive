@@ -35,28 +35,6 @@ export const docsNavigation: Record<string, ComponentDocData> = {
 </nav>`,
       },
       {
-        title: '浮动导航坞（Expressive Dock）',
-        html: `<nav class="m3e-nav-dock" data-m3e="navigation" aria-label="Floating dock">
-  <a class="m3e-nav-dock__item" href="#" aria-current="page" data-m3e-value="chat">
-    <span class="m3e-icon" aria-hidden="true">chat_bubble</span>
-    <span class="m3e-nav-dock__label">聊天</span>
-  </a>
-  <a class="m3e-nav-dock__item" href="#" data-m3e-value="contacts">
-    <span class="m3e-icon" aria-hidden="true">contacts</span>
-    <span class="m3e-nav-dock__label">联系人</span>
-  </a>
-  <a class="m3e-nav-dock__item" href="#" data-m3e-value="disk">
-    <span class="m3e-icon" aria-hidden="true">cloud</span>
-    <span class="m3e-nav-dock__label">云盘</span>
-  </a>
-  <a class="m3e-nav-dock__item" href="#" data-m3e-value="me">
-    <span class="m3e-icon" aria-hidden="true">person</span>
-    <span class="m3e-nav-dock__label">我的</span>
-    <span class="m3e-badge m3e-nav-dock__badge">2</span>
-  </a>
-</nav>`,
-      },
-      {
         title: '5 个目的地 + 徽标（Tall 80px）',
         html: `<nav class="m3e-nav-bar m3e-nav-bar--tall" data-m3e="navigation" aria-label="Primary" style="max-width: 520px; border-radius: 16px; overflow: hidden; box-shadow: var(--m3e-elevation-shadow-1)">
   <button type="button" class="m3e-nav-bar__item" aria-current="page" data-m3e-value="home">
@@ -87,7 +65,6 @@ export const docsNavigation: Record<string, ComponentDocData> = {
       '根容器 nav.m3e-nav-bar[data-m3e="navigation"][aria-label]，子项 .m3e-nav-bar__item（button 或 a）。',
       '每个子项包含 __indicator（指示器 + 24px 图标）与 __label；激活项设置 aria-current="page"，行为会自动切换。',
       '可选 --tall（80px）与 __badge 徽标；重复点击当前项触发 m3e:navigate-reselect。',
-      '浮动变体 nav.m3e-nav-dock[data-m3e="navigation"]：54px 悬浮胶囊、3px 内边距、项最大 64px，使用 .m3e-nav-dock__item / __label / __badge。',
       '事件：m3e:navigate（detail.item / detail.value / detail.index）与 m3e:navigate-reselect。',
     ],
     tokens: [
